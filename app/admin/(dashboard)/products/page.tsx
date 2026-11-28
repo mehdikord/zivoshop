@@ -248,8 +248,8 @@ export default function ProductsPage() {
 
       {/* Detail Dialog */}
       {detailProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setDetailProduct(null)}>
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/50 p-4" onClick={() => setDetailProduct(null)}>
+          <div className="my-auto w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-[var(--border)] p-5">
               <h2 className="text-lg font-bold text-[var(--text)]">{detailProduct.name as string}</h2>
               <div className="flex items-center gap-1">

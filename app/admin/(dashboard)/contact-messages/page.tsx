@@ -274,8 +274,8 @@ export default function ContactMessagesPage() {
       </div>
 
       {detailOpen && selectedMessage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-background rounded-xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+        <div className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/50 p-4">
+          <div className="my-auto bg-background rounded-xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
             <div className="flex items-center justify-between p-4 border-b">
               <div className="flex items-center gap-3">
                 <h2 className="text-lg font-bold">جزئیات پیام</h2>

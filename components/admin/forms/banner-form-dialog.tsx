@@ -163,7 +163,7 @@ export function BannerFormDialog({ banner, open, onOpenChange, onSuccess }: Bann
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-auto">
+        <DialogContent className="max-w-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{isEditing ? "ویرایش بنر" : "افزودن بنر"}</DialogTitle>
           </DialogHeader>

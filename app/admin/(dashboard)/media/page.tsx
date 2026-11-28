@@ -644,11 +644,11 @@ export default function MediaPage() {
       {/* Preview */}
       {preview && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/70 p-4"
           onClick={() => setPreview(null)}
         >
           <div
-            className="w-full max-w-3xl rounded-2xl bg-surface p-0 shadow-soft-lg"
+            className="my-auto w-full max-w-3xl rounded-2xl bg-surface p-0 shadow-soft-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-border px-5 py-3">
@@ -677,8 +677,8 @@ export default function MediaPage() {
 
       {/* Edit item */}
       {editItemTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setEditItemTarget(null)}>
-          <div className="w-full max-w-sm rounded-2xl border border-border bg-surface shadow-soft-lg" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/50 p-4" onClick={() => setEditItemTarget(null)}>
+          <div className="my-auto w-full max-w-sm rounded-2xl border border-border bg-surface shadow-soft-lg" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-border p-4">
               <h3 className="text-base font-semibold text-text">ویرایش فایل</h3>
               <button onClick={() => setEditItemTarget(null)} className="rounded-lg p-2 text-text-muted hover:bg-surface-secondary">
@@ -707,8 +707,8 @@ export default function MediaPage() {
 
       {/* Rename folder */}
       {editFolderTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setEditFolderTarget(null)}>
-          <div className="w-full max-w-sm rounded-2xl border border-border bg-surface shadow-soft-lg" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/50 p-4" onClick={() => setEditFolderTarget(null)}>
+          <div className="my-auto w-full max-w-sm rounded-2xl border border-border bg-surface shadow-soft-lg" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-border p-4">
               <h3 className="text-base font-semibold text-text">تغییر نام پوشه</h3>
               <button onClick={() => setEditFolderTarget(null)} className="rounded-lg p-2 text-text-muted hover:bg-surface-secondary">
@@ -736,8 +736,8 @@ export default function MediaPage() {
 
       {/* Move dialog */}
       {moveTargets && moveTargets.length > 0 && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setMoveTargets(null)}>
-          <div className="w-full max-w-sm rounded-2xl border border-border bg-surface shadow-soft-lg" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/50 p-4" onClick={() => setMoveTargets(null)}>
+          <div className="my-auto w-full max-w-sm rounded-2xl border border-border bg-surface shadow-soft-lg" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-border p-4">
               <h3 className="text-base font-semibold text-text">
                 انتقال {moveTargets.length.toLocaleString("fa-IR")} فایل

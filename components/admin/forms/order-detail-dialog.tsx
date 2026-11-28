@@ -124,7 +124,7 @@ export function OrderDetailDialog({ orderId, open, onOpenChange }: OrderDetailDi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden">
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] max-w-4xl flex-col overflow-hidden">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
             <span>جزئیات سفارش</span>
@@ -140,7 +140,7 @@ export function OrderDetailDialog({ orderId, open, onOpenChange }: OrderDetailDi
             <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
           </div>
         ) : data ? (
-          <Tabs defaultValue="summary" className="h-[calc(100%-80px)] flex flex-col">
+          <Tabs defaultValue="summary" className="flex min-h-0 flex-1 flex-col">
             <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="summary">خلاصه</TabsTrigger>
               <TabsTrigger value="items">اقلام ({data.items.length})</TabsTrigger>

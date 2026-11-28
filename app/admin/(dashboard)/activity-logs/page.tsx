@@ -705,12 +705,12 @@ function LogDetailModal({ log, onClose }: { log: ActivityLog; onClose: () => voi
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/50 p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="جزئیات لاگ"
-        className="bg-[var(--surface)] rounded-xl max-w-lg w-full max-h-[85vh] overflow-hidden flex flex-col shadow-[var(--shadow-soft-lg)]"
+        className="my-auto bg-[var(--surface)] rounded-xl max-w-lg w-full max-h-[85vh] overflow-hidden flex flex-col shadow-[var(--shadow-soft-lg)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">

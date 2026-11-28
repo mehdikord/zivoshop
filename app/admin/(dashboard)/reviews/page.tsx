@@ -333,8 +333,8 @@ function ReviewDetailDialog({ review, open, onOpenChange }: { review: Review; op
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-background rounded-xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/50 p-4">
+      <div className="my-auto bg-background rounded-xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         <div className="flex items-center justify-between p-4 border-b">
           <h2 className="text-lg font-bold">جزئیات نظر</h2>
           <button onClick={() => onOpenChange(false)} className="p-1 rounded hover:bg-muted">

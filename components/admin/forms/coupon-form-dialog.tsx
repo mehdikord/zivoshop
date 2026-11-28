@@ -130,7 +130,7 @@ export function CouponFormDialog({ coupon, open, onOpenChange, onSuccess }: Coup
     <Dialog open={open} onOpenChange={onOpenChange}>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <DialogContent className="max-w-md">
+          <DialogContent className="max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{isEditing ? "ویرایش کوپن" : "افزودن کوپن"}</DialogTitle>
             </DialogHeader>

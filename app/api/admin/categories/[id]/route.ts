@@ -122,6 +122,24 @@ export async function PATCH(
         { status: 404 }
       );
     }
+
+    // Reject moving a category under one of its own descendants (would create a cycle).
+    const seen = new Set<bigint>();
+    let ancestorId = parent.parentId;
+    while (ancestorId !== null && !seen.has(ancestorId)) {
+      if (ancestorId === BigInt(id)) {
+        return NextResponse.json(
+          { success: false, message: "دسته‌بندی نمی‌تواند زیرمجموعه یکی از زیرمجموعه‌های خودش باشد" },
+          { status: 400 }
+        );
+      }
+      seen.add(ancestorId);
+      const ancestor = await prisma.category.findUnique({
+        where: { id: ancestorId },
+        select: { parentId: true },
+      });
+      ancestorId = ancestor?.parentId ?? null;
+    }
   }
 
   const updated = await prisma.category.update({

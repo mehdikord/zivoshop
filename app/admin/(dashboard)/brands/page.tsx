@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { Building2, CheckCircle2, XCircle, Pencil, Trash2, Package, Image as ImageIcon } from "lucide-react";
+import { Building2, CheckCircle2, XCircle, Pencil, Plus, Trash2, Package, Image as ImageIcon } from "lucide-react";
 import { toast } from "sonner";
 import { DataTable, Column } from "@/components/admin/data-table/data-table";
 import { BrandFormDialog } from "@/components/admin/forms/brand-form-dialog";
@@ -23,6 +23,7 @@ export default function BrandsPage() {
   const [showForm, setShowForm] = useState(false);
   const [editBrand, setEditBrand] = useState<BrandRow | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<BrandRow | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const fetchBrands = useCallback(async (params: Record<string, string>) => {
     const searchParams = new URLSearchParams(params);
@@ -41,6 +42,7 @@ export default function BrandsPage() {
       if (data.success) {
         toast.success("برند حذف شد");
         setDeleteTarget(null);
+        setRefreshKey((k) => k + 1);
       } else {
         toast.error(data.message || "خطا در حذف");
       }
@@ -144,22 +146,36 @@ export default function BrandsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <Building2 className="h-6 w-6 text-[var(--primary)]" />
-        <h1 className="text-2xl font-bold text-[var(--text)]">مدیریت برندها</h1>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <Building2 className="h-6 w-6 text-[var(--primary)]" />
+          <h1 className="text-2xl font-bold text-[var(--text)]">مدیریت برندها</h1>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowForm(true)}
+          className="flex items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]"
+        >
+          <Plus className="h-4 w-4" />
+          افزودن برند
+        </button>
       </div>
 
       <DataTable
         columns={columns}
         fetchData={fetchBrands}
         searchPlaceholder="جستجو بر اساس نام یا slug..."
+        refreshKey={refreshKey}
       />
 
       {showForm && (
         <BrandFormDialog
           mode="create"
           onClose={() => setShowForm(false)}
-          onSaved={() => setShowForm(false)}
+          onSaved={() => {
+            setShowForm(false);
+            setRefreshKey((k) => k + 1);
+          }}
         />
       )}
 
@@ -168,7 +184,10 @@ export default function BrandsPage() {
           mode="edit"
           brand={editBrand}
           onClose={() => setEditBrand(null)}
-          onSaved={() => setEditBrand(null)}
+          onSaved={() => {
+            setEditBrand(null);
+            setRefreshKey((k) => k + 1);
+          }}
         />
       )}
 

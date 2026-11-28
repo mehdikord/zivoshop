@@ -23,13 +23,14 @@ interface BrandFormDialogProps {
 }
 
 function toSlug(text: string): string {
+  // Unicode-aware so Persian brand names also produce a slug.
   return text
+    .trim()
     .toLowerCase()
     .replace(/\s+/g, "-")
-    .replace(/[^\w\-]+/g, "")
-    .replace(/\-\-+/g, "-")
-    .replace(/^-+/, "")
-    .replace(/-+$/, "");
+    .replace(/[^\p{L}\p{N}-]+/gu, "")
+    .replace(/-{2,}/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export function BrandFormDialog({

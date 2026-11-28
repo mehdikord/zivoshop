@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import {
   ChevronDown,
-  ChevronRight,
-  CheckCircle2,
-  XCircle,
+  ChevronLeft,
+  ExternalLink,
+  FolderPlus,
+  Image as ImageIcon,
   Package,
   Pencil,
   Trash2,
-  Image as ImageIcon,
 } from "lucide-react";
 
 export interface CategoryItem {
@@ -24,246 +24,218 @@ export interface CategoryItem {
   parentName: string | null;
   productCount: number;
   childCount: number;
-  children?: CategoryItem[];
 }
 
-interface CategoryTreeProps {
-  categories: CategoryItem[];
-  onEdit: (cat: CategoryItem) => void;
-  onDelete: (cat: CategoryItem) => void;
+export type CategoryNode = CategoryItem & { children: CategoryNode[] };
+
+/** Builds a nested tree from the flat list (input order is preserved per level). */
+export function buildCategoryTree(items: CategoryItem[]): CategoryNode[] {
+  const map = new Map<string, CategoryNode>();
+  const roots: CategoryNode[] = [];
+
+  items.forEach((item) => map.set(item.id, { ...item, children: [] }));
+  items.forEach((item) => {
+    const node = map.get(item.id)!;
+    const parent = item.parentId ? map.get(item.parentId) : undefined;
+    if (parent) parent.children.push(node);
+    else roots.push(node);
+  });
+
+  return roots;
 }
 
-function TreeNode({
+export function CategoryStatusBadge({ active }: { active: boolean }) {
+  return active ? (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-light)] px-2.5 py-1 text-[11px] font-semibold text-[var(--success)]">
+      <span className="size-1.5 rounded-full bg-[var(--success)]" aria-hidden />
+      فعال
+    </span>
+  ) : (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)]">
+      <span className="size-1.5 rounded-full bg-[var(--text-muted)]" aria-hidden />
+      غیرفعال
+    </span>
+  );
+}
+
+export function CategoryThumb({
+  image,
+  name,
+  className = "size-11",
+}: {
+  image: string | null;
+  name: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] ${className}`}
+    >
+      {image ? (
+        <img src={image} alt={name} loading="lazy" className="h-full w-full object-cover" />
+      ) : (
+        <ImageIcon className="size-4 text-[var(--text-muted)]" aria-hidden />
+      )}
+    </span>
+  );
+}
+
+const actionClass =
+  "flex size-8 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-secondary)] hover:text-[var(--primary)]";
+
+export function CategoryRowActions({
   category,
-  level,
-  expanded,
-  onToggle,
-  onEdit,
   onDelete,
 }: {
-  category: CategoryItem & { children?: CategoryItem[] };
-  level: number;
-  expanded: Set<string>;
-  onToggle: (id: string) => void;
-  onEdit: (cat: CategoryItem) => void;
+  category: CategoryItem;
   onDelete: (cat: CategoryItem) => void;
 }) {
-  const isExpanded = expanded.has(category.id);
-  const hasChildren = (category.children?.length ?? 0) > 0;
-
   return (
-    <div>
-      <div
-        className="group flex items-center gap-2 border-b border-[var(--border)] px-4 py-3 hover:bg-[var(--background)]"
-        style={{ paddingRight: `${level * 24 + 16}px` }}
+    <div className="flex shrink-0 items-center gap-0.5">
+      <Link
+        href={`/admin/categories/new?parent=${category.id}`}
+        className={actionClass}
+        title="افزودن زیرمجموعه"
+        aria-label={`افزودن زیرمجموعه به ${category.name}`}
       >
-        {/* Expand toggle */}
-        <button
-          onClick={() => onToggle(category.id)}
-          className={`h-5 w-5 shrink-0 ${
-            hasChildren ? "visible" : "invisible"
-          }`}
-        >
-          {isExpanded ? (
-            <ChevronDown className="h-5 w-5 text-[var(--text-muted)]" />
-          ) : (
-            <ChevronRight className="h-5 w-5 text-[var(--text-muted)]" />
-          )}
-        </button>
-
-        {/* Name & Slug */}
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            {category.image ? (
-              <img
-                src={category.image}
-                alt={category.name}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <ImageIcon className="h-4 w-4 text-[var(--text-muted)]" />
-            )}
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-medium text-[var(--text)]">
-                {category.name}
-              </span>
-              <span className="font-mono text-xs text-[var(--text-muted)]">
-                {category.slug}
-              </span>
-              {category.childCount > 0 && (
-                <span className="rounded-full bg-[var(--surface-secondary)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">
-                  {category.childCount} زیرمجموعه
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Product count */}
-        <div className="hidden items-center gap-1 sm:flex">
-          <Package className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-          <span className="text-sm text-[var(--text-secondary)]">
-            {category.productCount} محصول
-          </span>
-        </div>
-
-        {/* Status */}
-        <div className="hidden sm:block">
-          {category.isActive ? (
-            <span className="inline-flex items-center gap-1 text-xs text-[var(--success)]">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              فعال
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 text-xs text-[var(--destructive)]">
-              <XCircle className="h-3.5 w-3.5" />
-              غیرفعال
-            </span>
-          )}
-        </div>
-
-        {/* Actions */}
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-          <button
-            onClick={() => onEdit(category)}
-            className="rounded-md p-1.5 text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--primary)]"
-            title="ویرایش"
-          >
-            <Pencil className="h-4 w-4" />
-          </button>
-          <button
-            onClick={() => onDelete(category)}
-            className="rounded-md p-1.5 text-[var(--text-muted)] hover:bg-[var(--destructive-light)] hover:text-[var(--destructive)]"
-            title="حذف"
-          >
-            <Trash2 className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Children */}
-      {isExpanded &&
-        category.children?.map((child) => (
-          <TreeNode
-            key={child.id}
-            category={child}
-            level={level + 1}
-            expanded={expanded}
-            onToggle={onToggle}
-            onEdit={onEdit}
-            onDelete={onDelete}
-          />
-        ))}
+        <FolderPlus className="size-4" aria-hidden />
+      </Link>
+      <a
+        href={`/products?category=${encodeURIComponent(category.slug)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${actionClass} hidden sm:flex`}
+        title="مشاهده در فروشگاه"
+        aria-label={`مشاهده ${category.name} در فروشگاه`}
+      >
+        <ExternalLink className="size-4" aria-hidden />
+      </a>
+      <Link
+        href={`/admin/categories/${category.id}/edit`}
+        className={actionClass}
+        title="ویرایش"
+        aria-label={`ویرایش ${category.name}`}
+      >
+        <Pencil className="size-4" aria-hidden />
+      </Link>
+      <button
+        type="button"
+        onClick={() => onDelete(category)}
+        className="flex size-8 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--destructive-light)] hover:text-[var(--destructive)]"
+        title="حذف"
+        aria-label={`حذف ${category.name}`}
+      >
+        <Trash2 className="size-4" aria-hidden />
+      </button>
     </div>
   );
 }
 
-export function CategoryTree({
-  categories,
-  onEdit,
-  onDelete,
-}: CategoryTreeProps) {
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+interface TreeProps {
+  nodes: CategoryNode[];
+  expanded: Set<string>;
+  onToggle: (id: string) => void;
+  onDelete: (cat: CategoryItem) => void;
+  /** When set, only these ids are rendered (matches + their ancestors) and every branch is open. */
+  visibleIds: Set<string> | null;
+  /** Ids that directly match the active search/filter; other visible rows are dimmed ancestors. */
+  matchIds: Set<string> | null;
+}
 
-  const toggleExpand = (id: string) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  };
-
-  const expandAll = () => {
-    const allIds = new Set<string>();
-    const collect = (cats: CategoryItem[]) => {
-      cats.forEach((c) => {
-        if ((c.children?.length ?? 0) > 0) {
-          allIds.add(c.id);
-        }
-        if (c.children) collect(c.children);
-      });
-    };
-    collect(categories);
-    setExpanded(allIds);
-  };
-
-  const collapseAll = () => {
-    setExpanded(new Set());
-  };
-
-  // Build tree from flat list
-  const buildTree = (items: CategoryItem[]): (CategoryItem & { children: CategoryItem[] })[] => {
-    const map = new Map<string, CategoryItem & { children: CategoryItem[] }>();
-    const roots: (CategoryItem & { children: CategoryItem[] })[] = [];
-
-    items.forEach((item) => {
-      map.set(item.id, { ...item, children: [] });
-    });
-
-    items.forEach((item) => {
-      const node = map.get(item.id)!;
-      if (item.parentId && map.has(item.parentId)) {
-        map.get(item.parentId)!.children.push(node);
-      } else {
-        roots.push(node);
-      }
-    });
-
-    return roots;
-  };
-
-  const tree = buildTree(categories);
+function TreeNode({
+  node,
+  level,
+  ...tree
+}: TreeProps & { node: CategoryNode; level: number }) {
+  const { expanded, onToggle, onDelete, visibleIds, matchIds } = tree;
+  const children = visibleIds
+    ? node.children.filter((c) => visibleIds.has(c.id))
+    : node.children;
+  const hasChildren = children.length > 0;
+  const isOpen = hasChildren && (visibleIds !== null || expanded.has(node.id));
+  const dimmed = matchIds !== null && !matchIds.has(node.id);
 
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-        <h3 className="font-semibold text-[var(--text)]">
-          ساختار درختی دسته‌بندی‌ها
-        </h3>
-        <div className="flex items-center gap-2">
+    <li>
+      <div className="group flex items-center gap-2 rounded-xl px-2 py-2 transition-colors hover:bg-[var(--background)] sm:gap-3">
+        {hasChildren ? (
           <button
-            onClick={expandAll}
-            className="rounded-md px-3 py-1 text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text)]"
+            type="button"
+            onClick={() => onToggle(node.id)}
+            disabled={visibleIds !== null}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? `بستن ${node.name}` : `باز کردن ${node.name}`}
+            className="flex size-7 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-secondary)] hover:text-[var(--text)] disabled:pointer-events-none"
           >
-            باز کردن همه
+            {isOpen ? (
+              <ChevronDown className="size-4" aria-hidden />
+            ) : (
+              <ChevronLeft className="size-4" aria-hidden />
+            )}
           </button>
-          <button
-            onClick={collapseAll}
-            className="rounded-md px-3 py-1 text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text)]"
-          >
-            بستن همه
-          </button>
+        ) : (
+          <span className="flex size-7 shrink-0 items-center justify-center" aria-hidden>
+            <span className="size-1.5 rounded-full bg-[var(--border)]" />
+          </span>
+        )}
+
+        <div className={`flex min-w-0 flex-1 items-center gap-3 ${dimmed ? "opacity-55" : ""}`}>
+          <CategoryThumb image={node.image} name={node.name} />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <Link
+                href={`/admin/categories/${node.id}/edit`}
+                className={`truncate text-sm text-[var(--text)] hover:text-[var(--primary)] ${
+                  level === 0 ? "font-bold" : "font-medium"
+                }`}
+              >
+                {node.name}
+              </Link>
+              {node.children.length > 0 ? (
+                <span className="rounded-full bg-[var(--surface-secondary)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
+                  {node.children.length.toLocaleString("fa-IR")} زیرمجموعه
+                </span>
+              ) : null}
+            </div>
+            <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--text-muted)]" dir="ltr">
+              {node.slug}
+            </p>
+          </div>
         </div>
+
+        <span className="hidden w-24 shrink-0 items-center gap-1.5 text-xs text-[var(--text-secondary)] md:flex">
+          <Package className="size-3.5 text-[var(--text-muted)]" aria-hidden />
+          {node.productCount.toLocaleString("fa-IR")} محصول
+        </span>
+
+        <span className="hidden w-20 shrink-0 sm:block">
+          <CategoryStatusBadge active={node.isActive} />
+        </span>
+
+        <CategoryRowActions category={node} onDelete={onDelete} />
       </div>
 
-      {/* Tree */}
-      {tree.length === 0 ? (
-        <div className="p-8 text-center text-sm text-[var(--text-muted)]">
-          دسته‌بندی‌ای وجود ندارد
-        </div>
-      ) : (
-        <div>
-          {tree.map((cat) => (
-            <TreeNode
-              key={cat.id}
-              category={cat}
-              level={0}
-              expanded={expanded}
-              onToggle={toggleExpand}
-              onEdit={onEdit}
-              onDelete={onDelete}
-            />
+      {isOpen ? (
+        <ul className="ms-[21px] border-s border-dashed border-[var(--border)] ps-2 sm:ps-4">
+          {children.map((child) => (
+            <TreeNode key={child.id} node={child} level={level + 1} {...tree} />
           ))}
-        </div>
-      )}
-    </div>
+        </ul>
+      ) : null}
+    </li>
+  );
+}
+
+export function CategoryTree(props: TreeProps) {
+  const nodes = props.visibleIds
+    ? props.nodes.filter((n) => props.visibleIds!.has(n.id))
+    : props.nodes;
+
+  return (
+    <ul className="space-y-0.5 p-2 sm:p-3">
+      {nodes.map((node) => (
+        <TreeNode key={node.id} node={node} level={0} {...props} />
+      ))}
+    </ul>
   );
 }

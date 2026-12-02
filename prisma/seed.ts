@@ -165,8 +165,20 @@ async function main() {
   console.log("  Brands seeded.");
 
   // ---------------------------------------------------------------------------
-  // 4. Colors
+  // 4. Product attributes: the built-in color attribute (code "color", cannot
+  //    be deleted; values carry a hex) and size as a regular attribute.
   // ---------------------------------------------------------------------------
+  const colorAttribute = await prisma.attribute.upsert({
+    where: { code: "color" },
+    update: {},
+    create: { name: "رنگ", code: "color", isSelectable: true, isFilterable: true, sortOrder: 1 },
+  });
+  const sizeAttribute = await prisma.attribute.upsert({
+    where: { name: "سایز" },
+    update: {},
+    create: { name: "سایز", isSelectable: true, isFilterable: true, sortOrder: 2 },
+  });
+
   const colorsData = [
     { name: "Black", hex: "#000000" },
     { name: "White", hex: "#FFFFFF" },
@@ -180,18 +192,15 @@ async function main() {
     { name: "Brown", hex: "#92400E" },
   ];
 
-  for (const color of colorsData) {
-    await prisma.color.upsert({
-      where: { name: color.name },
+  for (const [index, color] of colorsData.entries()) {
+    await prisma.attributeValue.upsert({
+      where: { attributeId_name: { attributeId: colorAttribute.id, name: color.name } },
       update: {},
-      create: color,
+      create: { attributeId: colorAttribute.id, name: color.name, hex: color.hex, sortOrder: index + 1 },
     });
   }
   console.log("  Colors seeded.");
 
-  // ---------------------------------------------------------------------------
-  // 5. Sizes
-  // ---------------------------------------------------------------------------
   const sizesData = [
     { name: "XS", sortOrder: 1 },
     { name: "S", sortOrder: 2 },
@@ -201,10 +210,10 @@ async function main() {
   ];
 
   for (const size of sizesData) {
-    await prisma.size.upsert({
-      where: { name: size.name },
+    await prisma.attributeValue.upsert({
+      where: { attributeId_name: { attributeId: sizeAttribute.id, name: size.name } },
       update: {},
-      create: size,
+      create: { attributeId: sizeAttribute.id, name: size.name, sortOrder: size.sortOrder },
     });
   }
   console.log("  Sizes seeded.");

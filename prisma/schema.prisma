@@ -247,37 +247,49 @@ model Brand {
 }
 
 // ---------------------------------------------------------------------------
-// 9. Color
+// 9. Attribute (dynamic product attributes: رنگ، سایز، جنس، ...)
 // ---------------------------------------------------------------------------
-model Color {
-  id   BigInt @id @default(autoincrement()) @db.UnsignedBigInt
-  name String @unique @db.VarChar(100)
-  hex  String @db.VarChar(7)
+model Attribute {
+  id           BigInt  @id @default(autoincrement()) @db.UnsignedBigInt
+  name         String  @unique @db.VarChar(100)
+  /// System attributes carry a fixed code and cannot be deleted.
+  /// "color" is the built-in color attribute: its values also store a hex code.
+  code         String? @unique @db.VarChar(50)
+  /// The customer picks one value when adding the product to the cart.
+  isSelectable Boolean @default(true) @map("is_selectable")
+  /// Shown as a filter group on the catalog page.
+  isFilterable Boolean @default(true) @map("is_filterable")
+  sortOrder    Int     @default(0) @map("sort_order")
 
   createdAt DateTime? @default(now()) @map("created_at")
   updatedAt DateTime? @updatedAt @map("updated_at")
 
-  productColors  ProductColor[]
-  productVariants ProductVariant[]
+  values AttributeValue[]
 
-  @@map("colors")
+  @@index([sortOrder])
+  @@map("attributes")
 }
 
 // ---------------------------------------------------------------------------
-// 10. Size
+// 10. AttributeValue (items of an attribute, e.g. «مشکی» or «XL»)
 // ---------------------------------------------------------------------------
-model Size {
-  id        BigInt @id @default(autoincrement()) @db.UnsignedBigInt
-  name      String @unique @db.VarChar(50)
-  sortOrder Int    @default(0) @map("sort_order")
+model AttributeValue {
+  id          BigInt  @id @default(autoincrement()) @db.UnsignedBigInt
+  attributeId BigInt  @db.UnsignedBigInt @map("attribute_id")
+  name        String  @db.VarChar(100)
+  /// Only used by the color attribute (#RRGGBB).
+  hex         String? @db.VarChar(7)
+  sortOrder   Int     @default(0) @map("sort_order")
 
   createdAt DateTime? @default(now()) @map("created_at")
   updatedAt DateTime? @updatedAt @map("updated_at")
 
-  productSizes   ProductSize[]
-  productVariants ProductVariant[]
+  attribute Attribute               @relation(fields: [attributeId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  products  ProductAttributeValue[]
 
-  @@map("sizes")
+  @@unique([attributeId, name])
+  @@index([attributeId, sortOrder])
+  @@map("attribute_values")
 }
 
 // ---------------------------------------------------------------------------
@@ -310,11 +322,9 @@ model Product {
   brand          Brand           @relation(fields: [brandId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   images         ProductImage[]
   videos         ProductVideo[]
-  details        ProductDetail[]
-  productColors  ProductColor[]
-  productSizes   ProductSize[]
-  variants       ProductVariant[]
-  reviews        Review[]
+  details         ProductDetail[]
+  attributeValues ProductAttributeValue[]
+  reviews         Review[]
   orderItems     OrderItem[]
   wishlists      Wishlist[]
 
@@ -389,70 +399,24 @@ model ProductDetail {
 }
 
 // ---------------------------------------------------------------------------
-// 15. ProductColor
+// 15. ProductAttributeValue (attribute values linked to a product)
 // ---------------------------------------------------------------------------
-model ProductColor {
-  id        BigInt @id @default(autoincrement()) @db.UnsignedBigInt
-  productId BigInt @db.UnsignedBigInt @map("product_id")
-  colorId   BigInt @db.UnsignedBigInt @map("color_id")
-  image     String? @db.VarChar(500)
+model ProductAttributeValue {
+  id               BigInt  @id @default(autoincrement()) @db.UnsignedBigInt
+  productId        BigInt  @db.UnsignedBigInt @map("product_id")
+  attributeValueId BigInt  @db.UnsignedBigInt @map("attribute_value_id")
+  /// False = shown struck-out and not selectable (e.g. a sold-out size).
+  isAvailable      Boolean @default(true) @map("is_available")
 
   createdAt DateTime? @default(now()) @map("created_at")
   updatedAt DateTime? @updatedAt @map("updated_at")
 
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  color   Color   @relation(fields: [colorId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  product        Product        @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  attributeValue AttributeValue @relation(fields: [attributeValueId], references: [id], onDelete: Cascade, onUpdate: Cascade)
 
-  @@unique([productId, colorId])
-  @@index([colorId])
-  @@map("product_colors")
-}
-
-// ---------------------------------------------------------------------------
-// 16. ProductSize
-// ---------------------------------------------------------------------------
-model ProductSize {
-  id        BigInt  @id @default(autoincrement()) @db.UnsignedBigInt
-  productId BigInt  @db.UnsignedBigInt @map("product_id")
-  sizeId    BigInt  @db.UnsignedBigInt @map("size_id")
-  stock     Int     @default(0)
-  isActive  Boolean @default(true) @map("is_active")
-
-  createdAt DateTime? @default(now()) @map("created_at")
-  updatedAt DateTime? @updatedAt @map("updated_at")
-
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  size    Size    @relation(fields: [sizeId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-
-  @@unique([productId, sizeId])
-  @@index([sizeId])
-  @@map("product_sizes")
-}
-
-// ---------------------------------------------------------------------------
-// 17. ProductVariant
-// ---------------------------------------------------------------------------
-model ProductVariant {
-  id              BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
-  productId       BigInt   @db.UnsignedBigInt @map("product_id")
-  colorId         BigInt?  @db.UnsignedBigInt @map("color_id")
-  sizeId          BigInt?  @db.UnsignedBigInt @map("size_id")
-  sku             String?  @unique @db.VarChar(100)
-  stock           Int      @default(0)
-  priceAdjustment BigInt   @default(0) @db.UnsignedBigInt @map("price_adjustment")
-  isActive        Boolean  @default(true) @map("is_active")
-
-  createdAt DateTime? @default(now()) @map("created_at")
-  updatedAt DateTime? @updatedAt @map("updated_at")
-
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  color   Color?  @relation(fields: [colorId], references: [id], onDelete: SetNull, onUpdate: Cascade)
-  size    Size?   @relation(fields: [sizeId], references: [id], onDelete: SetNull, onUpdate: Cascade)
-
-  @@index([productId])
-  @@index([colorId])
-  @@index([sizeId])
-  @@map("product_variants")
+  @@unique([productId, attributeValueId])
+  @@index([attributeValueId])
+  @@map("product_attribute_values")
 }
 
 // ---------------------------------------------------------------------------
@@ -596,6 +560,9 @@ model OrderItem {
   productImage String? @db.VarChar(500) @map("product_image")
   size         String? @db.VarChar(50)
   color        String? @db.VarChar(100)
+  /// Snapshot of the chosen attribute values: [{ name, value, hex? }].
+  /// `size` / `color` are kept for orders placed before dynamic attributes.
+  options      Json?
   quantity     Int     @default(0) 
   unitPrice    BigInt  @db.UnsignedBigInt @map("unit_price")
   unitDiscount BigInt  @default(0) @db.UnsignedBigInt @map("unit_discount")
@@ -869,11 +836,47 @@ model Media {
   height       Int? @map("height")
   alt          String? @db.VarChar(255) @map("alt")
 
+  // Background optimization pipeline (raw upload -> compressed WebP).
+  // status: pending | processing | ready | failed
+  status          String    @default("ready") @db.VarChar(20) @map("status")
+  /// Raw file as uploaded, kept until the optimized version replaces it.
+  sourceFilename  String?   @db.VarChar(255) @map("source_filename")
+  /// Size in bytes of the file the admin uploaded (before optimization).
+  originalSize    Int?      @map("original_size")
+  /// Average color (#rrggbb) used as a placeholder while thumbnails load.
+  dominantColor   String?   @db.VarChar(9) @map("dominant_color")
+  attempts        Int       @default(0) @map("attempts")
+  processingError String?   @db.Text @map("processing_error")
+  processedAt     DateTime? @map("processed_at")
+
   createdAt DateTime? @default(now()) @map("created_at")
   updatedAt DateTime? @updatedAt @map("updated_at")
 
   folder MediaFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull, onUpdate: Cascade)
 
   @@index([folderId])
+  @@index([status])
+  @@index([sourceFilename])
   @@map("media")
+}
+
+// ---------------------------------------------------------------------------
+// 36. Testimonial (homepage «نظرات مشتریان», managed in admin)
+// ---------------------------------------------------------------------------
+model Testimonial {
+  id        BigInt  @id @default(autoincrement()) @db.UnsignedBigInt
+  name      String  @db.VarChar(255)
+  /// Short line under the name, e.g. «خریدار ست توری» or «تهران».
+  subtitle  String? @db.VarChar(255)
+  content   String  @db.Text
+  rating    Int     @default(5) @db.TinyInt
+  avatar    String? @db.VarChar(500)
+  isActive  Boolean @default(true) @map("is_active")
+  sortOrder Int     @default(0) @map("sort_order")
+
+  createdAt DateTime? @default(now()) @map("created_at")
+  updatedAt DateTime? @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("testimonials")
 }

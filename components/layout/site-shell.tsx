@@ -5,6 +5,7 @@ import { AnnouncementBar } from "@/components/navigation/announcement-bar";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { HEADER_SEARCH_INPUT_ID } from "@/components/navigation/header-search";
 import { MobileBottomNav } from "@/components/navigation/mobile-bottom-nav";
 import { MobileMenuDrawer } from "@/components/navigation/mobile-menu-drawer";
 import { SearchDialog } from "@/components/navigation/search-dialog";
@@ -21,23 +22,35 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   const openCart = () => useCartStore.getState().setDrawerOpen(true);
 
-  // "/" opens the search dialog from anywhere (PRD §7.1), unless the user
-  // is already typing inside a form field.
+  // Desktop has an inline search in the header; smaller screens use the
+  // full-screen search dialog.
+  const openSearch = () => {
+    const inline = document.getElementById(HEADER_SEARCH_INPUT_ID);
+    if (inline && window.matchMedia("(min-width: 1024px)").matches) {
+      inline.focus();
+    } else {
+      setSearchOpen(true);
+    }
+  };
+
+  // "/" or Ctrl/⌘+K opens search from anywhere (PRD §7.1), unless the
+  // user is already typing inside a form field.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const isTyping = target?.closest(
         "input, textarea, [contenteditable='true'], select",
       );
-      if (
-        e.key === "/" &&
-        !isTyping &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey
-      ) {
+      const slash = e.key === "/" && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey;
+      const cmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+      if (slash || cmdK) {
         e.preventDefault();
-        setSearchOpen(true);
+        const inline = document.getElementById(HEADER_SEARCH_INPUT_ID);
+        if (inline && window.matchMedia("(min-width: 1024px)").matches) {
+          inline.focus();
+        } else {
+          setSearchOpen(true);
+        }
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -48,7 +61,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background">
       <AnnouncementBar />
       <Header
-        onOpenSearch={() => setSearchOpen(true)}
+        onOpenSearch={openSearch}
         onOpenMenu={() => setMenuOpen(true)}
         onOpenCart={openCart}
       />
@@ -56,7 +69,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <Footer />
       <MobileBottomNav
         onOpenMenu={() => setMenuOpen(true)}
-        onOpenSearch={() => setSearchOpen(true)}
+        onOpenSearch={openSearch}
         onOpenCart={openCart}
       />
       <MobileMenuDrawer open={menuOpen} onOpenChange={setMenuOpen} />

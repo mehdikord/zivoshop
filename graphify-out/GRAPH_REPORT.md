@@ -1,17 +1,17 @@
-# Graph Report - zivoshop  (2026-11-08)
+# Graph Report - zivoshop  (2026-12-02)
 
 ## Corpus Check
-- 366 files · ~629,229 words
+- 429 files · ~417,151 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 19 file(s) not represented in the graph (top: (none) 13, .css 2, .ico 1)
+- Unclassified: 17 file(s) not represented in the graph (top: (none) 13, .ico 1, .schema 1)
 
 ## Summary
-- 5814 nodes · 9595 edges · 194 communities (108 shown, 86 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 51 edges (avg confidence: 0.88)
-- Token cost: 0 input · 0 output
+- 6401 nodes · 11691 edges · 220 communities (133 shown, 87 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 60 edges (avg confidence: 0.88)
+- Token cost: 235,822 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d4c0df5c`
+- Built from commit: `b326cef9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,21 +20,21 @@
 - prismaNamespace.ts
 - Order.ts
 - User.ts
-- ProductVariant.ts
+- AttributeValue.ts
 - Address.ts
 - Category.ts
 - Review.ts
-- style-guide/page.tsx
+- mobile-menu-drawer.tsx
 - OrderStatusHistory.ts
-- ProductColor.ts
-- Badge
+- ProductAttributeValue.ts
+- order-detail-dialog.tsx
 - City.ts
 - OrderItem.ts
-- ProductSize.ts
+- Attribute.ts
 - Wishlist.ts
 - commonInputTypes.ts
-- Color.ts
-- Size.ts
+- Testimonial.ts
+- types/index.ts
 - prismaNamespaceBrowser.ts
 - Province.ts
 - storefront.ts
@@ -48,11 +48,11 @@
 - ProductVideo.ts
 - ReviewImage.ts
 - Coupon.ts
-- Button
+- utils.ts
 - Brand.ts
 - MediaFolder.ts
 - product-detail-page.tsx
-- pnpm allowBuilds (prisma, esbuild, sharp, unrs-resolver)
+- allowBuilds
 - cart-drawer.tsx
 - Banner.ts
 - PersonalAccessToken.ts
@@ -66,12 +66,12 @@
 - verifyAdminToken
 - logActivity
 - PrismaClient
-- lucide-react
+- formatNumber
 - client.ts
 - enums.ts
-- next
+- auth.ts
 - app/layout.tsx
-- storage.ts
+- media-processing.ts
 - utils.ts
 - jalali-calendar.tsx
 - (dashboard)/page.tsx
@@ -83,8 +83,8 @@
 - toEnglishDigits
 - settings/route.ts
 - package.json
-- media-picker-dialog.tsx
-- admins/route.ts
+- media-library.tsx
+- attributes-manager.tsx
 - components.json
 - Zivo_PRD.md
 - (dashboard)/products/page.tsx
@@ -95,7 +95,7 @@
 - BrandDelegate
 - CategoryDelegate
 - CityDelegate
-- ColorDelegate
+- testimonials-manager.tsx
 - ContactMessageDelegate
 - CouponDelegate
 - FeatureDelegate
@@ -110,37 +110,37 @@
 - PaymentDelegate
 - PersonalAccessTokenDelegate
 - ProductDelegate
-- ProductColorDelegate
+- (dashboard)/orders/page.tsx
 - ProductDetailDelegate
 - ProductImageDelegate
-- ProductSizeDelegate
-- ProductVariantDelegate
+- cart-drawer.tsx
+- Skeleton
 - ProductVideoDelegate
 - ProvinceDelegate
 - ReviewDelegate
 - ReviewImageDelegate
 - SearchLogDelegate
 - SiteSettingDelegate
-- SizeDelegate
+- attributes-admin.ts
 - UserDelegate
 - WishlistDelegate
 - seed-locations.ts
 - users/page.tsx
 - auth.ts
 - zarinpal/route.ts
-- header.tsx
+- header-actions.tsx
 - Prisma__ProductClient
 - db-config.ts
-- devDependencies
+- MediaLibrary
 - scripts
 - categories/page.tsx
 - activity-logger.ts
-- getCatalogOptions
-- search-dialog.tsx
+- seed-demo.ts
+- search-core.tsx
 - filter-store.ts
 - @prisma/client
+- useAuthStore
 - cn
-- settings/page.tsx
 - banner-form-dialog.tsx
 - Prisma__OrderClient
 - Prisma__UserClient
@@ -148,16 +148,16 @@
 - sections/index.ts
 - Prisma__AddressClient
 - Prisma__CategoryClient
-- Prisma__ProductVariantClient
+- sale-showcase.tsx
 - Prisma__ReviewClient
 - Prisma__CityClient
-- Prisma__ColorClient
+- admin-sidebar.tsx
 - Prisma__OrderItemClient
 - Prisma__OrderStatusHistoryClient
-- Prisma__ProductColorClient
-- Prisma__ProductSizeClient
+- category-form.tsx
+- order-status-dialog.tsx
 - Prisma__ProvinceClient
-- Prisma__SizeClient
+- ProductsPage
 - Prisma__WishlistClient
 - Product photography
 - Prisma__AdminClient
@@ -194,7 +194,7 @@
 - 4. سیستم رنگ
 - 63. اولویت‌بندی توسعه
 - README.md
-- getAllBanners
+- testimonials/[id]/route.ts
 - 15. صفحه محصولات
 - 17. سیستم سایزبندی
 - 28. احراز هویت
@@ -209,30 +209,56 @@
 - 3. هویت بصری برند
 - 9. Header
 - سند نیازمندی‌های محصول (PRD)
+- mega-menu.tsx
+- category-showcase.tsx
+- product-views.tsx
+- formatCount
+- media-details-panel.tsx
+- header.tsx
+- AttributeDelegate
+- AttributeValueDelegate
+- ProductAttributeValueDelegate
+- TestimonialDelegate
+- useNavigation
+- logo.tsx
+- accordion.tsx
+- header-search.tsx
+- filter-sheet.tsx
+- enums.ts
+- CheckoutState
+- FilterHandlers
+- admin/shipping-settings/route.ts
+- Prisma__AttributeValueClient
+- Prisma__ProductAttributeValueClient
+- AuthState
+- CartState
+- BrandFormDialog
+- Prisma__AttributeClient
+- Prisma__TestimonialClient
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 206 edges
-2. `next` - 146 edges
-3. `verifyAdminToken()` - 130 edges
-4. `lucide-react` - 121 edges
-5. `Button()` - 119 edges
-6. `react` - 119 edges
-7. `logActivity()` - 86 edges
-8. `extractIp()` - 82 edges
-9. `extractUserAgent()` - 82 edges
-10. `toEnglishDigits()` - 71 edges
+1. `cn()` - 315 edges
+2. `next` - 168 edges
+3. `verifyAdminToken()` - 153 edges
+4. `react` - 141 edges
+5. `lucide-react` - 139 edges
+6. `logActivity()` - 99 edges
+7. `extractIp()` - 95 edges
+8. `extractUserAgent()` - 95 edges
+9. `Button()` - 94 edges
+10. `toEnglishDigits()` - 88 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AdminLoginPage()` --calls--> `toEnglishDigits()`  [EXTRACTED]
-  app/admin/(auth)/login/page.tsx → lib/utils.ts
 - `GET()` --calls--> `verifyAdminToken()`  [EXTRACTED]
   app/api/admin/activity-logs/route.ts → lib/auth.ts
 - `GET()` --calls--> `verifyAdminToken()`  [EXTRACTED]
-  app/api/admin/admins/[id]/route.ts → lib/auth.ts
+  app/api/admin/activity-logs/stats/route.ts → lib/auth.ts
 - `GET()` --calls--> `verifyAdminToken()`  [EXTRACTED]
   app/api/admin/admins/route.ts → lib/auth.ts
 - `GET()` --calls--> `verifyAdminToken()`  [EXTRACTED]
-  app/api/admin/banners/[id]/route.ts → lib/auth.ts
+  app/api/admin/contact-messages/route.ts → lib/auth.ts
+- `POST()` --calls--> `verifyAdminToken()`  [EXTRACTED]
+  app/api/admin/contact-messages/route.ts → lib/auth.ts
 
 ## Import Cycles
 - None detected.
@@ -244,15 +270,15 @@
 - **Head-and-shoulders model portraits** — public_images_editorial_a, public_images_editorial_b, public_images_editorial_coat, public_images_editorial_e, public_images_editorial_f [INFERRED 0.85]
 - **Placeholder fallback assets** — public_images_placeholder_jpg, public_images_placeholder_svg, public_images_product_placeholder_image [INFERRED 0.95]
 
-## Communities (194 total, 86 thin omitted)
+## Communities (220 total, 87 thin omitted)
 
 ### Community 0 - "Product.ts"
 Cohesion: 0.01
-Nodes (195): AggregateProduct, DecimalFieldUpdateOperationsInput, EnumProductStatusFieldUpdateOperationsInput, GetProductAggregateType, GetProductGroupByPayload, NullableIntFieldUpdateOperationsInput, Product$detailsArgs, Product$imagesArgs (+187 more)
+Nodes (173): AggregateProduct, DecimalFieldUpdateOperationsInput, EnumProductStatusFieldUpdateOperationsInput, GetProductAggregateType, GetProductGroupByPayload, NullableIntFieldUpdateOperationsInput, Product$attributeValuesArgs, Product$detailsArgs (+165 more)
 
 ### Community 1 - "prismaNamespace.ts"
 Cohesion: 0.01
-Nodes (190): ActivityLogOrderByRelevanceFieldEnum, ActivityLogScalarFieldEnum, AddressOrderByRelevanceFieldEnum, AddressScalarFieldEnum, AdminOrderByRelevanceFieldEnum, AdminScalarFieldEnum, AnyNull, Args (+182 more)
+Nodes (195): ActivityLogOrderByRelevanceFieldEnum, ActivityLogScalarFieldEnum, AddressOrderByRelevanceFieldEnum, AddressScalarFieldEnum, AdminOrderByRelevanceFieldEnum, AdminScalarFieldEnum, AnyNull, Args (+187 more)
 
 ### Community 2 - "Order.ts"
 Cohesion: 0.02
@@ -262,9 +288,9 @@ Nodes (128): AggregateOrder, EnumOrderStatusFieldUpdateOperationsInput, GetOrder
 Cohesion: 0.02
 Nodes (116): AggregateUser, GetUserAggregateType, GetUserGroupByPayload, User$addressesArgs, User$ordersArgs, User$reviewsArgs, User$searchLogsArgs, User$wishlistsArgs (+108 more)
 
-### Community 4 - "ProductVariant.ts"
+### Community 4 - "AttributeValue.ts"
 Cohesion: 0.02
-Nodes (106): AggregateProductVariant, GetProductVariantAggregateType, GetProductVariantGroupByPayload, ProductVariant$colorArgs, ProductVariant$sizeArgs, ProductVariantAggregateArgs, ProductVariantAvgAggregateInputType, ProductVariantAvgAggregateOutputType (+98 more)
+Nodes (90): AggregateAttributeValue, AttributeValue$productsArgs, AttributeValueAggregateArgs, AttributeValueAttributeIdNameCompoundUniqueInput, AttributeValueAvgAggregateInputType, AttributeValueAvgAggregateOutputType, AttributeValueAvgOrderByAggregateInput, AttributeValueCountAggregateInputType (+82 more)
 
 ### Community 5 - "Address.ts"
 Cohesion: 0.02
@@ -278,21 +304,21 @@ Nodes (104): AggregateCategory, Category$childrenArgs, Category$parentArgs, Cate
 Cohesion: 0.02
 Nodes (104): AggregateReview, GetReviewAggregateType, GetReviewGroupByPayload, Review$imagesArgs, ReviewAggregateArgs, ReviewAvgAggregateInputType, ReviewAvgAggregateOutputType, ReviewAvgOrderByAggregateInput (+96 more)
 
-### Community 8 - "style-guide/page.tsx"
-Cohesion: 0.11
-Nodes (38): metadata, RulesPage(), RULES_SECTIONS, RulesClient(), brandColors, ColorSwatch(), Section(), semanticColors (+30 more)
+### Community 8 - "mobile-menu-drawer.tsx"
+Cohesion: 0.18
+Nodes (20): formatShortDate(), formatToman(), ProductStatus, Fact(), LoadState, ProductDetail, ProductQuickView(), Section() (+12 more)
 
 ### Community 9 - "OrderStatusHistory.ts"
 Cohesion: 0.02
 Nodes (90): AggregateOrderStatusHistory, GetOrderStatusHistoryAggregateType, GetOrderStatusHistoryGroupByPayload, OrderStatusHistory$adminArgs, OrderStatusHistoryAggregateArgs, OrderStatusHistoryAvgAggregateInputType, OrderStatusHistoryAvgAggregateOutputType, OrderStatusHistoryAvgOrderByAggregateInput (+82 more)
 
-### Community 10 - "ProductColor.ts"
+### Community 10 - "ProductAttributeValue.ts"
 Cohesion: 0.02
-Nodes (90): AggregateProductColor, GetProductColorAggregateType, GetProductColorGroupByPayload, ProductColorAggregateArgs, ProductColorAvgAggregateInputType, ProductColorAvgAggregateOutputType, ProductColorAvgOrderByAggregateInput, ProductColorCountAggregateInputType (+82 more)
+Nodes (89): AggregateProductAttributeValue, GetProductAttributeValueAggregateType, GetProductAttributeValueGroupByPayload, ProductAttributeValueAggregateArgs, ProductAttributeValueAvgAggregateInputType, ProductAttributeValueAvgAggregateOutputType, ProductAttributeValueAvgOrderByAggregateInput, ProductAttributeValueCountAggregateInputType (+81 more)
 
-### Community 11 - "Badge"
-Cohesion: 0.17
-Nodes (44): ALIGN_LABELS, Banner, BannersPage(), POSITION_COLORS, POSITION_LABELS, ContactMessage, ContactMessagesPage(), Coupon (+36 more)
+### Community 11 - "order-detail-dialog.tsx"
+Cohesion: 0.06
+Nodes (69): ALIGN_LABELS, Banner, BannersPage(), handleDelete(), loadBanners(), positionBadge(), POSITION_COLORS, POSITION_LABELS (+61 more)
 
 ### Community 12 - "City.ts"
 Cohesion: 0.02
@@ -302,9 +328,9 @@ Nodes (89): AggregateCity, City$addressesArgs, CityAggregateArgs, CityAvgAggrega
 Cohesion: 0.02
 Nodes (89): AggregateOrderItem, GetOrderItemAggregateType, GetOrderItemGroupByPayload, OrderItemAggregateArgs, OrderItemAvgAggregateInputType, OrderItemAvgAggregateOutputType, OrderItemAvgOrderByAggregateInput, OrderItemCountAggregateInputType (+81 more)
 
-### Community 14 - "ProductSize.ts"
-Cohesion: 0.02
-Nodes (89): AggregateProductSize, GetProductSizeAggregateType, GetProductSizeGroupByPayload, ProductSizeAggregateArgs, ProductSizeAvgAggregateInputType, ProductSizeAvgAggregateOutputType, ProductSizeAvgOrderByAggregateInput, ProductSizeCountAggregateInputType (+81 more)
+### Community 14 - "Attribute.ts"
+Cohesion: 0.03
+Nodes (71): AggregateAttribute, Attribute$valuesArgs, AttributeAggregateArgs, AttributeAvgAggregateInputType, AttributeAvgAggregateOutputType, AttributeAvgOrderByAggregateInput, AttributeCountAggregateInputType, AttributeCountAggregateOutputType (+63 more)
 
 ### Community 15 - "Wishlist.ts"
 Cohesion: 0.02
@@ -314,29 +340,29 @@ Nodes (89): AggregateWishlist, GetWishlistAggregateType, GetWishlistGroupByPaylo
 Cohesion: 0.02
 Nodes (85): BigIntFilter, BigIntNullableFilter, BigIntNullableWithAggregatesFilter, BigIntWithAggregatesFilter, BoolFilter, BoolWithAggregatesFilter, DateTimeFilter, DateTimeNullableFilter (+77 more)
 
-### Community 17 - "Color.ts"
-Cohesion: 0.02
-Nodes (83): AggregateColor, Color$productColorsArgs, Color$productVariantsArgs, ColorAggregateArgs, ColorAvgAggregateInputType, ColorAvgAggregateOutputType, ColorAvgOrderByAggregateInput, ColorCountAggregateInputType (+75 more)
+### Community 17 - "Testimonial.ts"
+Cohesion: 0.04
+Nodes (55): AggregateTestimonial, GetTestimonialAggregateType, GetTestimonialGroupByPayload, TestimonialAggregateArgs, TestimonialAvgAggregateInputType, TestimonialAvgAggregateOutputType, TestimonialAvgOrderByAggregateInput, TestimonialCountAggregateInputType (+47 more)
 
-### Community 18 - "Size.ts"
-Cohesion: 0.02
-Nodes (83): AggregateSize, GetSizeAggregateType, GetSizeGroupByPayload, Size$productSizesArgs, Size$productVariantsArgs, SizeAggregateArgs, SizeAvgAggregateInputType, SizeAvgAggregateOutputType (+75 more)
+### Community 18 - "types/index.ts"
+Cohesion: 0.08
+Nodes (34): fetchOrder(), generateMetadata(), OrderDetailPage(), Props, AttributeSelector(), FilterAttribute(), ProductCard(), ProductGrid() (+26 more)
 
 ### Community 19 - "prismaNamespaceBrowser.ts"
 Cohesion: 0.02
-Nodes (82): ActivityLogOrderByRelevanceFieldEnum, ActivityLogScalarFieldEnum, AddressOrderByRelevanceFieldEnum, AddressScalarFieldEnum, AdminOrderByRelevanceFieldEnum, AdminScalarFieldEnum, AnyNull, BannerOrderByRelevanceFieldEnum (+74 more)
+Nodes (80): ActivityLogOrderByRelevanceFieldEnum, ActivityLogScalarFieldEnum, AddressOrderByRelevanceFieldEnum, AddressScalarFieldEnum, AdminOrderByRelevanceFieldEnum, AdminScalarFieldEnum, AnyNull, AttributeOrderByRelevanceFieldEnum (+72 more)
 
 ### Community 20 - "Province.ts"
 Cohesion: 0.02
 Nodes (82): AggregateProvince, GetProvinceAggregateType, GetProvinceGroupByPayload, Province$addressesArgs, Province$citiesArgs, ProvinceAggregateArgs, ProvinceAvgAggregateInputType, ProvinceAvgAggregateOutputType (+74 more)
 
 ### Community 21 - "storefront.ts"
-Cohesion: 0.12
-Nodes (22): GET(), GET(), GET(), POST(), GET(), GET(), findBrandBySlugOrId(), findCategoryBySlugOrId() (+14 more)
+Cohesion: 0.11
+Nodes (24): GET(), GET(), GET(), GET(), POST(), GET(), GET(), AttributeLink (+16 more)
 
 ### Community 22 - "addresses/page.tsx"
-Cohesion: 0.14
-Nodes (32): AccountAddresses(), fetchAddresses(), handleDelete(), handleSave(), handleSetDefault(), refreshAddresses(), ApiAddress, mapApiAddress() (+24 more)
+Cohesion: 0.11
+Nodes (32): AccountAddresses(), closeForm(), handleSave(), ApiAddress, mapApiAddress(), AddressTile(), AttributeDialog(), FlagRow() (+24 more)
 
 ### Community 23 - "Admin.ts"
 Cohesion: 0.03
@@ -374,9 +400,9 @@ Nodes (74): AggregateReviewImage, GetReviewImageAggregateType, GetReviewImageGro
 Cohesion: 0.03
 Nodes (72): AggregateCoupon, Coupon$ordersArgs, CouponAggregateArgs, CouponAvgAggregateInputType, CouponAvgAggregateOutputType, CouponAvgOrderByAggregateInput, CouponCountAggregateInputType, CouponCountAggregateOutputType (+64 more)
 
-### Community 32 - "Button"
-Cohesion: 0.10
-Nodes (34): AccountProfile(), ShippingConfig, ShippingProvinceRow, ShippingSettingsPage(), ContactClient(), handleSubmit(), validate(), digitsOnly() (+26 more)
+### Community 32 - "utils.ts"
+Cohesion: 0.06
+Nodes (38): ShippingConfig, ShippingProvinceRow, ShippingSettingsPage(), ContactClient(), handleSubmit(), validate(), digitsOnly(), NotFound() (+30 more)
 
 ### Community 33 - "Brand.ts"
 Cohesion: 0.03
@@ -387,16 +413,16 @@ Cohesion: 0.03
 Nodes (71): AggregateMediaFolder, GetMediaFolderAggregateType, GetMediaFolderGroupByPayload, MediaFolder$mediaArgs, MediaFolderAggregateArgs, MediaFolderAvgAggregateInputType, MediaFolderAvgAggregateOutputType, MediaFolderAvgOrderByAggregateInput (+63 more)
 
 ### Community 35 - "product-detail-page.tsx"
-Cohesion: 0.08
-Nodes (42): ApiProduct, ColorSelector(), isLightColor(), DiscountBadge(), Price(), ProductCard(), Collapsible(), DetailSection() (+34 more)
+Cohesion: 0.09
+Nodes (29): Price(), Collapsible(), DetailSection(), ProductDetailPage(), handleAdd(), SectionNav(), SECTIONS, SpecRow() (+21 more)
 
-### Community 36 - "pnpm allowBuilds (prisma, esbuild, sharp, unrs-resolver)"
-Cohesion: 0.67
-Nodes (3): pnpm allowBuilds (prisma, esbuild, sharp, unrs-resolver), Prisma, sharp
+### Community 36 - "allowBuilds"
+Cohesion: 0.29
+Nodes (6): allowBuilds, esbuild, prisma, @prisma/engines, sharp, unrs-resolver
 
 ### Community 37 - "cart-drawer.tsx"
-Cohesion: 0.10
-Nodes (42): CartPage(), metadata, CartDrawer(), CartItem(), CartPageClient(), crumbItems, CartSummary(), EmptyCart() (+34 more)
+Cohesion: 0.15
+Nodes (27): CartSummary(), AddressStep(), CheckoutLayout(), crumbItems, CheckoutStepper(), OrderNotesStep(), OrderSummaryStep(), PaymentStep() (+19 more)
 
 ### Community 38 - "Banner.ts"
 Cohesion: 0.03
@@ -435,60 +461,60 @@ Cohesion: 0.04
 Nodes (55): AggregatePage, GetPageAggregateType, GetPageGroupByPayload, PageAggregateArgs, PageAvgAggregateInputType, PageAvgAggregateOutputType, PageAvgOrderByAggregateInput, PageCountAggregateInputType (+47 more)
 
 ### Community 47 - "verifyAdminToken"
-Cohesion: 0.07
-Nodes (34): GET(), DELETE(), GET(), PATCH(), GET(), POST(), GET(), DELETE() (+26 more)
+Cohesion: 0.05
+Nodes (36): metadata, GET(), GET(), POST(), GET(), DELETE(), PATCH(), GET() (+28 more)
 
 ### Community 48 - "logActivity"
-Cohesion: 0.11
-Nodes (39): DELETE(), GET(), PATCH(), DELETE(), GET(), PATCH(), GET(), POST() (+31 more)
+Cohesion: 0.12
+Nodes (46): DELETE(), GET(), PATCH(), DELETE(), GET(), PATCH(), GET(), POST() (+38 more)
 
-### Community 50 - "lucide-react"
-Cohesion: 0.09
-Nodes (32): OrderDetailClient(), AccountOrders(), ApiOrder, TABS, AccountDashboard(), ApiOrder, AdminLoginPage(), OrderCard() (+24 more)
+### Community 50 - "formatNumber"
+Cohesion: 0.13
+Nodes (28): CardTitle(), CopyButton(), OrderDetailClient(), AccountOrders(), ApiOrder, TabKey, TABS, AccountDashboard() (+20 more)
 
 ### Community 51 - "client.ts"
 Cohesion: 0.05
-Nodes (37): ActivityLog, Address, Admin, Banner, Brand, Category, City, Color (+29 more)
+Nodes (34): ActivityLog, Address, Admin, Attribute, AttributeValue, Banner, Brand, Category (+26 more)
 
 ### Community 52 - "enums.ts"
-Cohesion: 0.04
-Nodes (46): ActivityLog, Address, Admin, Banner, Brand, Category, City, Color (+38 more)
+Cohesion: 0.05
+Nodes (36): ActivityLog, Address, Admin, Attribute, AttributeValue, Banner, Brand, Category (+28 more)
 
-### Community 53 - "next"
-Cohesion: 0.09
-Nodes (21): fetchOrder(), generateMetadata(), OrderDetailPage(), Props, metadata, DELETE(), GET(), PATCH() (+13 more)
+### Community 53 - "auth.ts"
+Cohesion: 0.11
+Nodes (26): DELETE(), GET(), PATCH(), GET(), POST(), GET(), POST(), POST() (+18 more)
 
 ### Community 54 - "app/layout.tsx"
-Cohesion: 0.06
-Nodes (45): DashboardLayout(), DEFAULT_SHIPPING_THRESHOLD, GET(), ContactPage(), dynamic, metadata, cormorant, metadata (+37 more)
+Cohesion: 0.10
+Nodes (26): GET(), ContactPage(), dynamic, metadata, cormorant, metadata, RootLayout(), vazirmatn (+18 more)
 
-### Community 55 - "storage.ts"
-Cohesion: 0.11
-Nodes (24): DELETE(), PATCH(), ALLOWED_IMAGE_MIME, ALLOWED_VIDEO_MIME, GET(), getImageSize(), POST(), POST() (+16 more)
+### Community 55 - "media-processing.ts"
+Cohesion: 0.04
+Nodes (74): BulkBody, POST(), runtime, DELETE(), GET(), parseId(), PATCH(), runtime (+66 more)
 
 ### Community 56 - "utils.ts"
-Cohesion: 0.14
-Nodes (23): Chip, FilterActiveBar(), FilterBrands(), FilterCategories(), FilterColors(), isLightColor(), emptyOptions, FilterContext (+15 more)
+Cohesion: 0.21
+Nodes (15): Chip, FilterActiveBar(), FilterBrands(), FilterCategories(), FilterContext, FilterContextValue, useFilterContext(), FilterOnSale() (+7 more)
 
 ### Community 57 - "jalali-calendar.tsx"
-Cohesion: 0.14
-Nodes (25): JalaliCalendar(), JalaliCalendarProps, Popover(), PopoverContent(), PopoverDescription(), PopoverHeader(), PopoverTitle(), PopoverTrigger() (+17 more)
+Cohesion: 0.11
+Nodes (26): JalaliCalendar(), handleSelectDay(), JalaliCalendarProps, Popover(), PopoverContent(), PopoverDescription(), PopoverHeader(), PopoverTitle() (+18 more)
 
 ### Community 58 - "(dashboard)/page.tsx"
 Cohesion: 0.12
 Nodes (21): AdminDashboardPage(), DashboardStats, formatCurrency(), OrdersChart(), statusConfig, StatusData, actions, QuickActions() (+13 more)
 
 ### Community 59 - "sonner"
-Cohesion: 0.14
-Nodes (27): AdminRow, AdminsPage(), formatDate(), statusOptions, BrandRow, ColorRow, ColorsPage(), FeatureRow (+19 more)
+Cohesion: 0.12
+Nodes (18): AdminRow, AdminsPage(), formatDate(), statusOptions, BrandRow, BrandsPage(), FeatureRow, FeaturesPage() (+10 more)
 
 ### Community 60 - "product-listing.tsx"
-Cohesion: 0.09
-Nodes (33): CheckoutFallback(), CheckoutPage(), metadata, metadata, OrderSuccessPage(), CatalogFallback(), generateMetadata(), ProductsPage() (+25 more)
+Cohesion: 0.13
+Nodes (20): GET(), CatalogFallback(), generateMetadata(), ProductsPage(), SearchParams, toSearchParams(), CatalogPagination(), FilterProvider() (+12 more)
 
 ### Community 61 - "dependencies"
-Cohesion: 0.08
-Nodes (24): dependencies, bcryptjs, class-variance-authority, clsx, dotenv, @hookform/resolvers, jalaali-js, jose (+16 more)
+Cohesion: 0.06
+Nodes (32): dependencies, bcryptjs@^3.0.3, class-variance-authority@^0.7.1, clsx@^2.1.1, dotenv@^17.4.2, @hookform/resolvers@^5.9.0, jalaali-js@^2.0.1, jose@^6.2.9 (+24 more)
 
 ### Community 62 - "Editorial fashion photography"
 Cohesion: 0.12
@@ -499,24 +525,24 @@ Cohesion: 0.09
 Nodes (22): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+14 more)
 
 ### Community 64 - "toEnglishDigits"
-Cohesion: 0.11
-Nodes (22): GET(), POST(), GET(), POST(), GET(), POST(), GET(), POST() (+14 more)
+Cohesion: 0.15
+Nodes (21): GET(), parseDate(), BulkBody, BulkFlag, BulkStatus, Failure, FLAGS, parseIds() (+13 more)
 
 ### Community 65 - "settings/route.ts"
 Cohesion: 0.60
 Nodes (5): GET(), PUT(), readStructuredSettings(), validateSettings(), buildSiteSettings()
 
 ### Community 66 - "package.json"
-Cohesion: 0.08
-Nodes (24): eslintConfig, name, private, version, clsx, dotenv, eslint, eslint-config-next (+16 more)
+Cohesion: 0.10
+Nodes (27): eslintConfig, devDependencies, eslint@^9, eslint-config-next@16.2.0, shadcn@^4.18.0, tailwindcss@^4, @tailwindcss/postcss@^4, tsx@^4.23.12 (+19 more)
 
-### Community 67 - "media-picker-dialog.tsx"
-Cohesion: 0.16
-Nodes (23): BrandsPage(), MediaPage(), MediaThumb(), LogoField(), BrandFormDialog(), BrandFormDialogProps, toSlug(), CategoryFormProps (+15 more)
+### Community 67 - "media-library.tsx"
+Cohesion: 0.10
+Nodes (28): handleFile(), BrandFormDialogProps, faNumber, FILE_ACCEPT, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, MEDIA_SORT_OPTIONS, MEDIA_STATUS_OPTIONS (+20 more)
 
-### Community 68 - "admins/route.ts"
-Cohesion: 0.29
-Nodes (9): GET(), POST(), POST(), POST(), POST(), comparePassword(), hashPassword(), setUserAuthCookie() (+1 more)
+### Community 68 - "attributes-manager.tsx"
+Cohesion: 0.11
+Nodes (35): ProductAttributesPage(), AdminAttribute, AdminAttributeValue, ApiResult, attributeApi(), HEX_INPUT_RE, moveItem(), normalizeHex() (+27 more)
 
 ### Community 69 - "components.json"
 Cohesion: 0.11
@@ -527,92 +553,132 @@ Cohesion: 0.04
 Nodes (51): 10. صفحه اصلی, 11. Hero Slider, 12. بخش مزایای خرید, 13. دسته‌بندی‌ها, 14. Product Card, 16. مدل محصول, 18. سیستم رنگ محصول, 1. معرفی محصول (+43 more)
 
 ### Community 71 - "(dashboard)/products/page.tsx"
-Cohesion: 0.33
-Nodes (6): Brand, Category, formatPrice(), ProductRow, ProductsPage(), statusConfig
+Cohesion: 0.16
+Nodes (19): Meta, Option, TONES, BulkPayload, BulkResult, DEFAULT_FILTERS, faNumber, FLAG_LABELS (+11 more)
+
+### Community 79 - "testimonials-manager.tsx"
+Cohesion: 0.11
+Nodes (25): TestimonialsPage(), Errors, FieldError(), RATING_LABELS, TestimonialDialog(), fa(), Kpi(), Meta (+17 more)
+
+### Community 94 - "(dashboard)/orders/page.tsx"
+Cohesion: 0.09
+Nodes (28): Avatar(), BULK_TARGETS, csvCell(), DATE_PRESETS, DatePreset, EmptyState(), endOfDay(), ItemStack() (+20 more)
+
+### Community 97 - "cart-drawer.tsx"
+Cohesion: 0.13
+Nodes (20): CartPage(), metadata, CartDrawer(), handleRemove(), CartItem(), CartPageClient(), handleRemove(), crumbItems (+12 more)
+
+### Community 98 - "Skeleton"
+Cohesion: 0.12
+Nodes (24): CheckoutFallback(), CheckoutPage(), metadata, metadata, OrderFailedPage(), metadata, OrderSuccessPage(), ProductLoading() (+16 more)
+
+### Community 105 - "attributes-admin.ts"
+Cohesion: 0.20
+Nodes (25): DELETE(), findValue(), Params, PATCH(), DELETE(), Params, PATCH(), Params (+17 more)
 
 ### Community 108 - "seed-locations.ts"
-Cohesion: 0.19
+Cohesion: 0.21
 Nodes (14): adapter, candidates, CityRow, cleanName(), FA_TO_EN, main(), makeUniqueSlug(), parseCities() (+6 more)
 
 ### Community 109 - "users/page.tsx"
-Cohesion: 0.20
+Cohesion: 0.16
 Nodes (12): formatDate(), statusOptions, UserDetail, UserRow, UsersPage(), formatCurrency(), formatDate(), statusConfig (+4 more)
 
 ### Community 110 - "auth.ts"
-Cohesion: 0.17
-Nodes (12): POST(), POST(), GET(), apiError(), ApiResponse, apiSuccess(), AdminPayload, JWT_SECRET (+4 more)
+Cohesion: 0.23
+Nodes (9): POST(), POST(), GET(), apiError(), ApiResponse, apiSuccess(), setAdminAuthCookie(), signAdminToken() (+1 more)
 
 ### Community 111 - "zarinpal/route.ts"
 Cohesion: 0.24
 Nodes (10): GET(), POST(), getBaseUrl(), getMerchantId(), requestPayment(), verifyPayment(), ZARINPAL_ERRORS, ZarinpalRequestPayload (+2 more)
 
-### Community 112 - "header.tsx"
-Cohesion: 0.10
-Nodes (26): CountBadge(), Header(), HeaderProps, SiteShell(), AnnouncementBar(), AnnouncementConfig, DEFAULT_CONFIG, digitsOnly() (+18 more)
+### Community 112 - "header-actions.tsx"
+Cohesion: 0.18
+Nodes (18): RowActions(), folderButton(), RowActionsMenu(), StatusMenu(), AccountMenu(), firstName(), DropdownMenu(), DropdownMenuCheckboxItem() (+10 more)
 
 ### Community 114 - "db-config.ts"
-Cohesion: 0.21
-Nodes (10): DbConfig, DEV_FALLBACK, getDbConfig(), parseDatabaseUrl(), positiveInt(), createPrismaClient(), PrismaClient, adapter (+2 more)
+Cohesion: 0.19
+Nodes (11): DbConfig, DEV_FALLBACK, getDbConfig(), parseDatabaseUrl(), positiveInt(), createPrismaClient(), @prisma/adapter-mariadb@^7.9.1, PrismaClient (+3 more)
 
-### Community 115 - "devDependencies"
-Cohesion: 0.17
-Nodes (12): devDependencies, eslint, eslint-config-next, shadcn, tailwindcss, @tailwindcss/postcss, tsx, tw-animate-css (+4 more)
+### Community 115 - "MediaLibrary"
+Cohesion: 0.10
+Nodes (22): isAllowedType(), BulkButton(), EmptyState(), IconAction(), MediaLibrary(), bulk(), changeDensity(), changeView() (+14 more)
 
 ### Community 116 - "scripts"
-Cohesion: 0.17
-Nodes (12): scripts, build, db:generate, db:migrate, db:migrate:dev, db:reset, db:seed, db:seed:locations (+4 more)
+Cohesion: 0.15
+Nodes (13): scripts, build, db:generate, db:migrate, db:migrate:dev, db:reset, db:seed, db:seed:demo (+5 more)
 
 ### Community 117 - "categories/page.tsx"
-Cohesion: 0.36
-Nodes (7): CategoriesPage(), CategoryItem, CategoryTree(), CategoryTreeProps, TreeNode(), CategoryFormDialog(), toSlug()
+Cohesion: 0.16
+Nodes (16): CategoriesPage(), ListSkeleton(), Segmented(), StatCard(), STATUS_FILTERS, StatusFilter, ViewMode, buildCategoryTree() (+8 more)
 
 ### Community 118 - "activity-logger.ts"
-Cohesion: 0.25
-Nodes (9): GET(), ActivityAction, ActivityActionLabels, ActivityLogEntry, buffer, ensureTimer(), flushBuffer(), registerShutdownHandler() (+1 more)
+Cohesion: 0.24
+Nodes (10): GET(), ActivityAction, ActivityActionLabels, ActivityLogEntry, buffer, ensureTimer(), flushBuffer(), registerShutdownHandler() (+2 more)
 
-### Community 119 - "getCatalogOptions"
-Cohesion: 0.60
-Nodes (3): GET(), CatalogOptions, getCatalogOptions()
+### Community 119 - "seed-demo.ts"
+Cohesion: 0.11
+Nodes (25): BANNERS, between(), BRAND_FA, CATALOG, CATEGORY_FA, COLOR_FA, CUSTOMERS, Def (+17 more)
 
-### Community 120 - "search-dialog.tsx"
-Cohesion: 0.22
-Nodes (12): AccountWishlist(), EmptyState(), EmptyStateProps, SearchDialog(), SearchDialogProps, SuggestionGroup, addRecentSearch(), clearRecentSearches() (+4 more)
+### Community 120 - "search-core.tsx"
+Cohesion: 0.19
+Nodes (24): BrandChip(), CategoryRow(), CategoryTile(), EmptyView(), escapeRegExp(), Highlight(), IdleView(), LoadingView() (+16 more)
 
 ### Community 121 - "filter-store.ts"
-Cohesion: 0.29
-Nodes (9): useFilters(), activeFilterCount(), applyFilters(), FilterState, FilterValues, initialState, SORT_OPTIONS, SortOption (+1 more)
+Cohesion: 0.24
+Nodes (9): useFilters(), zustand, activeFilterCount(), applyFilters(), FilterState, FilterValues, initialState, SORT_OPTIONS (+1 more)
 
 ### Community 122 - "@prisma/client"
 Cohesion: 0.18
-Nodes (5): config, decodeBase64AsWasm(), LogOptions, PrismaClientConstructor, @prisma/client
+Nodes (6): @prisma/client@^7.9.1, config, decodeBase64AsWasm(), LogOptions, PrismaClientConstructor, @prisma/client
 
-### Community 123 - "cn"
-Cohesion: 0.11
-Nodes (27): AccountLayout(), BREADCRUMB_MAP, AccountNav(), NAV_ITEMS, NavItem(), StatsCardProps, ErrorState(), ErrorStatePresets (+19 more)
+### Community 123 - "useAuthStore"
+Cohesion: 0.07
+Nodes (42): AccountLayout(), ORDER_DETAIL, PAGES, AccountProfile(), SectionHead(), SubmitButton(), LoginPage(), metadata (+34 more)
 
-### Community 124 - "settings/page.tsx"
-Cohesion: 0.12
-Nodes (27): emptySettings(), FieldError(), FieldName, SectionHeader(), SettingsField(), SettingsFieldProps, SiteSettingsPage(), SocialField() (+19 more)
+### Community 124 - "cn"
+Cohesion: 0.09
+Nodes (49): emptySettings(), FieldError(), FieldName, LogoField(), SectionHeader(), SettingsField(), SettingsFieldProps, SiteSettingsPage() (+41 more)
 
 ### Community 125 - "banner-form-dialog.tsx"
-Cohesion: 0.16
-Nodes (25): ALIGN_LABELS, BannerFormData, BannerFormDialog(), BannerFormDialogProps, bannerSchema, POSITION_LABELS, CouponFormData, CouponFormDialog() (+17 more)
+Cohesion: 0.14
+Nodes (24): ALIGN_LABELS, BannerFormData, BannerFormDialog(), BannerFormDialogProps, bannerSchema, POSITION_LABELS, CouponFormData, CouponFormDialog() (+16 more)
 
 ### Community 128 - "about-client.tsx"
 Cohesion: 0.32
 Nodes (6): AboutClient(), MILESTONES, TEAM, VALUES, AboutPage(), metadata
 
 ### Community 129 - "sections/index.ts"
-Cohesion: 0.25
-Nodes (13): GET(), HomePage(), Brands(), CampaignBanner(), CategoryCards(), Feature, Features, ProductSection() (+5 more)
+Cohesion: 0.17
+Nodes (17): HomePage(), Brands(), CampaignBanner(), Feature, features, Features(), SaleSection(), SaleSectionSkeleton() (+9 more)
+
+### Community 132 - "sale-showcase.tsx"
+Cohesion: 0.10
+Nodes (15): AnnouncementBar(), AnnouncementConfig, DEFAULT_CONFIG, digitsOnly(), GRID_BG, NOISE_BG, RailButton(), SALE_HREF (+7 more)
+
+### Community 135 - "admin-sidebar.tsx"
+Cohesion: 0.16
+Nodes (17): DashboardLayout(), adminNavGroups, NavGroup, NavItem, AdminHeader(), AdminInfo, SEGMENT_LABELS, segmentLabel() (+9 more)
+
+### Community 138 - "category-form.tsx"
+Cohesion: 0.14
+Nodes (18): EditCategoryPage(), NewCategoryPage(), Card(), CategoryForm(), handleNameChange(), handleSave(), validate(), CategoryFormProps (+10 more)
+
+### Community 139 - "order-status-dialog.tsx"
+Cohesion: 0.19
+Nodes (16): eligibleFor(), OrderStatusDialog(), OrderStatusDialogProps, faNumber, getStatusMeta(), ORDER_STATUS_META, OrderStatusMeta, StatusPill() (+8 more)
+
+### Community 141 - "ProductsPage"
+Cohesion: 0.12
+Nodes (12): LoadingSkeleton(), Pager(), parseStoredFilters(), ProductsPage(), changeView(), removeChip(), updateFilter(), readStorage() (+4 more)
 
 ### Community 143 - "Product photography"
 Cohesion: 0.40
 Nodes (5): Flat lay: black tee, grey trousers, white sneakers, watch, Placeholder image (beige, generic image glyph) JPG, Placeholder image SVG (800x800, #F4F1EC bg, sun+mountain glyph), Product photography, Product: plain white crew-neck t-shirt on model
 
 ### Community 155 - "product-form.tsx"
-Cohesion: 0.15
-Nodes (19): EditProductPage(), NewProductPage(), Card(), Color, EMPTY_FORM, FieldError(), formatToman(), FormState (+11 more)
+Cohesion: 0.07
+Nodes (30): EditProductPage(), NewProductPage(), ProductAttributesField(), attributeIdsFrom(), Card(), comparable(), EMPTY_FORM, FieldError() (+22 more)
 
 ### Community 165 - "PrismaClientBaseOptions"
 Cohesion: 0.67
@@ -623,20 +689,20 @@ Cohesion: 0.23
 Nodes (10): GET(), GET(), generateMetadata(), generateStaticParams(), Params, ProductPage(), revalidate, getProductBySlug() (+2 more)
 
 ### Community 171 - "activity-logs/page.tsx"
-Cohesion: 0.29
+Cohesion: 0.19
 Nodes (10): ACTION_GROUPS, ActivityLog, ActivityLogsPage(), ActivityStats, DetailRow(), getActionColor(), getActionIcon(), LogDetailModal() (+2 more)
 
 ### Community 172 - "product-section.tsx"
-Cohesion: 0.33
-Nodes (6): fetchers, ProductKind, fetchBestsellerProducts(), fetchDiscountedProducts(), fetchNewestProducts(), rejectProducts()
+Cohesion: 0.27
+Nodes (7): fetchers, ProductKind, ProductSection(), fetchBestsellerProducts(), fetchDiscountedProducts(), fetchNewestProducts(), rejectProducts()
 
 ### Community 173 - "hero-slider.tsx"
-Cohesion: 0.39
-Nodes (7): HeroSlide, HeroSlider(), HeroSliderSkeleton(), prefersReducedMotion(), SideBanner, SideBannerCard(), SideBannerPlaceholder()
+Cohesion: 0.22
+Nodes (5): HeroSlider(), HeroSliderSkeleton(), prefersReducedMotion(), SideBannerCard(), SideBannerPlaceholder()
 
 ### Community 174 - "(dashboard)/orders/[id]/page.tsx"
-Cohesion: 0.29
-Nodes (6): OrderDetailData, PAYMENT_STATUS_MAP, STATUS_COLORS, STATUS_ICONS, STATUS_LABELS, VALID_TRANSITIONS
+Cohesion: 0.16
+Nodes (22): Card(), Chip(), dateTime(), DetailSkeleton(), FLOW, FLOW_LABELS, InfoCell(), OrderDetailData (+14 more)
 
 ### Community 175 - "38. Footer"
 Cohesion: 0.40
@@ -653,6 +719,10 @@ Nodes (4): 63. اولویت‌بندی توسعه, P0 --- ضروری, P1 --- م�
 ### Community 178 - "README.md"
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
+
+### Community 179 - "testimonials/[id]/route.ts"
+Cohesion: 0.24
+Nodes (14): DELETE(), fail(), find(), GET(), Params, PATCH(), GET(), POST() (+6 more)
 
 ### Community 180 - "15. صفحه محصولات"
 Cohesion: 0.67
@@ -678,6 +748,62 @@ Nodes (3): 7.1 موبایل, 7.2 Bottom Dock موبایل, 7. Responsive Design
 Cohesion: 0.67
 Nodes (3): 8. ساختار کلی سایت, صفحات اصلی, صفحات حساب کاربری
 
+### Community 194 - "mega-menu.tsx"
+Cohesion: 0.19
+Nodes (13): NavigationContext, Panel, EMPTY, responseCache, SearchState, catalogHref, EMPTY_NAVIGATION, NavBrand (+5 more)
+
+### Community 195 - "category-showcase.tsx"
+Cohesion: 0.21
+Nodes (13): GET(), CategoryCards(), bentoSpans(), CategoryShowcase(), onRailScroll(), CategoryTile, pad(), Span (+5 more)
+
+### Community 196 - "product-views.tsx"
+Cohesion: 0.26
+Nodes (16): discountPercentOf(), fa(), ProductRow, STOCK_STYLES, StockLevel, stockLevel(), Props, Flags() (+8 more)
+
+### Community 197 - "formatCount"
+Cohesion: 0.20
+Nodes (10): MediaPage(), optimizeAll(), StatCard(), formatBytes(), formatCount(), MediaStats, JobRow(), Props (+2 more)
+
+### Community 198 - "media-details-panel.tsx"
+Cohesion: 0.24
+Nodes (12): InfoRow(), MediaDetailsPanel(), PanelBody(), copyUrl(), absoluteUrl(), copyText(), fileExtension(), formatMediaDate() (+4 more)
+
+### Community 199 - "header.tsx"
+Cohesion: 0.22
+Nodes (11): HamburgerIcon(), Header(), HeaderProps, MainRow(), MobileSearchTrigger(), RowBackground(), SlideRow(), CartButton() (+3 more)
+
+### Community 204 - "useNavigation"
+Cohesion: 0.20
+Nodes (11): useNavigation(), BrandsPanel(), CatalogPanel(), MegaMenu(), clearTimers(), closeNow(), closeSoon(), openSoon() (+3 more)
+
+### Community 205 - "logo.tsx"
+Cohesion: 0.25
+Nodes (9): AdminLoginPage(), FEATURES, metadata, safeNextPath(), useBranding(), IMAGE_HEIGHT, Logo(), LogoProps (+1 more)
+
+### Community 206 - "accordion.tsx"
+Cohesion: 0.36
+Nodes (8): metadata, RulesPage(), RULES_SECTIONS, RulesClient(), Accordion(), AccordionContent(), AccordionItem(), AccordionTrigger()
+
+### Community 207 - "header-search.tsx"
+Cohesion: 0.27
+Nodes (7): HEADER_SEARCH_INPUT_ID, HeaderSearch(), useRotatingHint(), PageScrim(), subscribe(), Key(), SearchKeyboardHints()
+
+### Community 208 - "filter-sheet.tsx"
+Cohesion: 0.40
+Nodes (8): FilterSheet(), Drawer(), DrawerContent(), DrawerFooter(), DrawerHeader(), DrawerOverlay(), DrawerPortal(), DrawerTitle()
+
+### Community 209 - "enums.ts"
+Cohesion: 0.20
+Nodes (9): ActivityUserType, BannerAlign, BannerPosition, CouponType, OrderStatus, PaymentStatus, ProductDetailType, ProductStatus (+1 more)
+
+### Community 212 - "admin/shipping-settings/route.ts"
+Cohesion: 0.38
+Nodes (5): DEFAULT_SHIPPING_FEE, DEFAULT_SHIPPING_THRESHOLD, GET(), PUT(), readShippingConfig()
+
+### Community 217 - "BrandFormDialog"
+Cohesion: 0.40
+Nodes (4): BrandFormDialog(), handleNameChange(), handleSave(), toSlug()
+
 ## Ambiguous Edges - Review These
 - `Clothing rack / retail display imagery` → `Street style: woman in plaid coat with burgundy studded bag (not a rack)`  [AMBIGUOUS]
   public/images/rack-clothes.jpg · relation: conceptually_related_to
@@ -687,23 +813,23 @@ Nodes (3): 8. ساختار کلی سایت, صفحات اصلی, صفحات حس
   public/images/beauty-1.jpg · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **23 isolated node(s):** `mariadb`, `react-dom`, `@tailwindcss/postcss`, `@types/node`, `@types/react` (+18 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4655 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **86 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 isolated node(s):** `imgs`, `Flat lay: black tee, grey trousers, white sneakers, watch`, `Product: plain white crew-neck t-shirt on model`, `Product shot: black 705 logo t-shirt on wooden hanger`, `Product shot: blush satin jogger pants on model` (+5 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4691 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **87 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `@prisma/client` connect `@prisma/client` to `Product.ts`, `prismaNamespace.ts`, `Order.ts`, `User.ts`, `ProductVariant.ts`, `Address.ts`, `Category.ts`, `Review.ts`, `OrderStatusHistory.ts`, `ProductColor.ts`, `City.ts`, `OrderItem.ts`, `ProductSize.ts`, `Wishlist.ts`, `commonInputTypes.ts`, `Color.ts`, `Size.ts`, `prismaNamespaceBrowser.ts`, `Province.ts`, `Admin.ts`, `Media.ts`, `Payment.ts`, `ProductDetail.ts`, `SearchLog.ts`, `ProductImage.ts`, `ProductVideo.ts`, `ReviewImage.ts`, `Coupon.ts`, `Brand.ts`, `MediaFolder.ts`, `Banner.ts`, `PersonalAccessToken.ts`, `ActivityLog.ts`, `PasswordResetToken.ts`, `SiteSetting.ts`, `ContactMessage.ts`, `Feature.ts`, `Newsletter.ts`, `Page.ts`, `client.ts`, `package.json`?**
-  _High betweenness centrality (0.393) - this node is a cross-community bridge._
-- **What connects `mariadb`, `react-dom`, `@tailwindcss/postcss` to the rest of the system?**
-  _23 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `@prisma/client` connect `@prisma/client` to `Product.ts`, `prismaNamespace.ts`, `Order.ts`, `User.ts`, `AttributeValue.ts`, `Address.ts`, `Category.ts`, `Review.ts`, `OrderStatusHistory.ts`, `ProductAttributeValue.ts`, `City.ts`, `OrderItem.ts`, `Attribute.ts`, `Wishlist.ts`, `commonInputTypes.ts`, `Testimonial.ts`, `prismaNamespaceBrowser.ts`, `Province.ts`, `Admin.ts`, `Media.ts`, `Payment.ts`, `ProductDetail.ts`, `SearchLog.ts`, `ProductImage.ts`, `ProductVideo.ts`, `ReviewImage.ts`, `Coupon.ts`, `Brand.ts`, `MediaFolder.ts`, `Banner.ts`, `PersonalAccessToken.ts`, `ActivityLog.ts`, `PasswordResetToken.ts`, `SiteSetting.ts`, `ContactMessage.ts`, `Feature.ts`, `Newsletter.ts`, `Page.ts`, `client.ts`, `package.json`?**
+  _High betweenness centrality (0.422) - this node is a cross-community bridge._
+- **What connects `imgs`, `Flat lay: black tee, grey trousers, white sneakers, watch`, `Product: plain white crew-neck t-shirt on model` to the rest of the system?**
+  _10 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Product.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.01020408163265306 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `Button` to `sections/index.ts`, `style-guide/page.tsx`, `Badge`, `addresses/page.tsx`, `product-form.tsx`, `product-detail-page.tsx`, `cart-drawer.tsx`, `activity-logs/page.tsx`, `product-section.tsx`, `hero-slider.tsx`, `(dashboard)/orders/[id]/page.tsx`, `lucide-react`, `app/layout.tsx`, `utils.ts`, `jalali-calendar.tsx`, `(dashboard)/page.tsx`, `sonner`, `product-listing.tsx`, `package.json`, `media-picker-dialog.tsx`, `(dashboard)/products/page.tsx`, `users/page.tsx`, `header.tsx`, `categories/page.tsx`, `search-dialog.tsx`, `cn`, `settings/page.tsx`, `banner-form-dialog.tsx`?**
-  _High betweenness centrality (0.079) - this node is a cross-community bridge._
+  _Cohesion score 0.011494252873563218 - nodes in this community are weakly interconnected._
+- **Why does `lucide-react` connect `utils.ts` to `about-client.tsx`, `sections/index.ts`, `sale-showcase.tsx`, `admin-sidebar.tsx`, `mobile-menu-drawer.tsx`, `category-form.tsx`, `order-detail-dialog.tsx`, `order-status-dialog.tsx`, `types/index.ts`, `addresses/page.tsx`, `product-form.tsx`, `product-detail-page.tsx`, `cart-drawer.tsx`, `activity-logs/page.tsx`, `product-section.tsx`, `(dashboard)/orders/[id]/page.tsx`, `formatNumber`, `app/layout.tsx`, `utils.ts`, `jalali-calendar.tsx`, `(dashboard)/page.tsx`, `sonner`, `product-listing.tsx`, `dependencies`, `mega-menu.tsx`, `media-library.tsx`, `attributes-manager.tsx`, `formatCount`, `media-details-panel.tsx`, `(dashboard)/products/page.tsx`, `product-views.tsx`, `header.tsx`, `category-showcase.tsx`, `package.json`, `logo.tsx`, `accordion.tsx`, `testimonials-manager.tsx`, `header-search.tsx`, `filter-sheet.tsx`, `(dashboard)/orders/page.tsx`, `cart-drawer.tsx`, `users/page.tsx`, `header-actions.tsx`, `categories/page.tsx`, `search-core.tsx`, `useAuthStore`, `cn`, `banner-form-dialog.tsx`?**
+  _High betweenness centrality (0.115) - this node is a cross-community bridge._
 - **Should `prismaNamespace.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.010471204188481676 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.01020408163265306 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

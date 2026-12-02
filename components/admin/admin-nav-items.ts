@@ -13,6 +13,7 @@ import {
   Activity,
   Home,
   Images,
+  MessageSquareQuote,
   SlidersHorizontal,
   Truck,
   type LucideIcon,
@@ -76,7 +77,7 @@ export const adminNavGroups: NavGroup[] = [
       },
       {
         icon: SlidersHorizontal,
-        label: "ویژگی محصولات",
+        label: "ویژگی‌های محصول",
         href: "/admin/product-attributes",
       },
     ],
@@ -118,6 +119,11 @@ export const adminNavGroups: NavGroup[] = [
         icon: Image,
         label: "بنرها",
         href: "/admin/banners",
+      },
+      {
+        icon: MessageSquareQuote,
+        label: "نظرات مشتریان",
+        href: "/admin/testimonials",
       },
       {
         icon: FileText,

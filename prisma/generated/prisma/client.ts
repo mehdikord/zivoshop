@@ -82,15 +82,15 @@ export type Category = Prisma.CategoryModel
  */
 export type Brand = Prisma.BrandModel
 /**
- * Model Color
+ * Model Attribute
  * 
  */
-export type Color = Prisma.ColorModel
+export type Attribute = Prisma.AttributeModel
 /**
- * Model Size
+ * Model AttributeValue
  * 
  */
-export type Size = Prisma.SizeModel
+export type AttributeValue = Prisma.AttributeValueModel
 /**
  * Model Product
  * 
@@ -112,20 +112,10 @@ export type ProductVideo = Prisma.ProductVideoModel
  */
 export type ProductDetail = Prisma.ProductDetailModel
 /**
- * Model ProductColor
+ * Model ProductAttributeValue
  * 
  */
-export type ProductColor = Prisma.ProductColorModel
-/**
- * Model ProductSize
- * 
- */
-export type ProductSize = Prisma.ProductSizeModel
-/**
- * Model ProductVariant
- * 
- */
-export type ProductVariant = Prisma.ProductVariantModel
+export type ProductAttributeValue = Prisma.ProductAttributeValueModel
 /**
  * Model Review
  * 
@@ -221,3 +211,8 @@ export type MediaFolder = Prisma.MediaFolderModel
  * 
  */
 export type Media = Prisma.MediaModel
+/**
+ * Model Testimonial
+ * 
+ */
+export type Testimonial = Prisma.TestimonialModel

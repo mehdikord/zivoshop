@@ -37,19 +37,14 @@ export function FilterActiveBar() {
     });
   }
 
-  for (const size of query.sizes) {
+  for (const valueId of query.values) {
+    const attribute = options.attributes.find((a) => a.values.some((v) => v.id === valueId));
+    const value = attribute?.values.find((v) => v.id === valueId);
+    if (!attribute || !value) continue;
     chips.push({
-      key: `size-${size}`,
-      label: `سایز ${size}`,
-      onRemove: () => handlers.onToggleSize(size),
-    });
-  }
-
-  for (const color of query.colors) {
-    chips.push({
-      key: `color-${color}`,
-      label: color,
-      onRemove: () => handlers.onToggleColor(color),
+      key: `attr-${valueId}`,
+      label: `${attribute.name}: ${value.name}`,
+      onRemove: () => handlers.onToggleValue(valueId),
     });
   }
 

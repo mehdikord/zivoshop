@@ -1,24 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { mapProduct } from "@/lib/storefront";
-
-const productInclude = {
-  category: { select: { id: true, name: true, slug: true, image: true } },
-  brand: { select: { id: true, name: true, slug: true, logo: true } },
-  images: { select: { path: true, sortOrder: true }, orderBy: { sortOrder: "asc" as const } },
-  videos: { select: { url: true } },
-  productColors: { select: { color: { select: { id: true, name: true, hex: true } }, image: true }, orderBy: { color: { name: "asc" as const } } },
-  productSizes: { select: { size: { select: { id: true, name: true } }, stock: true, isActive: true }, orderBy: { size: { sortOrder: "asc" as const } } },
-  reviews: {
-    include: {
-      user: { select: { name: true } },
-      images: { select: { path: true } },
-    },
-    orderBy: { createdAt: "desc" as const },
-    take: 20,
-  },
-  details: { select: { type: true, content: true, src: true, alt: true, sortOrder: true }, orderBy: { sortOrder: "asc" as const } },
-} as const;
+import { mapProduct, productInclude } from "@/lib/storefront";
 
 export async function POST(request: NextRequest) {
   try {
@@ -39,9 +21,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const bigintIds = ids.map((id) => BigInt(id));
+    const validIds = ids.map(String).filter((id) => /^\d{1,19}$/.test(id));
     const products = await prisma.product.findMany({
-      where: { id: { in: bigintIds }, status: "active" },
+      where: { id: { in: validIds.map((id) => BigInt(id)) }, status: "active" },
       include: productInclude,
     });
 
@@ -49,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     // Preserve original order of requested ids
     const idToProduct = new Map(mapped.map((p) => [p.id, p]));
-    const ordered = ids.map((id) => idToProduct.get(id)).filter(Boolean);
+    const ordered = validIds.map((id) => idToProduct.get(id)).filter(Boolean);
 
     return NextResponse.json({
       success: true,

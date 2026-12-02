@@ -10,8 +10,7 @@ export async function GET(request: NextRequest) {
     const pageSize = Math.min(100, Math.max(1, parseInt(searchParams.get("pageSize") ?? "12")));
     const category = searchParams.get("category") ?? undefined;
     const brands = searchParams.get("brands")?.split(",").filter(Boolean) ?? undefined;
-    const sizes = searchParams.get("sizes")?.split(",").filter(Boolean) ?? undefined;
-    const colors = searchParams.get("colors")?.split(",").filter(Boolean) ?? undefined;
+    const values = searchParams.get("attrs")?.split(",").filter(Boolean) ?? undefined;
     const minPrice = searchParams.get("minPrice") ? Number(searchParams.get("minPrice")) : undefined;
     const maxPrice = searchParams.get("maxPrice") ? Number(searchParams.get("maxPrice")) : undefined;
     const onSale = searchParams.get("onSale") === "true" ? true : undefined;
@@ -24,8 +23,7 @@ export async function GET(request: NextRequest) {
       pageSize,
       category,
       brands,
-      sizes,
-      colors,
+      values,
       minPrice,
       maxPrice,
       onSale,

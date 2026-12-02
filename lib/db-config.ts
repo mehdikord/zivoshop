@@ -41,7 +41,9 @@ function parseDatabaseUrl(url: string | undefined) {
       host: u.hostname || DEV_FALLBACK.host,
       port: u.port ? Number(u.port) : DEV_FALLBACK.port,
       user: decodeURIComponent(u.username) || DEV_FALLBACK.user,
-      password: decodeURIComponent(u.password) || DEV_FALLBACK.password,
+      // An empty password in the URL (e.g. mysql://root:@host/db) is a valid,
+      // intentional value: never substitute the fallback for it.
+      password: decodeURIComponent(u.password),
       database: (u.pathname ?? "").replace(/^\//, "") || DEV_FALLBACK.database,
     };
   } catch {

@@ -6,8 +6,8 @@ export type CatalogQuery = {
   category: string;
   categorySlug: string;
   brands: string[];
-  sizes: string[];
-  colors: string[];
+  /** Selected attribute value ids (رنگ، سایز، ...). */
+  values: string[];
   minPrice: number;
   maxPrice: number;
   onSale: boolean;
@@ -22,8 +22,7 @@ export function emptyCatalogQuery(): CatalogQuery {
     category: "",
     categorySlug: "",
     brands: [],
-    sizes: [],
-    colors: [],
+    values: [],
     minPrice: 0,
     maxPrice: 0,
     onSale: false,
@@ -55,9 +54,9 @@ export function parseCatalogParams(sp: URLSearchParams): CatalogQuery {
   return {
     category: sp.get("category") ?? "",
     categorySlug: sp.get("category") ?? "",
-    brands: asList(sp.get("brands")),
-    sizes: asList(sp.get("sizes")),
-    colors: asList(sp.get("colors")),
+    // `?brand=slug` is accepted as an alias (used by brand links site-wide).
+    brands: asList(sp.get("brands") ?? sp.get("brand")),
+    values: asList(sp.get("attrs")).filter((v) => /^\d+$/.test(v)),
     minPrice: Number(sp.get("minPrice") ?? 0),
     maxPrice: Number(sp.get("maxPrice") ?? 0),
     onSale: sp.get("onSale") === "true",
@@ -72,8 +71,7 @@ export function serializeCatalogParams(query: CatalogQuery): URLSearchParams {
   const sp = new URLSearchParams();
   if (query.category) sp.set("category", query.category);
   if (query.brands.length) sp.set("brands", query.brands.join(","));
-  if (query.sizes.length) sp.set("sizes", query.sizes.join(","));
-  if (query.colors.length) sp.set("colors", query.colors.join(","));
+  if (query.values.length) sp.set("attrs", query.values.join(","));
   if (query.minPrice) sp.set("minPrice", String(query.minPrice));
   if (query.maxPrice) sp.set("maxPrice", String(query.maxPrice));
   if (query.onSale) sp.set("onSale", "true");
@@ -84,12 +82,27 @@ export function serializeCatalogParams(query: CatalogQuery): URLSearchParams {
   return sp;
 }
 
+export type CatalogAttributeOption = {
+  id: string;
+  name: string;
+  /** "color" for the built-in color attribute. */
+  code: string | null;
+  values: { id: string; name: string; hex: string | null; count: number }[];
+};
+
 export type CatalogOptions = {
   categories: { id: string; name: string; slug: string; description: string; count: number }[];
   brands: { id: string; name: string; slug: string; logo: string; count: number }[];
-  sizes: { id: string; label: string; count: number }[];
-  colors: { id: string; name: string; hex: string; count: number }[];
+  /** Filterable attributes that have products in the current listing. */
+  attributes: CatalogAttributeOption[];
   priceRange: { min: number; max: number };
+};
+
+export const EMPTY_CATALOG_OPTIONS: CatalogOptions = {
+  categories: [],
+  brands: [],
+  attributes: [],
+  priceRange: { min: 0, max: 0 },
 };
 
 export type CatalogResult = {
@@ -111,8 +124,7 @@ export function activeFiltersCount(query: CatalogQuery): number {
   let count = 0;
   if (query.category) count++;
   count += query.brands.length;
-  count += query.sizes.length;
-  count += query.colors.length;
+  count += query.values.length;
   if (query.minPrice > 0) count++;
   if (query.maxPrice > 0) count++;
   if (query.onSale) count++;

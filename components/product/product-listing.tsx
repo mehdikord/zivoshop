@@ -15,7 +15,7 @@ import { ProductsToolbar } from "@/components/product/products-toolbar";
 import { CatalogPagination } from "@/components/product/catalog-pagination";
 import { ProductGrid } from "@/components/product/product-grid";
 import { ProductGridSkeleton } from "@/components/product/product-grid-skeleton";
-import { type CatalogResult } from "@/lib/catalog";
+import { EMPTY_CATALOG_OPTIONS, type CatalogResult } from "@/lib/catalog";
 import {
   activeFiltersCount,
   categoryLabel,
@@ -57,8 +57,7 @@ export function ProductListing() {
     const sp = new URLSearchParams();
     if (query.category) sp.set("category", query.category);
     if (query.brands.length) sp.set("brands", query.brands.join(","));
-    if (query.sizes.length) sp.set("sizes", query.sizes.join(","));
-    if (query.colors.length) sp.set("colors", query.colors.join(","));
+    if (query.values.length) sp.set("attrs", query.values.join(","));
     if (query.minPrice > 0) sp.set("minPrice", String(query.minPrice));
     if (query.maxPrice > 0) sp.set("maxPrice", String(query.maxPrice));
     if (query.onSale) sp.set("onSale", "true");
@@ -97,8 +96,7 @@ export function ProductListing() {
       const sp = new URLSearchParams();
       if (next.category) sp.set("category", next.category);
       if (next.brands.length) sp.set("brands", next.brands.join(","));
-      if (next.sizes.length) sp.set("sizes", next.sizes.join(","));
-      if (next.colors.length) sp.set("colors", next.colors.join(","));
+      if (next.values.length) sp.set("attrs", next.values.join(","));
       if (next.minPrice > 0) sp.set("minPrice", String(next.minPrice));
       if (next.maxPrice > 0) sp.set("maxPrice", String(next.maxPrice));
       if (next.onSale) sp.set("onSale", "true");
@@ -127,17 +125,11 @@ export function ProductListing() {
             ? query.brands.filter((b) => b !== id)
             : [...query.brands, id],
         }),
-      onToggleSize: (size) =>
+      onToggleValue: (valueId) =>
         updateUrl({
-          sizes: query.sizes.includes(size)
-            ? query.sizes.filter((s) => s !== size)
-            : [...query.sizes, size],
-        }),
-      onToggleColor: (color) =>
-        updateUrl({
-          colors: query.colors.includes(color)
-            ? query.colors.filter((c) => c !== color)
-            : [...query.colors, color],
+          values: query.values.includes(valueId)
+            ? query.values.filter((v) => v !== valueId)
+            : [...query.values, valueId],
         }),
       onSetPriceRange: (min, max) => updateUrl({ minPrice: min, maxPrice: max }),
       onSetOnSale: (on) => updateUrl({ onSale: on }),
@@ -147,8 +139,7 @@ export function ProductListing() {
           category: "",
           categorySlug: "",
           brands: [],
-          sizes: [],
-          colors: [],
+          values: [],
           minPrice: 0,
           maxPrice: 0,
           onSale: false,
@@ -189,7 +180,7 @@ export function ProductListing() {
   const activeCount = activeFiltersCount(query);
 
   return (
-    <FilterProvider value={{ query, options: options ?? { categories: [], brands: [], sizes: [], colors: [], priceRange: { min: 0, max: 0 } }, handlers }}>
+    <FilterProvider value={{ query, options: options ?? EMPTY_CATALOG_OPTIONS, handlers }}>
       <main className="min-h-screen bg-background">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
           <Breadcrumb items={breadcrumbItems} />

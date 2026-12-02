@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyUserToken } from "@/lib/auth";
+import { orderLineOptions } from "@/lib/attributes";
 
 export async function GET(
   _request: NextRequest,
@@ -77,8 +78,7 @@ export async function GET(
           productId: item.productId.toString(),
           name: item.productName,
           image: item.productImage,
-          size: item.size ?? "",
-          color: item.color ?? "",
+          options: orderLineOptions(item),
           quantity: item.quantity,
           unitPrice: Number(item.unitPrice),
           unitDiscount: Number(item.unitDiscount),

@@ -10,8 +10,9 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <AuthLayout
+      mode="register"
       title="ساخت حساب جدید"
-      subtitle="به زیوو خوش آمدید"
+      subtitle="در کمتر از یک دقیقه عضو زیوو شوید و از خرید راحت‌تر لذت ببرید."
       footerText="قبلاً ثبت‌نام کرده‌اید؟"
       footerLink={{ href: "/login", label: "ورود کنید" }}
     >

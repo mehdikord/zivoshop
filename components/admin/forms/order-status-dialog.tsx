@@ -1,95 +1,73 @@
 "use client";
 
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { ArrowLeft, Check, Loader2, Truck } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Loader2, Truck, Package, CheckCircle, XCircle, AlertCircle, Clock } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { allowedTransitions, type OrderStatusValue } from "@/lib/order-status";
+import { StatusPill, getStatusMeta } from "@/components/admin/orders/order-ui";
 
 interface OrderStatusDialogProps {
   orderId: string;
+  orderNumber?: string;
   currentStatus: string;
   currentTrackNo?: string | null;
+  /** Pre-select a target status when the dialog opens. */
+  initialStatus?: OrderStatusValue | "";
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess: () => void;
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  pending: "در انتظار",
-  processing: "در حال پردازش",
-  shipped: "ارسال شده",
-  delivered: "تحویل داده شده",
-  cancelled: "لغو شده",
-  returned: "مرجوعی",
-};
+const fieldClass =
+  "w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15";
 
-const STATUS_COLORS: Record<string, "default" | "secondary" | "destructive" | "outline" | "success" | "warning"> = {
-  pending: "warning",
-  processing: "default",
-  shipped: "secondary",
-  delivered: "success",
-  cancelled: "destructive",
-  returned: "outline",
-};
-
-const STATUS_ICONS_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  pending: Clock,
-  processing: Package,
-  shipped: Truck,
-  delivered: CheckCircle,
-  cancelled: XCircle,
-  returned: AlertCircle,
-};
-
-const getStatusIcon = (status: string) => STATUS_ICONS_MAP[status];
-
-const VALID_TRANSITIONS: Record<string, string[]> = {
-  pending: ["processing", "cancelled"],
-  processing: ["shipped", "cancelled"],
-  shipped: ["delivered", "returned"],
-  delivered: ["returned"],
-  cancelled: [],
-  returned: [],
-};
-
-interface OrderStatusDialogProps {
-  orderId: string;
-  currentStatus: string;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSuccess: () => void;
-}
-
-export function OrderStatusDialog({ orderId, currentStatus, currentTrackNo, open, onOpenChange, onSuccess }: OrderStatusDialogProps) {
-  const [newStatus, setNewStatus] = useState("");
+export function OrderStatusDialog({
+  orderId,
+  orderNumber,
+  currentStatus,
+  currentTrackNo,
+  initialStatus = "",
+  open,
+  onOpenChange,
+  onSuccess,
+}: OrderStatusDialogProps) {
+  const [newStatus, setNewStatus] = useState<OrderStatusValue | "">(initialStatus);
   const [note, setNote] = useState("");
   const [trackNo, setTrackNo] = useState(currentTrackNo ?? "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const allowedStatuses = VALID_TRANSITIONS[currentStatus] || [];
-  const showTrackNo = newStatus === "shipped" || Boolean(currentTrackNo);
+  const allowed = allowedTransitions(currentStatus);
+  const showTrackNo = newStatus === "shipped" || Boolean(currentTrackNo) || currentStatus === "shipped";
+  const trackChanged = trackNo.trim() !== (currentTrackNo ?? "");
+  const canSubmit = Boolean(newStatus) || trackChanged;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newStatus && !trackNo) return;
+    if (!canSubmit) return;
 
     setLoading(true);
     setError("");
-
     try {
       const res = await fetch(`/api/admin/orders/${orderId}/status`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus, note, trackNo }),
+        body: JSON.stringify({
+          status: newStatus || undefined,
+          note: note.trim() || undefined,
+          trackNo: trackChanged ? trackNo.trim() : undefined,
+        }),
       });
-
       const data = await res.json();
-
       if (data.success) {
         onSuccess();
         onOpenChange(false);
@@ -103,102 +81,135 @@ export function OrderStatusDialog({ orderId, currentStatus, currentTrackNo, open
     }
   };
 
-  if (!open) return null;
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-md overflow-y-auto p-0 sm:max-w-md">
         <form onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle className="flex items-center justify-between">
-              <span>تغییر وضعیت سفارش</span>
-              <Badge variant={STATUS_COLORS[currentStatus] || "default"}>
-                {currentStatus && getStatusIcon(currentStatus) && (() => { const Icon = getStatusIcon(currentStatus)!; return <Icon className="h-3 w-3 mr-1" />; })()}
-                {STATUS_LABELS[currentStatus] || currentStatus}
-              </Badge>
+          <DialogHeader className="border-b border-border px-6 py-5 text-start sm:text-start">
+            <DialogTitle className="text-base font-bold">
+              تغییر وضعیت سفارش
+              {orderNumber ? (
+                <span className="ms-1.5 font-mono text-sm text-text-muted" dir="ltr">
+                  #{orderNumber}
+                </span>
+              ) : null}
             </DialogTitle>
+            <DialogDescription className="flex items-center gap-2 text-xs text-text-muted">
+              وضعیت فعلی:
+              <StatusPill status={currentStatus} />
+            </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-4">
+          <div className="space-y-5 px-6 py-5">
             <div>
-              <label className="block text-sm font-medium mb-2">وضعیت جدید</label>
-              <Select value={newStatus} onValueChange={setNewStatus} disabled={allowedStatuses.length === 0}>
-                <SelectTrigger>
-                  <SelectValue placeholder="انتخاب کنید" />
-                </SelectTrigger>
-                <SelectContent>
-                  {allowedStatuses.length === 0 ? (
-                    <SelectItem disabled value="">هیچ تغییری مجاز نیست</SelectItem>
-                  ) : (
-                    allowedStatuses.map((s) => (
-                      <SelectItem key={s} value={s}>
-                        <div className="flex items-center gap-2">
-                          {getStatusIcon(s) && (() => { const Icon = getStatusIcon(s)!; return <Icon className="h-4 w-4" />; })()}
-                          {STATUS_LABELS[s] || s}
-                        </div>
-                      </SelectItem>
-                    ))
-                  )}
-                </SelectContent>
-              </Select>
-              {allowedStatuses.length === 0 && (
-                <p className="text-xs text-muted-foreground mt-1">این سفارش در وضعیت نهایی است و قابل تغییر نیست.</p>
+              <p className="mb-2 text-sm font-medium text-text">وضعیت جدید</p>
+              {allowed.length === 0 ? (
+                <p className="rounded-xl bg-surface-secondary px-3 py-3 text-xs text-text-secondary">
+                  این سفارش در وضعیت نهایی است و وضعیت آن قابل تغییر نیست.
+                </p>
+              ) : (
+                <div className="grid gap-2" role="radiogroup" aria-label="وضعیت جدید">
+                  {allowed.map((s) => {
+                    const meta = getStatusMeta(s);
+                    const Icon = meta.icon;
+                    const active = newStatus === s;
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setNewStatus(active ? "" : s)}
+                        className={cn(
+                          "flex items-center gap-3 rounded-xl border px-3.5 py-3 text-start transition-colors",
+                          active
+                            ? "border-primary bg-surface-secondary ring-2 ring-primary/10"
+                            : "border-border hover:border-primary/40"
+                        )}
+                      >
+                        <span
+                          className="flex size-9 shrink-0 items-center justify-center rounded-lg"
+                          style={{ backgroundColor: meta.soft, color: meta.color }}
+                        >
+                          <Icon className="size-4" aria-hidden />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-1.5 text-sm font-semibold text-text">
+                            <span className="text-text-muted">{getStatusMeta(currentStatus).label}</span>
+                            <ArrowLeft className="size-3.5 text-text-muted" aria-hidden />
+                            {meta.label}
+                          </span>
+                          <span className="block text-[11px] text-text-muted">{meta.hint}</span>
+                        </span>
+                        <span
+                          className={cn(
+                            "flex size-5 shrink-0 items-center justify-center rounded-full border",
+                            active ? "border-primary bg-primary text-primary-foreground" : "border-border"
+                          )}
+                          aria-hidden
+                        >
+                          {active ? <Check className="size-3" /> : null}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               )}
             </div>
 
             {showTrackNo && (
               <div>
-                <label htmlFor="trackNo" className="block text-sm font-medium mb-2">
+                <label htmlFor="osd-track" className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-text">
+                  <Truck className="size-4 text-text-muted" aria-hidden />
                   کد رهگیری پستی
                 </label>
-                <Input
-                  id="trackNo"
+                <input
+                  id="osd-track"
                   value={trackNo}
                   onChange={(e) => setTrackNo(e.target.value)}
-                  placeholder="مثلاً ۱۲۳۴۵۶۷۸۹۰"
+                  placeholder="مثلاً 123456789012345678"
                   dir="ltr"
-                  className="text-left"
+                  className={cn(fieldClass, "text-left font-mono")}
                 />
-                <p className="text-xs text-muted-foreground mt-1">
-                  در صورت ارسال سفارش، کد رهگیری را وارد کنید تا برای مشتری قابل مشاهده باشد.
+                <p className="mt-1 text-[11px] text-text-muted">
+                  کد رهگیری در پنل کاربری مشتری نمایش داده می‌شود.
                 </p>
               </div>
             )}
 
             <div>
-              <label htmlFor="note" className="block text-sm font-medium mb-2">
-                یادداشت (اختیاری)
+              <label htmlFor="osd-note" className="mb-1.5 block text-sm font-medium text-text">
+                یادداشت <span className="text-xs font-normal text-text-muted">(اختیاری)</span>
               </label>
-              <Textarea
-                id="note"
+              <textarea
+                id="osd-note"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="دلیل تغییر وضعیت..."
+                placeholder="مثلاً دلیل لغو یا توضیح برای تاریخچه سفارش..."
                 rows={3}
-                className="resize-none"
+                className={cn(fieldClass, "resize-none")}
               />
             </div>
 
             {error && (
-              <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-sm">
+              <div role="alert" className="rounded-xl border border-destructive/20 bg-destructive-light p-3 text-sm text-destructive">
                 {error}
               </div>
             )}
           </div>
 
-          <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
+          <DialogFooter className="border-t border-border px-6 py-4">
+            <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(false)} disabled={loading}>
               انصراف
             </Button>
-            <Button type="submit" disabled={loading || (!newStatus && !trackNo)}>
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  در حال انجام...
-                </>
-              ) : (
-                "اعمال تغییرات"
-              )}
+            <Button
+              type="submit"
+              size="sm"
+              variant={newStatus === "cancelled" ? "destructive" : "default"}
+              disabled={loading || !canSubmit}
+            >
+              {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Check className="size-4" aria-hidden />}
+              {loading ? "در حال ثبت..." : "ثبت تغییرات"}
             </Button>
           </DialogFooter>
         </form>

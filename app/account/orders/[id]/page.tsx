@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { verifyUserToken } from "@/lib/auth";
+import { orderLineOptions } from "@/lib/attributes";
 import { OrderDetailClient } from "./order-detail-client";
 import type { Order } from "@/types";
 
@@ -41,8 +42,7 @@ async function fetchOrder(id: string): Promise<Order | null> {
         productId: item.productId.toString(),
         name: item.productName,
         image: item.productImage ?? "",
-        size: item.size ?? "",
-        color: item.color ?? "",
+        options: orderLineOptions(item),
         quantity: item.quantity,
         unitPrice: Number(item.unitPrice),
         unitDiscount: Number(item.unitDiscount),

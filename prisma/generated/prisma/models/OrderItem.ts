@@ -86,6 +86,7 @@ export type OrderItemCountAggregateOutputType = {
   productImage: number
   size: number
   color: number
+  options: number
   quantity: number
   unitPrice: number
   unitDiscount: number
@@ -156,6 +157,7 @@ export type OrderItemCountAggregateInputType = {
   productImage?: true
   size?: true
   color?: true
+  options?: true
   quantity?: true
   unitPrice?: true
   unitDiscount?: true
@@ -259,6 +261,7 @@ export type OrderItemGroupByOutputType = {
   productImage: string | null
   size: string | null
   color: string | null
+  options: runtime.JsonValue | null
   quantity: number
   unitPrice: bigint
   unitDiscount: bigint
@@ -298,6 +301,7 @@ export type OrderItemWhereInput = {
   productImage?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   size?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   color?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  options?: Prisma.JsonNullableFilter<"OrderItem">
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   unitPrice?: Prisma.BigIntFilter<"OrderItem"> | bigint | number
   unitDiscount?: Prisma.BigIntFilter<"OrderItem"> | bigint | number
@@ -316,6 +320,7 @@ export type OrderItemOrderByWithRelationInput = {
   productImage?: Prisma.SortOrderInput | Prisma.SortOrder
   size?: Prisma.SortOrderInput | Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
+  options?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   unitDiscount?: Prisma.SortOrder
@@ -338,6 +343,7 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
   productImage?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   size?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   color?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  options?: Prisma.JsonNullableFilter<"OrderItem">
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   unitPrice?: Prisma.BigIntFilter<"OrderItem"> | bigint | number
   unitDiscount?: Prisma.BigIntFilter<"OrderItem"> | bigint | number
@@ -356,6 +362,7 @@ export type OrderItemOrderByWithAggregationInput = {
   productImage?: Prisma.SortOrderInput | Prisma.SortOrder
   size?: Prisma.SortOrderInput | Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
+  options?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   unitDiscount?: Prisma.SortOrder
@@ -380,6 +387,7 @@ export type OrderItemScalarWhereWithAggregatesInput = {
   productImage?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   size?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   color?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+  options?: Prisma.JsonNullableWithAggregatesFilter<"OrderItem">
   quantity?: Prisma.IntWithAggregatesFilter<"OrderItem"> | number
   unitPrice?: Prisma.BigIntWithAggregatesFilter<"OrderItem"> | bigint | number
   unitDiscount?: Prisma.BigIntWithAggregatesFilter<"OrderItem"> | bigint | number
@@ -394,6 +402,7 @@ export type OrderItemCreateInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -412,6 +421,7 @@ export type OrderItemUncheckedCreateInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -426,6 +436,7 @@ export type OrderItemUpdateInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -444,6 +455,7 @@ export type OrderItemUncheckedUpdateInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -460,6 +472,7 @@ export type OrderItemCreateManyInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -474,6 +487,7 @@ export type OrderItemUpdateManyMutationInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -490,6 +504,7 @@ export type OrderItemUncheckedUpdateManyInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -522,6 +537,7 @@ export type OrderItemCountOrderByAggregateInput = {
   productImage?: Prisma.SortOrder
   size?: Prisma.SortOrder
   color?: Prisma.SortOrder
+  options?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   unitDiscount?: Prisma.SortOrder
@@ -672,6 +688,7 @@ export type OrderItemCreateWithoutProductInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -688,6 +705,7 @@ export type OrderItemUncheckedCreateWithoutProductInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -733,6 +751,7 @@ export type OrderItemScalarWhereInput = {
   productImage?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   size?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   color?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  options?: Prisma.JsonNullableFilter<"OrderItem">
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   unitPrice?: Prisma.BigIntFilter<"OrderItem"> | bigint | number
   unitDiscount?: Prisma.BigIntFilter<"OrderItem"> | bigint | number
@@ -747,6 +766,7 @@ export type OrderItemCreateWithoutOrderInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -763,6 +783,7 @@ export type OrderItemUncheckedCreateWithoutOrderInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -804,6 +825,7 @@ export type OrderItemCreateManyProductInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -818,6 +840,7 @@ export type OrderItemUpdateWithoutProductInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -834,6 +857,7 @@ export type OrderItemUncheckedUpdateWithoutProductInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -849,6 +873,7 @@ export type OrderItemUncheckedUpdateManyWithoutProductInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -864,6 +889,7 @@ export type OrderItemCreateManyOrderInput = {
   productImage?: string | null
   size?: string | null
   color?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: number
   unitPrice: bigint | number
   unitDiscount?: bigint | number
@@ -878,6 +904,7 @@ export type OrderItemUpdateWithoutOrderInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -894,6 +921,7 @@ export type OrderItemUncheckedUpdateWithoutOrderInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -909,6 +937,7 @@ export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
   productImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   unitDiscount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
@@ -927,6 +956,7 @@ export type OrderItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   productImage?: boolean
   size?: boolean
   color?: boolean
+  options?: boolean
   quantity?: boolean
   unitPrice?: boolean
   unitDiscount?: boolean
@@ -947,6 +977,7 @@ export type OrderItemSelectScalar = {
   productImage?: boolean
   size?: boolean
   color?: boolean
+  options?: boolean
   quantity?: boolean
   unitPrice?: boolean
   unitDiscount?: boolean
@@ -955,7 +986,7 @@ export type OrderItemSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "productId" | "productName" | "productImage" | "size" | "color" | "quantity" | "unitPrice" | "unitDiscount" | "total" | "createdAt" | "updatedAt", ExtArgs["result"]["orderItem"]>
+export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "productId" | "productName" | "productImage" | "size" | "color" | "options" | "quantity" | "unitPrice" | "unitDiscount" | "total" | "createdAt" | "updatedAt", ExtArgs["result"]["orderItem"]>
 export type OrderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -975,6 +1006,11 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     productImage: string | null
     size: string | null
     color: string | null
+    /**
+     * Snapshot of the chosen attribute values: [{ name, value, hex? }].
+     * `size` / `color` are kept for orders placed before dynamic attributes.
+     */
+    options: runtime.JsonValue | null
     quantity: number
     unitPrice: bigint
     unitDiscount: bigint
@@ -1359,6 +1395,7 @@ export interface OrderItemFieldRefs {
   readonly productImage: Prisma.FieldRef<"OrderItem", 'String'>
   readonly size: Prisma.FieldRef<"OrderItem", 'String'>
   readonly color: Prisma.FieldRef<"OrderItem", 'String'>
+  readonly options: Prisma.FieldRef<"OrderItem", 'Json'>
   readonly quantity: Prisma.FieldRef<"OrderItem", 'Int'>
   readonly unitPrice: Prisma.FieldRef<"OrderItem", 'BigInt'>
   readonly unitDiscount: Prisma.FieldRef<"OrderItem", 'BigInt'>

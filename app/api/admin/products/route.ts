@@ -4,6 +4,10 @@ import { verifyAdminToken } from "@/lib/auth";
 import { toEnglishDigits } from "@/lib/utils";
 import { logActivity, extractIp, extractUserAgent, ActivityActions } from "@/lib/activity-logger";
 import { revalidateProductStorefront } from "@/lib/revalidate-storefront";
+import { parseProductAttributeInput, replaceProductAttributes } from "@/lib/attributes-admin";
+
+const LOW_STOCK_THRESHOLD = 5;
+const PRODUCT_STATUSES = ["active", "draft", "archived"];
 
 export async function GET(request: NextRequest) {
   const admin = await verifyAdminToken();
@@ -12,38 +16,57 @@ export async function GET(request: NextRequest) {
   }
 
   const { searchParams } = new URL(request.url);
-  const page = Math.max(1, parseInt(searchParams.get("page") ?? "1"));
-  const pageSize = Math.min(100, Math.max(1, parseInt(searchParams.get("pageSize") ?? "10")));
-  const search = searchParams.get("search") ?? "";
+  const page = Math.max(1, parseInt(searchParams.get("page") ?? "1") || 1);
+  const pageSize = Math.min(100, Math.max(1, parseInt(searchParams.get("pageSize") ?? "10") || 10));
+  const search = (searchParams.get("search") ?? "").trim();
   const sortBy = searchParams.get("sortBy") ?? "createdAt";
   const sortOrder = searchParams.get("sortOrder") ?? "desc";
-  const categoryId = searchParams.get("categoryId") ?? "";
-  const brandId = searchParams.get("brandId") ?? "";
+  const categoryId = toEnglishDigits(searchParams.get("categoryId") ?? "");
+  const brandId = toEnglishDigits(searchParams.get("brandId") ?? "");
   const status = searchParams.get("status") ?? "";
+  /** "low" (1..LOW_STOCK_THRESHOLD) | "out" (0) | "in" (> 0) */
+  const stock = searchParams.get("stock") ?? "";
+  /** "new" | "bestseller" | "discount" */
+  const flag = searchParams.get("flag") ?? "";
 
   const where: Record<string, unknown> = {};
   if (search) {
+    const numericSearch = toEnglishDigits(search);
     where.OR = [
       { name: { contains: search } },
       { slug: { contains: search } },
+      ...(/^\d{1,18}$/.test(numericSearch) ? [{ id: BigInt(numericSearch) }] : []),
     ];
   }
-  if (categoryId) where.categoryId = BigInt(categoryId);
-  if (brandId) where.brandId = BigInt(brandId);
-  if (status) where.status = status;
+  if (/^\d+$/.test(categoryId)) where.categoryId = BigInt(categoryId);
+  if (/^\d+$/.test(brandId)) where.brandId = BigInt(brandId);
+  if (PRODUCT_STATUSES.includes(status)) where.status = status;
+  if (stock === "low") where.stock = { gt: 0, lte: LOW_STOCK_THRESHOLD };
+  else if (stock === "out") where.stock = { lte: 0 };
+  else if (stock === "in") where.stock = { gt: 0 };
+  if (flag === "new") where.isNew = true;
+  else if (flag === "bestseller") where.isBestseller = true;
+  else if (flag === "discount") where.discountPrice = { not: null };
 
-  const allowedSort = ["name", "price", "stock", "rating", "createdAt", "sortOrder"];
+  const allowedSort = ["name", "price", "stock", "rating", "createdAt", "updatedAt", "sortOrder", "reviewCount"];
   const actualSort = allowedSort.includes(sortBy) ? sortBy : "createdAt";
+  const direction = sortOrder === "asc" ? "asc" : "desc";
 
   const [products, total] = await Promise.all([
     prisma.product.findMany({
       where,
-      orderBy: { [actualSort]: sortOrder === "asc" ? "asc" : "desc" },
+      orderBy: [{ [actualSort]: direction }, { id: direction }],
       include: {
         category: { select: { id: true, name: true } },
         brand: { select: { id: true, name: true } },
         images: { take: 1, orderBy: { sortOrder: "asc" } },
-        _count: { select: { productColors: true, productSizes: true, variants: true } },
+        _count: {
+          select: {
+            attributeValues: true,
+            images: true,
+            orderItems: true,
+          },
+        },
       },
       skip: (page - 1) * pageSize,
       take: pageSize,
@@ -73,9 +96,10 @@ export async function GET(request: NextRequest) {
       brandName: p.brand.name,
       brandId: p.brand.id.toString(),
       thumbnail: p.images[0]?.path ?? null,
-      colorCount: p._count.productColors,
-      sizeCount: p._count.productSizes,
-      variantCount: p._count.variants,
+      attributeValueCount: p._count.attributeValues,
+      imageCount: p._count.images,
+      orderCount: p._count.orderItems,
+      updatedAt: p.updatedAt?.toISOString() ?? null,
     })),
     meta: { total, page, pageSize, totalPages: Math.ceil(total / pageSize) },
   });
@@ -93,8 +117,9 @@ export async function POST(request: NextRequest) {
     price, discountPrice, discountPercent,
     stock, status, isNew, isBestseller,
     seoTitle, seoDescription, sortOrder,
-    colorIds, sizeIds, images,
+    images,
   } = body;
+  const attributeValues = parseProductAttributeInput(body.attributeValues);
 
   if (!name || !slug || !categoryId || !brandId || price === undefined || price === "" || price === null) {
     return NextResponse.json(
@@ -136,24 +161,9 @@ export async function POST(request: NextRequest) {
 
   logActivity({ userType: "admin", userId: admin.id, action: ActivityActions.PRODUCT_CREATED, subjectType: "Product", subjectId: product.id, properties: { name: product.name, price: product.price.toString() }, ipAddress: extractIp(request.headers), userAgent: extractUserAgent(request.headers) });
 
-  // Link colors
-  if (colorIds && Array.isArray(colorIds) && colorIds.length > 0) {
-    await prisma.productColor.createMany({
-      data: colorIds.map((colorId: string) => ({
-        productId: product.id,
-        colorId: BigInt(colorId),
-      })),
-    });
-  }
-
-  // Link sizes
-  if (sizeIds && Array.isArray(sizeIds) && sizeIds.length > 0) {
-    await prisma.productSize.createMany({
-      data: sizeIds.map((sizeId: string) => ({
-        productId: product.id,
-        sizeId: BigInt(sizeId),
-      })),
-    });
+  // Link attribute values (رنگ، سایز، ...)
+  if (attributeValues && attributeValues.length > 0) {
+    await replaceProductAttributes(prisma, product.id, attributeValues);
   }
 
   // Link images

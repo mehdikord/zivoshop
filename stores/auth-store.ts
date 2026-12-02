@@ -12,6 +12,8 @@ type User = {
 
 type AuthState = {
   user: User | null;
+  /** True once the server session has been checked (fetchMe) — not persisted. */
+  checked: boolean;
   login: (mobile: string, password: string) => Promise<{ success: boolean; message: string }>;
   register: (name: string, mobile: string, password: string) => Promise<{ success: boolean; message: string }>;
   logout: () => Promise<void>;
@@ -23,6 +25,7 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       user: null,
+      checked: false,
 
       login: async (mobile, password) => {
         try {
@@ -74,12 +77,12 @@ export const useAuthStore = create<AuthState>()(
           const res = await fetch("/api/auth/me");
           const data = await res.json();
           if (data.success && data.data?.user) {
-            set({ user: data.data.user });
+            set({ user: data.data.user, checked: true });
           } else {
-            set({ user: null });
+            set({ user: null, checked: true });
           }
         } catch {
-          set({ user: null });
+          set({ user: null, checked: true });
         }
       },
     }),

@@ -4,6 +4,8 @@ export { HeroSlider } from "./hero-slider";
 export { Features } from "./features";
 export { CategoryCards } from "./category-cards";
 export { ProductSection } from "./product-section";
+export { SaleSection, SaleSectionSkeleton } from "./sale-section";
 export { CampaignBanner } from "./campaign-banner";
 export { Brands } from "./brands";
+export { TestimonialsSection } from "./testimonials-section";
 export { SpecialOffer } from "./special-offer";

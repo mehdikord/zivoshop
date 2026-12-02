@@ -7,6 +7,8 @@ import { ScrollToTop } from "@/components/navigation/scroll-to-top";
 import { RootShell } from "@/components/layout/root-shell";
 import { BrandingProvider } from "@/components/layout/branding-provider";
 import { getSiteBranding } from "@/lib/site-settings";
+import { NavigationProvider } from "@/components/layout/navigation-provider";
+import { getNavigationData } from "@/lib/navigation";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -74,7 +76,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const branding = await getSiteBranding();
+  const [branding, navigation] = await Promise.all([
+    getSiteBranding(),
+    getNavigationData(),
+  ]);
 
   return (
     <html
@@ -85,9 +90,11 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <DirectionProvider dir="rtl">
           <BrandingProvider value={branding}>
-            <TooltipProvider delayDuration={200}>
-              <RootShell>{children}</RootShell>
-            </TooltipProvider>
+            <NavigationProvider value={navigation}>
+              <TooltipProvider delayDuration={200}>
+                <RootShell>{children}</RootShell>
+              </TooltipProvider>
+            </NavigationProvider>
           </BrandingProvider>
         </DirectionProvider>
         <Toaster richColors position="top-center" />

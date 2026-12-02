@@ -40,7 +40,15 @@ export function middleware(request: NextRequest) {
     // Check token for all other admin routes
     const token = request.cookies.get("zivo_admin_token")?.value;
     if (!token) {
-      return NextResponse.redirect(new URL("/admin/login", request.url));
+      // Remember where the admin was headed so login can send them back.
+      const loginUrl = new URL("/admin/login", request.url);
+      if (pathname !== "/admin") {
+        loginUrl.searchParams.set(
+          "next",
+          `${pathname}${request.nextUrl.search}`
+        );
+      }
+      return NextResponse.redirect(loginUrl);
     }
   }
 

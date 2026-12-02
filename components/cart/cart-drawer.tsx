@@ -19,7 +19,7 @@ import { EmptyCart } from "@/components/cart/empty-cart";
 import { ConfirmationDialog } from "@/components/feedback/confirmation-dialog";
 import { formatNumber } from "@/lib/format";
 import { requiresConfirmation } from "@/lib/cart";
-import { useCartStore } from "@/stores/cart-store";
+import { useCartStore, cartItemKey } from "@/stores/cart-store";
 import { useEffect, useState } from "react";
 
 /**
@@ -56,7 +56,7 @@ export function CartDrawer() {
 
   const handleRemove = (key: string) => {
     const item = items.find(
-      (i) => `${i.productId}__${i.size}__${i.color}` === key,
+      (i) => cartItemKey(i) === key,
     );
     if (item && requiresConfirmation(item)) {
       setPendingKey(key);
@@ -92,7 +92,7 @@ export function CartDrawer() {
               {/* Scrollable item list */}
               <div className="flex-1 overflow-y-auto px-5" role="list" aria-label="محصولات سبد خرید">
                 {items.map((item) => (
-                  <div key={`${item.productId}__${item.size}__${item.color}`} role="listitem">
+                  <div key={cartItemKey(item)} role="listitem">
                     <CartItem
                       item={item}
                       variant="drawer"

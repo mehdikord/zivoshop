@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { isColorAttribute } from "@/lib/attributes";
 import type { Product } from "@/types";
 
 export type SortOption =
@@ -131,13 +132,14 @@ export function applyFilters(
     if (state.brands.length > 0 && !state.brands.includes(product.brand)) {
       return false;
     }
-    if (state.sizes.length > 0 && !state.sizes.some((s) => product.sizes.includes(s))) {
+    const valueNames = (color: boolean) =>
+      product.attributes
+        .filter((a) => isColorAttribute(a) === color)
+        .flatMap((a) => a.values.map((v) => v.name));
+    if (state.sizes.length > 0 && !state.sizes.some((s) => valueNames(false).includes(s))) {
       return false;
     }
-    if (
-      state.colors.length > 0 &&
-      !state.colors.some((c) => product.colors.some((pc) => pc.name === c))
-    ) {
+    if (state.colors.length > 0 && !state.colors.some((c) => valueNames(true).includes(c))) {
       return false;
     }
     if (state.onSale && !product.discountPrice) {

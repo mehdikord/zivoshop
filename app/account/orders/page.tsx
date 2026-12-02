@@ -1,158 +1,193 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Route } from "next";
+import { PackageSearch, Search, ShoppingBag, X } from "lucide-react";
 import { OrderCard } from "@/components/account/order-card";
+import { AccountOrdersSkeleton } from "@/components/account/account-skeletons";
 import { EmptyState } from "@/components/feedback/empty-state";
-import { cn } from "@/lib/utils";
-import { OrdersSkeleton } from "@/components/feedback/skeleton-variants";
-import { useState, useEffect } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { useStaggerReveal } from "@/hooks/use-stagger-reveal";
+import { formatNumber } from "@/lib/format";
+import { cn, toEnglishDigits } from "@/lib/utils";
 import type { OrderStatus } from "@/types";
 
-interface ApiOrder {
+type ApiOrder = {
   id: string;
   orderNumber: string;
-  userId: string;
   status: OrderStatus;
-  subtotal: number;
-  discountTotal: number;
-  shippingCost: number;
-  couponDiscount: number;
   total: number;
-  receiverName: string;
-  receiverPhone: string;
-  province: string;
-  city: string;
-  postalCode: string;
-  fullAddress: string;
-  customerNote?: string | undefined;
-  adminNote?: string | undefined;
   createdAt: string;
-  items: {
-    id: string;
-    productId: string;
-    name: string;
-    image: string;
-    size: string;
-    color: string;
-    quantity: number;
-    unitPrice: number;
-    unitDiscount: number;
-    total: number;
-  }[];
-  shippingAddress: {
-    id: string;
-    title: string;
-    province: string;
-    city: string;
-    postalCode: string;
-    fullAddress: string;
-    receiverName?: string | undefined;
-    receiverPhone?: string | undefined;
-  };
-}
+  items: { id: string; name: string; image: string; quantity: number }[];
+};
 
-const TABS: { key: "all" | OrderStatus; label: string }[] = [
-  { key: "all", label: "همه" },
-  { key: "processing", label: "جاری" },
-  { key: "shipped", label: "ارسال‌شده" },
-  { key: "delivered", label: "تحویل‌شده" },
-  { key: "cancelled", label: "لغو / مرجوع" },
+type TabKey = "all" | "processing" | "shipped" | "delivered" | "cancelled";
+
+const TABS: { key: TabKey; label: string; match: (s: OrderStatus) => boolean }[] = [
+  { key: "all", label: "همه", match: () => true },
+  { key: "processing", label: "جاری", match: (s) => s === "processing" || s === "pending" },
+  { key: "shipped", label: "ارسال‌شده", match: (s) => s === "shipped" },
+  { key: "delivered", label: "تحویل‌شده", match: (s) => s === "delivered" },
+  { key: "cancelled", label: "لغو / مرجوع", match: (s) => s === "cancelled" || s === "returned" },
 ];
 
 export default function AccountOrders() {
-  const [activeTab, setActiveTab] = useState<"all" | OrderStatus>("all");
   const hydrated = useHydrated();
-  const [allOrders, setAllOrders] = useState<ApiOrder[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const [orders, setOrders] = useState<ApiOrder[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  // Deep link from the dashboard stats, e.g. /account/orders?tab=delivered
+  const [tab, setTab] = useState<TabKey>(() => {
+    if (typeof window === "undefined") return "all";
+    const initial = new URLSearchParams(window.location.search).get("tab");
+    return TABS.some((t) => t.key === initial) ? (initial as TabKey) : "all";
+  });
+  const [query, setQuery] = useState("");
 
-  // Fetch orders once
   useEffect(() => {
     if (!hydrated) return;
-    async function fetchOrders() {
-      setLoading(true);
+    let cancelled = false;
+    (async () => {
       try {
         const res = await fetch("/api/orders");
         const data = await res.json();
-        if (data.success) {
-          setAllOrders(data.data);
-        }
+        if (cancelled) return;
+        if (data.success) setOrders(data.data);
+        else setFailed(true);
       } catch {
-        // silent fail
+        if (!cancelled) setFailed(true);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
-    }
-    fetchOrders();
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [hydrated]);
 
-  if (!hydrated) {
-    return <OrdersSkeleton />;
-  }
+  const counts = useMemo(
+    () =>
+      Object.fromEntries(
+        TABS.map((t) => [t.key, orders.filter((o) => t.match(o.status)).length]),
+      ) as Record<TabKey, number>,
+    [orders],
+  );
 
-  if (loading) {
-    return <OrdersSkeleton />;
-  }
+  const q = toEnglishDigits(query.trim()).toLowerCase();
+  const activeTab = TABS.find((t) => t.key === tab) ?? TABS[0]!;
+  const filtered = orders.filter(
+    (o) => activeTab.match(o.status) && (!q || o.orderNumber.toLowerCase().includes(q)),
+  );
 
-  const filtered =
-    activeTab === "all"
-      ? allOrders
-      : activeTab === "cancelled"
-        ? allOrders.filter((o) => o.status === "cancelled" || o.status === "returned")
-        : activeTab === "processing"
-          ? allOrders.filter(
-              (o) => o.status === "processing" || o.status === "pending",
-            )
-          : allOrders.filter((o) => o.status === activeTab);
+  useStaggerReveal(listRef, [loading, tab, q]);
 
-  return (
-    <div>
-      {/* Tabs */}
-      <div className="mb-6 overflow-x-auto border-b border-border/50">
-        <div className="flex gap-1">
-          {TABS.map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              className={cn(
-                "relative whitespace-nowrap px-4 py-3 text-sm font-medium transition-colors",
-                activeTab === tab.key
-                  ? "text-primary"
-                  : "text-text-muted hover:text-text",
-              )}
-            >
-              {tab.label}
-              {activeTab === tab.key ? (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-primary" />
-              ) : null}
-            </button>
-          ))}
-        </div>
+  if (!hydrated || loading) return <AccountOrdersSkeleton />;
+
+  if (failed) {
+    return (
+      <div className="rounded-[1.6rem] bg-surface ring-1 ring-border/60">
+        <EmptyState
+          icon={PackageSearch}
+          title="دریافت سفارش‌ها ممکن نشد"
+          description="اتصال را بررسی کنید و صفحه را دوباره بارگذاری کنید."
+        />
       </div>
+    );
+  }
 
-      {/* Orders list */}
-      {filtered.length === 0 ? (
+  if (orders.length === 0) {
+    return (
+      <div className="rounded-[1.6rem] bg-surface ring-1 ring-border/60">
         <EmptyState
           icon={ShoppingBag}
-          title={activeTab === "all" ? "سفارشی یافت نشد" : "سفارشی با این وضعیت وجود ندارد"}
-          description={
-            activeTab === "all"
-              ? "هنوز سفارشی ثبت نکرده‌اید"
-              : "سفارش‌های شما در این بخش نمایش داده نمی‌شوند"
-          }
+          title="هنوز سفارشی ثبت نکرده‌اید"
+          description="اولین خریدتان را انجام دهید؛ وضعیت سفارش‌ها اینجا نمایش داده می‌شود."
           action={
-            activeTab === "all" ? (
-              <Link href="/products" as={undefined}>
-                <button className="rounded-full bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
-                  شروع خرید
-                </button>
-              </Link>
-            ) : null
+            <Link
+              href={"/products" as Route}
+              className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
+            >
+              شروع خرید
+            </Link>
           }
         />
+      </div>
+    );
+  }
+
+  return (
+    <div ref={listRef} className="space-y-5">
+      {/* Filters */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          role="tablist"
+          aria-label="فیلتر وضعیت سفارش"
+          className="scrollbar-hide -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0"
+        >
+          {TABS.map((t) => {
+            const active = t.key === tab;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(t.key)}
+                className={cn(
+                  "flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[13px] font-bold whitespace-nowrap ring-1 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:outline-none",
+                  active
+                    ? "bg-primary text-primary-foreground shadow-soft ring-primary"
+                    : "bg-surface text-text-secondary ring-border/70 hover:text-primary",
+                )}
+              >
+                {t.label}
+                <span
+                  className={cn(
+                    "min-w-5 rounded-full px-1.5 text-center text-[10px] leading-5",
+                    active ? "bg-gold text-primary" : "bg-surface-secondary text-text-muted",
+                  )}
+                >
+                  {formatNumber(counts[t.key])}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <label className="relative block sm:w-60">
+          <span className="sr-only">جستجوی شماره سفارش</span>
+          <Search className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-text-muted" aria-hidden />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="جستجوی شماره سفارش"
+            className="h-11 w-full rounded-full border border-border bg-surface pr-10 pl-10 text-sm outline-none transition-all placeholder:text-text-muted focus:border-gold-dark focus:ring-4 focus:ring-gold/15"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="پاک کردن جستجو"
+              className="absolute top-1/2 left-2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-text-muted hover:bg-surface-secondary hover:text-text"
+            >
+              <X className="size-4" />
+            </button>
+          ) : null}
+        </label>
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="rounded-[1.6rem] bg-surface ring-1 ring-border/60">
+          <EmptyState
+            icon={PackageSearch}
+            title={q ? "سفارشی با این شماره پیدا نشد" : "سفارشی با این وضعیت ندارید"}
+            description={q ? "شماره سفارش را بررسی کنید یا فیلتر را تغییر دهید." : "از فیلترهای دیگر استفاده کنید."}
+          />
+        </div>
       ) : (
-        <div className="space-y-4">
+        <div className="grid gap-4 xl:grid-cols-2">
           {filtered.map((order) => (
             <OrderCard key={order.id} order={order} />
           ))}

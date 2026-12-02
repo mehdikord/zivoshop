@@ -66,7 +66,20 @@ export const ActivityActions = {
   CONTACT_READ: "contact.read",
   CONTACT_DELETED: "contact.deleted",
 
-  // Colors / Sizes
+  // Product attributes (dynamic) and their values
+  ATTRIBUTE_CREATED: "attribute.created",
+  ATTRIBUTE_UPDATED: "attribute.updated",
+  ATTRIBUTE_DELETED: "attribute.deleted",
+  ATTRIBUTE_VALUE_CREATED: "attribute_value.created",
+  ATTRIBUTE_VALUE_UPDATED: "attribute_value.updated",
+  ATTRIBUTE_VALUE_DELETED: "attribute_value.deleted",
+
+  // Testimonials (homepage «نظرات مشتریان»)
+  TESTIMONIAL_CREATED: "testimonial.created",
+  TESTIMONIAL_UPDATED: "testimonial.updated",
+  TESTIMONIAL_DELETED: "testimonial.deleted",
+
+  // Colors / Sizes (legacy — kept so older log entries keep their labels)
   COLOR_CREATED: "color.created",
   COLOR_UPDATED: "color.updated",
   COLOR_DELETED: "color.deleted",
@@ -131,6 +144,15 @@ export const ActivityActionLabels: Record<string, string> = {
   [ActivityActions.SETTINGS_UPDATED]: "بروزرسانی تنظیمات",
   [ActivityActions.CONTACT_READ]: "خواندن پیام تماس",
   [ActivityActions.CONTACT_DELETED]: "حذف پیام تماس",
+  [ActivityActions.ATTRIBUTE_CREATED]: "ایجاد ویژگی محصول",
+  [ActivityActions.ATTRIBUTE_UPDATED]: "ویرایش ویژگی محصول",
+  [ActivityActions.ATTRIBUTE_DELETED]: "حذف ویژگی محصول",
+  [ActivityActions.ATTRIBUTE_VALUE_CREATED]: "افزودن مقدار ویژگی",
+  [ActivityActions.ATTRIBUTE_VALUE_UPDATED]: "ویرایش مقدار ویژگی",
+  [ActivityActions.ATTRIBUTE_VALUE_DELETED]: "حذف مقدار ویژگی",
+  [ActivityActions.TESTIMONIAL_CREATED]: "ایجاد نظر مشتری",
+  [ActivityActions.TESTIMONIAL_UPDATED]: "ویرایش نظر مشتری",
+  [ActivityActions.TESTIMONIAL_DELETED]: "حذف نظر مشتری",
   [ActivityActions.COLOR_CREATED]: "ایجاد رنگ",
   [ActivityActions.COLOR_UPDATED]: "ویرایش رنگ",
   [ActivityActions.COLOR_DELETED]: "حذف رنگ",
@@ -160,6 +182,9 @@ export const SubjectTypeLabels: Record<string, string> = {
   Review: "نظر",
   SiteSetting: "تنظیمات",
   ContactMessage: "پیام تماس",
+  Attribute: "ویژگی محصول",
+  AttributeValue: "مقدار ویژگی",
+  Testimonial: "نظر مشتری",
   Color: "رنگ",
   Size: "سایز",
   Feature: "ویژگی",

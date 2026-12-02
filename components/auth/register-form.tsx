@@ -3,18 +3,30 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
-import { useAuthStore } from "@/stores/auth-store";
+import { Check, Lock, ShieldCheck, Smartphone, UserRound } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useAuthStore } from "@/stores/auth-store";
 import { toEnglishDigits } from "@/lib/utils";
+import {
+  AuthAlert,
+  AuthField,
+  AuthSubmit,
+  PasswordToggle,
+} from "@/components/auth/auth-field";
+import { PasswordStrength } from "@/components/auth/password-strength";
+
+const MOBILE_RE = /^09\d{9}$/;
+
+type Errors = {
+  name?: string;
+  mobile?: string;
+  password?: string;
+  confirmPassword?: string;
+};
 
 /**
- * Register form (PRD §28, §50, §55).
- * Name, mobile (LTR), password + confirm with show/hide toggle,
- * inline errors, loading spinner, auto-login on success, redirect.
+ * Register form (PRD §28, §50, §55): name, mobile (LTR), password with a
+ * live strength meter, confirmation with match check, auto-login.
  */
 export function RegisterForm() {
   const router = useRouter();
@@ -26,23 +38,18 @@ export function RegisterForm() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [errors, setErrors] = useState<{
-    name?: string;
-    mobile?: string;
-    password?: string;
-    confirmPassword?: string;
-  }>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
 
   function validate(): boolean {
-    const next: typeof errors = {};
+    const next: Errors = {};
     if (!name.trim()) next.name = "نام الزامی است";
     else if (name.trim().length < 2) next.name = "نام باید حداقل ۲ کاراکتر باشد";
 
     const normalizedMobile = toEnglishDigits(mobile);
     if (!normalizedMobile) next.mobile = "شماره موبایل الزامی است";
-    else if (!/^09\d{9}$/.test(normalizedMobile)) next.mobile = "شماره موبایل معتبر نیست";
+    else if (!MOBILE_RE.test(normalizedMobile)) next.mobile = "شماره موبایل معتبر نیست";
 
     if (!password) next.password = "گذرواژه الزامی است";
     else if (password.length < 6) next.password = "گذرواژه باید حداقل ۶ کاراکتر باشد";
@@ -56,7 +63,7 @@ export function RegisterForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!validate()) return;
+    if (loading || !validate()) return;
     setLoading(true);
     setServerError("");
 
@@ -71,147 +78,96 @@ export function RegisterForm() {
     }
   }
 
-  function clearField(field: keyof typeof errors) {
+  function clearField(field: keyof Errors) {
     if (errors[field]) setErrors((p) => ({ ...p, [field]: undefined }));
     if (serverError) setServerError("");
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      {serverError ? (
-        <div className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">
-          {serverError}
-        </div>
-      ) : null}
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      {serverError ? <AuthAlert key={serverError} message={serverError} /> : null}
 
-      {/* Name */}
-      <div className="space-y-2">
-        <Label htmlFor="reg-name">نام</Label>
-        <Input
-          id="reg-name"
-          type="text"
-          placeholder="نام خود را وارد کنید"
-          autoComplete="name"
-          aria-invalid={!!errors.name}
-          aria-describedby={errors.name ? "reg-name-err" : undefined}
-          value={name}
-          onChange={(e) => {
-            setName(e.target.value);
-            clearField("name");
-          }}
-        />
-        {errors.name ? (
-          <p id="reg-name-err" className="text-xs text-destructive">
-            {errors.name}
-          </p>
-        ) : null}
+      <AuthField
+        id="reg-name"
+        label="نام و نام خانوادگی"
+        icon={UserRound}
+        autoComplete="name"
+        value={name}
+        valid={name.trim().length >= 2}
+        error={errors.name}
+        onChange={(e) => {
+          setName(e.target.value);
+          clearField("name");
+        }}
+      />
+
+      <AuthField
+        id="reg-mobile"
+        label="شماره موبایل"
+        icon={Smartphone}
+        type="tel"
+        dir="ltr"
+        inputMode="numeric"
+        autoComplete="tel"
+        maxLength={11}
+        value={mobile}
+        valid={MOBILE_RE.test(mobile)}
+        error={errors.mobile}
+        onChange={(e) => {
+          setMobile(toEnglishDigits(e.target.value).replace(/\D/g, ""));
+          clearField("mobile");
+        }}
+      />
+
+      <AuthField
+        id="reg-password"
+        label="گذرواژه (حداقل ۶ کاراکتر)"
+        icon={Lock}
+        type={showPassword ? "text" : "password"}
+        autoComplete="new-password"
+        value={password}
+        error={errors.password}
+        hint={<PasswordStrength value={password} />}
+        trailing={
+          <PasswordToggle shown={showPassword} onToggle={() => setShowPassword((p) => !p)} />
+        }
+        onChange={(e) => {
+          setPassword(e.target.value);
+          clearField("password");
+        }}
+      />
+
+      <AuthField
+        id="reg-confirm"
+        label="تکرار گذرواژه"
+        icon={ShieldCheck}
+        type={showConfirm ? "text" : "password"}
+        autoComplete="new-password"
+        value={confirmPassword}
+        error={errors.confirmPassword}
+        trailing={
+          <div className="flex items-center gap-1">
+            {confirmPassword && confirmPassword === password ? (
+              <span
+                className="grid size-5 animate-zivo-zoom-in place-items-center rounded-full bg-success text-white"
+                title="گذرواژه‌ها مطابقت دارند"
+              >
+                <Check className="size-3" aria-hidden />
+                <span className="sr-only">گذرواژه‌ها مطابقت دارند</span>
+              </span>
+            ) : null}
+            <PasswordToggle shown={showConfirm} onToggle={() => setShowConfirm((p) => !p)} />
+          </div>
+        }
+        onChange={(e) => {
+          setConfirmPassword(e.target.value);
+          clearField("confirmPassword");
+        }}
+      />
+
+      <div className="pt-2" data-auth-reveal>
+        <AuthSubmit loading={loading} label="ساخت حساب کاربری" loadingLabel="در حال ساخت حساب..." />
       </div>
-
-      {/* Mobile */}
-      <div className="space-y-2">
-        <Label htmlFor="reg-mobile">شماره موبایل</Label>
-        <Input
-          id="reg-mobile"
-          type="tel"
-          dir="ltr"
-          placeholder="09xxxxxxxxx"
-          autoComplete="tel"
-          maxLength={11}
-          aria-invalid={!!errors.mobile}
-          aria-describedby={errors.mobile ? "reg-mobile-err" : undefined}
-          value={mobile}
-          onChange={(e) => {
-            setMobile(toEnglishDigits(e.target.value));
-            clearField("mobile");
-          }}
-        />
-        {errors.mobile ? (
-          <p id="reg-mobile-err" className="text-xs text-destructive">
-            {errors.mobile}
-          </p>
-        ) : null}
-      </div>
-
-      {/* Password */}
-      <div className="space-y-2">
-        <Label htmlFor="reg-password">گذرواژه</Label>
-        <div className="relative">
-          <Input
-            id="reg-password"
-            type={showPassword ? "text" : "password"}
-            placeholder="حداقل ۶ کاراکتر"
-            autoComplete="new-password"
-            aria-invalid={!!errors.password}
-            aria-describedby={errors.password ? "reg-password-err" : undefined}
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              clearField("password");
-            }}
-            className="h-11 pl-11"
-          />
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label={showPassword ? "مخفی کردن گذرواژه" : "نمایش گذرواژه"}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted transition-colors hover:text-text"
-            onClick={() => setShowPassword((p) => !p)}
-          >
-            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
-        </div>
-        {errors.password ? (
-          <p id="reg-password-err" className="text-xs text-destructive">
-            {errors.password}
-          </p>
-        ) : null}
-      </div>
-
-      {/* Confirm Password */}
-      <div className="space-y-2">
-        <Label htmlFor="reg-confirm">تأیید گذرواژه</Label>
-        <div className="relative">
-          <Input
-            id="reg-confirm"
-            type={showConfirm ? "text" : "password"}
-            placeholder="گذرواژه را دوباره وارد کنید"
-            autoComplete="new-password"
-            aria-invalid={!!errors.confirmPassword}
-            aria-describedby={
-              errors.confirmPassword ? "reg-confirm-err" : undefined
-            }
-            value={confirmPassword}
-            onChange={(e) => {
-              setConfirmPassword(e.target.value);
-              clearField("confirmPassword");
-            }}
-            className="h-11 pl-11"
-          />
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label={showConfirm ? "مخفی کردن گذرواژه" : "نمایش گذرواژه"}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted transition-colors hover:text-text"
-            onClick={() => setShowConfirm((p) => !p)}
-          >
-            {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
-        </div>
-        {errors.confirmPassword ? (
-          <p id="reg-confirm-err" className="text-xs text-destructive">
-            {errors.confirmPassword}
-          </p>
-        ) : null}
-      </div>
-
-      {/* Submit */}
-      <Button
-        type="submit"
-        disabled={loading}
-        className="h-11 w-full bg-primary font-bold text-surface hover:bg-primary/90"
-      >
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "ثبت‌نام"}
-      </Button>
     </form>
   );
 }

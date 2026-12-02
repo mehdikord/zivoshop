@@ -7,6 +7,7 @@ import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableFoo
 import { Badge } from "@/components/ui/badge";
 
 import { formatCurrency, formatRelativeTime } from "@/lib/utils";
+import { orderLineOptions } from "@/lib/attributes";
 import { Package, Truck, CheckCircle, XCircle, Clock, AlertCircle, Phone } from "lucide-react";
 
 interface OrderDetailData {
@@ -43,6 +44,7 @@ interface OrderDetailData {
     productImage: string | null;
     size: string | null;
     color: string | null;
+    options?: { name: string; value: string; hex?: string | null }[];
     quantity: number;
     unitPrice: string;
     unitDiscount: string;
@@ -258,8 +260,11 @@ export function OrderDetailDialog({ orderId, open, onOpenChange }: OrderDetailDi
                           <p className="font-medium">{item.productName}</p>
                         </TableCell>
                         <TableCell className="text-sm">
-                          {item.color && <span className="inline-block px-2 py-0.5 rounded bg-muted mr-1">{item.color}</span>}
-                          {item.size && <span className="inline-block px-2 py-0.5 rounded bg-muted">{item.size}</span>}
+                          {(item.options ?? orderLineOptions(item)).map((option) => (
+                            <span key={option.name} className="inline-block px-2 py-0.5 rounded bg-muted me-1">
+                              {option.name}: {option.value}
+                            </span>
+                          ))}
                         </TableCell>
                         <TableCell className="font-mono">{formatCurrency(item.unitPrice)}</TableCell>
                         <TableCell className="font-mono text-green-600">

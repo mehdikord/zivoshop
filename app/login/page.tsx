@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { LoginForm } from "@/components/auth/login-form";
 
@@ -11,14 +10,13 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <AuthLayout
+      mode="login"
       title="ورود به حساب"
-      subtitle="خوش آمدید! برای ادامه وارد شوید"
+      subtitle="با شماره موبایل و گذرواژه‌تان وارد شوید تا خریدتان را ادامه دهید."
       footerText="حساب کاربری ندارید؟"
       footerLink={{ href: "/register", label: "ثبت‌نام کنید" }}
     >
-      <Suspense>
-        <LoginForm />
-      </Suspense>
+      <LoginForm />
     </AuthLayout>
   );
 }

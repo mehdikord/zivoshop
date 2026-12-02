@@ -7,7 +7,7 @@ import { CartSummary } from "@/components/cart/cart-summary";
 import { EmptyCart } from "@/components/cart/empty-cart";
 import { ConfirmationDialog } from "@/components/feedback/confirmation-dialog";
 import { requiresConfirmation } from "@/lib/cart";
-import { useCartStore } from "@/stores/cart-store";
+import { useCartStore, cartItemKey } from "@/stores/cart-store";
 
 const crumbItems = [
   { label: "خانه", href: "/" as const },
@@ -39,7 +39,7 @@ export function CartPageClient() {
 
   const handleRemove = (key: string) => {
     const item = items.find(
-      (i) => `${i.productId}__${i.size}__${i.color}` === key,
+      (i) => cartItemKey(i) === key,
     );
     if (item && requiresConfirmation(item)) {
       setPendingKey(key);
@@ -66,7 +66,7 @@ export function CartPageClient() {
             <div>
               <div className="rounded-2xl border border-border/60 bg-surface px-5">
                 {items.map((item) => (
-                  <div key={`${item.productId}__${item.size}__${item.color}`}>
+                  <div key={cartItemKey(item)}>
                     <CartItem
                       item={item}
                       variant="page"

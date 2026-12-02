@@ -23,7 +23,7 @@ const quickLinks: { label: string; href: string }[] = [
   { label: "صفحه اصلی", href: "/" },
   { label: "همه محصولات", href: "/products" },
   { label: "جدیدترین‌ها", href: "/products?sort=newest" },
-  { label: "فروش ویژه", href: "/products?sort=discount" },
+  { label: "فروش ویژه", href: "/products?onSale=true" },
 ];
 
 const customerService: { label: string; href: string }[] = [

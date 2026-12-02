@@ -139,3 +139,84 @@
   background-size: 200% 100%;
   animation: zivo-shimmer 1.6s var(--ease-smooth) infinite;
 }
+
+/* Gold text shimmer (sale showcase headline) */
+@keyframes zivo-text-shimmer {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.text-shimmer-gold {
+  background-image: linear-gradient(
+    100deg,
+    var(--gold-dark) 0%,
+    var(--gold) 30%,
+    #fff3df 50%,
+    var(--gold) 70%,
+    var(--gold-dark) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: zivo-text-shimmer 5s linear infinite;
+}
+
+/* Light sweep across gold CTA buttons */
+@keyframes zivo-shine {
+  0%,
+  55% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
+.shine-sweep {
+  animation: zivo-shine 3.2s var(--ease-smooth) infinite;
+}
+
+/* Wishlist heart pop */
+@keyframes zivo-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.45);
+  }
+  55% {
+    transform: scale(0.88);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-zivo-heart-pop {
+  animation: zivo-heart-pop 0.55s var(--ease-out-expo) both;
+}
+
+/* Error shake (auth alerts) */
+@keyframes zivo-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-zivo-shake {
+  animation: zivo-shake 0.45s var(--ease-smooth) both;
+}

@@ -59,15 +59,13 @@ export const ModelName = {
   Address: 'Address',
   Category: 'Category',
   Brand: 'Brand',
-  Color: 'Color',
-  Size: 'Size',
+  Attribute: 'Attribute',
+  AttributeValue: 'AttributeValue',
   Product: 'Product',
   ProductImage: 'ProductImage',
   ProductVideo: 'ProductVideo',
   ProductDetail: 'ProductDetail',
-  ProductColor: 'ProductColor',
-  ProductSize: 'ProductSize',
-  ProductVariant: 'ProductVariant',
+  ProductAttributeValue: 'ProductAttributeValue',
   Review: 'Review',
   ReviewImage: 'ReviewImage',
   Wishlist: 'Wishlist',
@@ -86,7 +84,8 @@ export const ModelName = {
   SearchLog: 'SearchLog',
   User: 'User',
   MediaFolder: 'MediaFolder',
-  Media: 'Media'
+  Media: 'Media',
+  Testimonial: 'Testimonial'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -221,26 +220,31 @@ export const BrandScalarFieldEnum = {
 export type BrandScalarFieldEnum = (typeof BrandScalarFieldEnum)[keyof typeof BrandScalarFieldEnum]
 
 
-export const ColorScalarFieldEnum = {
+export const AttributeScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  hex: 'hex',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ColorScalarFieldEnum = (typeof ColorScalarFieldEnum)[keyof typeof ColorScalarFieldEnum]
-
-
-export const SizeScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
+  code: 'code',
+  isSelectable: 'isSelectable',
+  isFilterable: 'isFilterable',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type SizeScalarFieldEnum = (typeof SizeScalarFieldEnum)[keyof typeof SizeScalarFieldEnum]
+export type AttributeScalarFieldEnum = (typeof AttributeScalarFieldEnum)[keyof typeof AttributeScalarFieldEnum]
+
+
+export const AttributeValueScalarFieldEnum = {
+  id: 'id',
+  attributeId: 'attributeId',
+  name: 'name',
+  hex: 'hex',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AttributeValueScalarFieldEnum = (typeof AttributeValueScalarFieldEnum)[keyof typeof AttributeValueScalarFieldEnum]
 
 
 export const ProductScalarFieldEnum = {
@@ -310,45 +314,16 @@ export const ProductDetailScalarFieldEnum = {
 export type ProductDetailScalarFieldEnum = (typeof ProductDetailScalarFieldEnum)[keyof typeof ProductDetailScalarFieldEnum]
 
 
-export const ProductColorScalarFieldEnum = {
+export const ProductAttributeValueScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
-  colorId: 'colorId',
-  image: 'image',
+  attributeValueId: 'attributeValueId',
+  isAvailable: 'isAvailable',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type ProductColorScalarFieldEnum = (typeof ProductColorScalarFieldEnum)[keyof typeof ProductColorScalarFieldEnum]
-
-
-export const ProductSizeScalarFieldEnum = {
-  id: 'id',
-  productId: 'productId',
-  sizeId: 'sizeId',
-  stock: 'stock',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ProductSizeScalarFieldEnum = (typeof ProductSizeScalarFieldEnum)[keyof typeof ProductSizeScalarFieldEnum]
-
-
-export const ProductVariantScalarFieldEnum = {
-  id: 'id',
-  productId: 'productId',
-  colorId: 'colorId',
-  sizeId: 'sizeId',
-  sku: 'sku',
-  stock: 'stock',
-  priceAdjustment: 'priceAdjustment',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnum)[keyof typeof ProductVariantScalarFieldEnum]
+export type ProductAttributeValueScalarFieldEnum = (typeof ProductAttributeValueScalarFieldEnum)[keyof typeof ProductAttributeValueScalarFieldEnum]
 
 
 export const ReviewScalarFieldEnum = {
@@ -447,6 +422,7 @@ export const OrderItemScalarFieldEnum = {
   productImage: 'productImage',
   size: 'size',
   color: 'color',
+  options: 'options',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
   unitDiscount: 'unitDiscount',
@@ -647,11 +623,34 @@ export const MediaScalarFieldEnum = {
   width: 'width',
   height: 'height',
   alt: 'alt',
+  status: 'status',
+  sourceFilename: 'sourceFilename',
+  originalSize: 'originalSize',
+  dominantColor: 'dominantColor',
+  attempts: 'attempts',
+  processingError: 'processingError',
+  processedAt: 'processedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
+
+
+export const TestimonialScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  subtitle: 'subtitle',
+  content: 'content',
+  rating: 'rating',
+  avatar: 'avatar',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TestimonialScalarFieldEnum = (typeof TestimonialScalarFieldEnum)[keyof typeof TestimonialScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -753,19 +752,20 @@ export const BrandOrderByRelevanceFieldEnum = {
 export type BrandOrderByRelevanceFieldEnum = (typeof BrandOrderByRelevanceFieldEnum)[keyof typeof BrandOrderByRelevanceFieldEnum]
 
 
-export const ColorOrderByRelevanceFieldEnum = {
+export const AttributeOrderByRelevanceFieldEnum = {
+  name: 'name',
+  code: 'code'
+} as const
+
+export type AttributeOrderByRelevanceFieldEnum = (typeof AttributeOrderByRelevanceFieldEnum)[keyof typeof AttributeOrderByRelevanceFieldEnum]
+
+
+export const AttributeValueOrderByRelevanceFieldEnum = {
   name: 'name',
   hex: 'hex'
 } as const
 
-export type ColorOrderByRelevanceFieldEnum = (typeof ColorOrderByRelevanceFieldEnum)[keyof typeof ColorOrderByRelevanceFieldEnum]
-
-
-export const SizeOrderByRelevanceFieldEnum = {
-  name: 'name'
-} as const
-
-export type SizeOrderByRelevanceFieldEnum = (typeof SizeOrderByRelevanceFieldEnum)[keyof typeof SizeOrderByRelevanceFieldEnum]
+export type AttributeValueOrderByRelevanceFieldEnum = (typeof AttributeValueOrderByRelevanceFieldEnum)[keyof typeof AttributeValueOrderByRelevanceFieldEnum]
 
 
 export const ProductOrderByRelevanceFieldEnum = {
@@ -802,20 +802,6 @@ export const ProductDetailOrderByRelevanceFieldEnum = {
 } as const
 
 export type ProductDetailOrderByRelevanceFieldEnum = (typeof ProductDetailOrderByRelevanceFieldEnum)[keyof typeof ProductDetailOrderByRelevanceFieldEnum]
-
-
-export const ProductColorOrderByRelevanceFieldEnum = {
-  image: 'image'
-} as const
-
-export type ProductColorOrderByRelevanceFieldEnum = (typeof ProductColorOrderByRelevanceFieldEnum)[keyof typeof ProductColorOrderByRelevanceFieldEnum]
-
-
-export const ProductVariantOrderByRelevanceFieldEnum = {
-  sku: 'sku'
-} as const
-
-export type ProductVariantOrderByRelevanceFieldEnum = (typeof ProductVariantOrderByRelevanceFieldEnum)[keyof typeof ProductVariantOrderByRelevanceFieldEnum]
 
 
 export const ReviewOrderByRelevanceFieldEnum = {
@@ -856,23 +842,6 @@ export const OrderOrderByRelevanceFieldEnum = {
 export type OrderOrderByRelevanceFieldEnum = (typeof OrderOrderByRelevanceFieldEnum)[keyof typeof OrderOrderByRelevanceFieldEnum]
 
 
-export const OrderItemOrderByRelevanceFieldEnum = {
-  productName: 'productName',
-  productImage: 'productImage',
-  size: 'size',
-  color: 'color'
-} as const
-
-export type OrderItemOrderByRelevanceFieldEnum = (typeof OrderItemOrderByRelevanceFieldEnum)[keyof typeof OrderItemOrderByRelevanceFieldEnum]
-
-
-export const OrderStatusHistoryOrderByRelevanceFieldEnum = {
-  note: 'note'
-} as const
-
-export type OrderStatusHistoryOrderByRelevanceFieldEnum = (typeof OrderStatusHistoryOrderByRelevanceFieldEnum)[keyof typeof OrderStatusHistoryOrderByRelevanceFieldEnum]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -888,6 +857,23 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const OrderItemOrderByRelevanceFieldEnum = {
+  productName: 'productName',
+  productImage: 'productImage',
+  size: 'size',
+  color: 'color'
+} as const
+
+export type OrderItemOrderByRelevanceFieldEnum = (typeof OrderItemOrderByRelevanceFieldEnum)[keyof typeof OrderItemOrderByRelevanceFieldEnum]
+
+
+export const OrderStatusHistoryOrderByRelevanceFieldEnum = {
+  note: 'note'
+} as const
+
+export type OrderStatusHistoryOrderByRelevanceFieldEnum = (typeof OrderStatusHistoryOrderByRelevanceFieldEnum)[keyof typeof OrderStatusHistoryOrderByRelevanceFieldEnum]
 
 
 export const PaymentOrderByRelevanceFieldEnum = {
@@ -1000,8 +986,22 @@ export const MediaOrderByRelevanceFieldEnum = {
   url: 'url',
   type: 'type',
   mimeType: 'mimeType',
-  alt: 'alt'
+  alt: 'alt',
+  status: 'status',
+  sourceFilename: 'sourceFilename',
+  dominantColor: 'dominantColor',
+  processingError: 'processingError'
 } as const
 
 export type MediaOrderByRelevanceFieldEnum = (typeof MediaOrderByRelevanceFieldEnum)[keyof typeof MediaOrderByRelevanceFieldEnum]
+
+
+export const TestimonialOrderByRelevanceFieldEnum = {
+  name: 'name',
+  subtitle: 'subtitle',
+  content: 'content',
+  avatar: 'avatar'
+} as const
+
+export type TestimonialOrderByRelevanceFieldEnum = (typeof TestimonialOrderByRelevanceFieldEnum)[keyof typeof TestimonialOrderByRelevanceFieldEnum]
 

@@ -2,13 +2,27 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { CartItem } from "@/types";
+import { optionsKey } from "@/lib/attributes";
+import type { CartItem, SelectedOption } from "@/types";
 
 /**
- * Composite key for a cart line: one line per (product × size × color).
+ * Composite key for a cart line: one line per (product × chosen options).
  */
-export function cartItemKey(item: Pick<CartItem, "productId" | "size" | "color">): string {
-  return `${item.productId}__${item.size}__${item.color}`;
+export function cartItemKey(item: Pick<CartItem, "productId" | "options">): string {
+  return `${item.productId}__${optionsKey(item.options)}`;
+}
+
+/** Carts saved before dynamic attributes stored a fixed size / color pair. */
+function migrateLegacyItem(raw: Record<string, unknown>): CartItem {
+  if (Array.isArray(raw.options)) return raw as unknown as CartItem;
+  const options: SelectedOption[] = [];
+  const size = typeof raw.size === "string" ? raw.size : "";
+  const color = typeof raw.color === "string" ? raw.color : "";
+  if (size && size !== "-Free") options.push({ name: "سایز", value: size });
+  if (color && color !== "—") options.push({ name: "رنگ", value: color });
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { size: _s, color: _c, ...rest } = raw;
+  return { ...(rest as unknown as CartItem), options };
 }
 
 type CartState = {
@@ -65,6 +79,14 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: "zivo-cart",
+      version: 1,
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as { items?: Record<string, unknown>[] };
+        if (version < 1 && Array.isArray(state.items)) {
+          return { ...state, items: state.items.map(migrateLegacyItem) } as unknown as CartState;
+        }
+        return state as unknown as CartState;
+      },
       partialize: (state) => ({
         items: state.items,
         lastAddedAt: state.lastAddedAt,

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import {
   SITE_SETTING_KEYS,
@@ -61,18 +62,22 @@ export function buildSiteSettings(rows: SettingRow[]): SiteSettingsResult {
   };
 }
 
-export async function getSiteSettings(): Promise<SiteSettingsResult> {
-  const rows = await prisma.siteSetting.findMany({
-    where: { key: { in: [...SITE_SETTING_KEYS] } },
-    select: {
-      key: true,
-      value: true,
-      updatedAt: true,
-    },
-  });
+// Deduplicated per request: the root layout reads it for branding and for
+// the header navigation in the same render.
+export const getSiteSettings = cache(
+  async (): Promise<SiteSettingsResult> => {
+    const rows = await prisma.siteSetting.findMany({
+      where: { key: { in: [...SITE_SETTING_KEYS] } },
+      select: {
+        key: true,
+        value: true,
+        updatedAt: true,
+      },
+    });
 
-  return buildSiteSettings(rows);
-}
+    return buildSiteSettings(rows);
+  }
+);
 
 /**
  * Branding for the storefront chrome (logo + name). Never throws: if the

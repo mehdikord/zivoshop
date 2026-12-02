@@ -1,52 +1,53 @@
-import {
-  Clock,
-  Truck,
-  CheckCircle,
-  XCircle,
-  RotateCcw,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import type { LucideIcon } from "lucide-react";
+import { CheckCircle2, Clock, PackageCheck, RotateCcw, Truck, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/types";
 
-const STATUS_CONFIG: Record<
+export const ORDER_STATUS: Record<
   OrderStatus,
-  { label: string; icon: React.ComponentType<{ className?: string }>; className: string }
+  { label: string; icon: LucideIcon; className: string; dot: string }
 > = {
   pending: {
     label: "در انتظار پرداخت",
     icon: Clock,
-    className: "bg-warning-light text-warning",
+    className: "bg-warning-light text-warning ring-warning/20",
+    dot: "bg-warning",
   },
   processing: {
     label: "در حال آماده‌سازی",
-    icon: Clock,
-    className: "bg-info-light text-info",
+    icon: PackageCheck,
+    className: "bg-info-light text-info ring-info/20",
+    dot: "bg-info",
   },
   shipped: {
     label: "ارسال شده",
     icon: Truck,
-    className: "bg-warning-light text-warning",
+    className: "bg-gold-light/60 text-gold-dark ring-gold-dark/20",
+    dot: "bg-gold-dark",
   },
   delivered: {
     label: "تحویل داده شده",
-    icon: CheckCircle,
-    className: "bg-success-light text-success",
+    icon: CheckCircle2,
+    className: "bg-success-light text-success ring-success/20",
+    dot: "bg-success",
   },
   cancelled: {
     label: "لغو شده",
     icon: XCircle,
-    className: "bg-destructive-light text-destructive",
+    className: "bg-destructive-light text-destructive ring-destructive/20",
+    dot: "bg-destructive",
   },
   returned: {
     label: "مرجوع شده",
     icon: RotateCcw,
-    className: "bg-warning-light text-warning",
+    className: "bg-warning-light text-warning ring-warning/20",
+    dot: "bg-warning",
   },
 };
 
 /**
- * Order status badge — semantic colors, distinct from brand palette (PRD §25, §30).
+ * Order status badge — semantic colours, distinct from the brand palette
+ * (PRD §25, §30). Active states get a softly pulsing dot.
  */
 export function OrderStatusBadge({
   status,
@@ -55,19 +56,24 @@ export function OrderStatusBadge({
   status: OrderStatus;
   className?: string;
 }) {
-  const config = STATUS_CONFIG[status];
-  const Icon = config.icon;
+  const config = ORDER_STATUS[status] ?? ORDER_STATUS.processing;
+  const live = status === "pending" || status === "processing" || status === "shipped";
 
   return (
-    <Badge
+    <span
       className={cn(
-        "gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ring-1",
         config.className,
         className,
       )}
     >
-      <Icon className="size-3.5" aria-hidden />
+      <span className="relative flex size-1.5">
+        {live ? (
+          <span className={cn("absolute inset-0 animate-ping rounded-full opacity-70", config.dot)} />
+        ) : null}
+        <span className={cn("relative size-1.5 rounded-full", config.dot)} />
+      </span>
       {config.label}
-    </Badge>
+    </span>
   );
 }

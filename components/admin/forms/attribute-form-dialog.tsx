@@ -5,7 +5,8 @@ import { X, Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { toEnglishDigits } from "@/lib/utils";
 
-export type AttributeType = "color" | "size" | "feature";
+/** Store features (homepage trust strip). Product attributes have their own page. */
+export type AttributeType = "feature";
 
 interface AttributeFormProps {
   mode: "create" | "edit";
@@ -22,8 +23,6 @@ export function AttributeFormDialog({
   onClose,
   onSaved,
 }: AttributeFormProps) {
-  const [name, setName] = useState((item?.name as string) ?? "");
-  const [hex, setHex] = useState((item?.hex as string) ?? "#000000");
   const [title, setTitle] = useState((item?.title as string) ?? "");
   const [description, setDescription] = useState((item?.description as string) ?? "");
   const [icon, setIcon] = useState((item?.icon as string) ?? "");
@@ -32,15 +31,13 @@ export function AttributeFormDialog({
   const [saving, setSaving] = useState(false);
 
   const typeLabels = {
-    color: { name: "رنگ", create: "افزودن رنگ", edit: "ویرایش رنگ" },
-    size: { name: "سایز", create: "افزودن سایز", edit: "ویرایش سایز" },
     feature: { name: "ویژگی", create: "افزودن ویژگی", edit: "ویرایش ویژگی" },
   };
 
   const labels = typeLabels[type];
 
   const handleSave = async () => {
-    const displayName = type === "feature" ? title.trim() : name.trim();
+    const displayName = title.trim();
     if (!displayName) {
       toast.error(`نام ${labels.name} الزامی است`);
       return;
@@ -48,27 +45,20 @@ export function AttributeFormDialog({
 
     setSaving(true);
     try {
-      const endpoint = type === "feature" ? "features" : type === "color" ? "colors" : "sizes";
+      const endpoint = "features";
       const url =
         mode === "create"
           ? `/api/admin/${endpoint}`
           : `/api/admin/${endpoint}/${item!.id}`;
       const method = mode === "create" ? "POST" : "PATCH";
 
-      let payload: Record<string, unknown>;
-      if (type === "color") {
-        payload = { name: name.trim(), hex: hex || "#000000" };
-      } else if (type === "size") {
-        payload = { name: name.trim(), sortOrder: Number(toEnglishDigits(String(sortOrder))) };
-      } else {
-        payload = {
-          title: title.trim(),
-          description: description.trim() || "",
-          icon: icon.trim() || null,
-          sortOrder: Number(toEnglishDigits(String(sortOrder))),
-          isActive,
-        };
-      }
+      const payload: Record<string, unknown> = {
+        title: title.trim(),
+        description: description.trim() || "",
+        icon: icon.trim() || null,
+        sortOrder: Number(toEnglishDigits(String(sortOrder))),
+        isActive,
+      };
 
       const res = await fetch(url, {
         method,
@@ -113,130 +103,67 @@ export function AttributeFormDialog({
 
         <div className="p-5 space-y-4">
           {/* Feature fields */}
-          {type === "feature" ? (
-            <>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
-                  عنوان <span className="text-[var(--destructive)]">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                  placeholder="مثلاً جنس پارچه"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
-                  توضیحات
-                </label>
-                <textarea
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  rows={3}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)] resize-none"
-                  placeholder="توضیحات ویژگی..."
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
-                  آیکون
-                </label>
-                <input
-                  type="text"
-                  value={icon}
-                  onChange={(e) => setIcon(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                  dir="ltr"
-                  placeholder="e.g. shield-check"
-                />
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="flex-1">
-                  <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">ترتیب نمایش</label>
-                  <input
-                    type="number"
-                    value={sortOrder}
-                    onChange={(e) => setSortOrder(Number(toEnglishDigits(e.target.value)))}
-                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                    min={0}
-                  />
-                </div>
-                <div className="flex items-center gap-2 pt-6">
-                  <button
-                    type="button"
-                    onClick={() => setIsActive(!isActive)}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                      isActive ? "bg-[var(--success)]" : "bg-[var(--border)]"
-                    }`}
-                  >
-                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${isActive ? "translate-x-1" : "translate-x-6"}`} />
-                  </button>
-                  <span className="text-sm text-[var(--text-secondary)]">{isActive ? "فعال" : "غیرفعال"}</span>
-                </div>
-              </div>
-            </>
-          ) : type === "color" ? (
-            <>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
-                  نام <span className="text-[var(--destructive)]">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                  placeholder="مثلاً مشکی"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">کد رنگ</label>
-                <div className="flex items-center gap-3">
-                  <input
-                    type="color"
-                    value={hex}
-                    onChange={(e) => setHex(e.target.value)}
-                    className="h-10 w-10 cursor-pointer rounded-lg border border-[var(--border)]"
-                  />
-                  <input
-                    type="text"
-                    value={hex}
-                    onChange={(e) => setHex(e.target.value)}
-                    className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                    dir="ltr"
-                    placeholder="#000000"
-                  />
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
-                  نام <span className="text-[var(--destructive)]">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                  placeholder="مثلاً L"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">ترتیب نمایش</label>
-                <input
-                  type="number"
-                  value={sortOrder}
-                  onChange={(e) => setSortOrder(Number(e.target.value))}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
-                  min={0}
-                />
-              </div>
-            </>
-          )}
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
+              عنوان <span className="text-[var(--destructive)]">*</span>
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
+              placeholder="مثلاً جنس پارچه"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
+              توضیحات
+            </label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={3}
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)] resize-none"
+              placeholder="توضیحات ویژگی..."
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
+              آیکون
+            </label>
+            <input
+              type="text"
+              value={icon}
+              onChange={(e) => setIcon(e.target.value)}
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
+              dir="ltr"
+              placeholder="e.g. shield-check"
+            />
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="flex-1">
+              <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">ترتیب نمایش</label>
+              <input
+                type="number"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(Number(toEnglishDigits(e.target.value)))}
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
+                min={0}
+              />
+            </div>
+            <div className="flex items-center gap-2 pt-6">
+              <button
+                type="button"
+                onClick={() => setIsActive(!isActive)}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                  isActive ? "bg-[var(--success)]" : "bg-[var(--border)]"
+                }`}
+              >
+                <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${isActive ? "translate-x-1" : "translate-x-6"}`} />
+              </button>
+              <span className="text-sm text-[var(--text-secondary)]">{isActive ? "فعال" : "غیرفعال"}</span>
+            </div>
+          </div>
         </div>
 
         <div className="flex items-center justify-end gap-3 border-t border-[var(--border)] p-5">

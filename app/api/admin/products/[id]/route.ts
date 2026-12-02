@@ -4,6 +4,8 @@ import { verifyAdminToken } from "@/lib/auth";
 import { toEnglishDigits } from "@/lib/utils";
 import { logActivity, extractIp, extractUserAgent, ActivityActions } from "@/lib/activity-logger";
 import { revalidateProductStorefront } from "@/lib/revalidate-storefront";
+import { groupProductAttributes } from "@/lib/storefront";
+import { parseProductAttributeInput, replaceProductAttributes } from "@/lib/attributes-admin";
 
 export async function GET(
   _request: NextRequest,
@@ -21,10 +23,22 @@ export async function GET(
       category: { select: { id: true, name: true } },
       brand: { select: { id: true, name: true } },
       images: { orderBy: { sortOrder: "asc" } },
-      productColors: { include: { color: { select: { id: true, name: true, hex: true } } } },
-      productSizes: { include: { size: { select: { id: true, name: true } } } },
+      attributeValues: {
+        select: {
+          isAvailable: true,
+          attributeValue: {
+            select: {
+              id: true,
+              name: true,
+              hex: true,
+              sortOrder: true,
+              attribute: { select: { id: true, name: true, code: true, isSelectable: true, sortOrder: true } },
+            },
+          },
+        },
+      },
       details: { orderBy: { sortOrder: "asc" } },
-      _count: { select: { variants: true, reviews: true } },
+      _count: { select: { reviews: true } },
     },
   });
 
@@ -62,16 +76,8 @@ export async function GET(
         alt: img.alt,
         sortOrder: img.sortOrder,
       })),
-      colors: product.productColors.map((pc) => ({
-        id: pc.color.id.toString(),
-        name: pc.color.name,
-        hex: pc.color.hex,
-      })),
-      sizes: product.productSizes.map((ps) => ({
-        id: ps.size.id.toString(),
-        name: ps.size.name,
-        stock: ps.stock,
-      })),
+      /** Linked values grouped by attribute (display order). */
+      attributes: groupProductAttributes(product.attributeValues),
       details: product.details.map((d) => ({
         id: d.id.toString(),
         type: d.type,
@@ -100,8 +106,9 @@ export async function PATCH(
     price, discountPrice, discountPercent,
     stock, status, isNew, isBestseller,
     seoTitle, seoDescription, sortOrder,
-    colorIds, sizeIds, images,
+    images,
   } = body;
+  const attributeValues = parseProductAttributeInput(body.attributeValues);
 
   const product = await prisma.product.findUnique({ where: { id: BigInt(id) } });
   if (!product) {
@@ -148,30 +155,9 @@ export async function PATCH(
 
   logActivity({ userType: "admin", userId: admin.id, action: ActivityActions.PRODUCT_UPDATED, subjectType: "Product", subjectId: updated.id, properties: { name: updated.name }, ipAddress: extractIp(request.headers), userAgent: extractUserAgent(request.headers) });
 
-  // Update colors
-  if (colorIds && Array.isArray(colorIds)) {
-    await prisma.productColor.deleteMany({ where: { productId: updated.id } });
-    if (colorIds.length > 0) {
-      await prisma.productColor.createMany({
-        data: colorIds.map((colorId: string) => ({
-          productId: updated.id,
-          colorId: BigInt(colorId),
-        })),
-      });
-    }
-  }
-
-  // Update sizes
-  if (sizeIds && Array.isArray(sizeIds)) {
-    await prisma.productSize.deleteMany({ where: { productId: updated.id } });
-    if (sizeIds.length > 0) {
-      await prisma.productSize.createMany({
-        data: sizeIds.map((sizeId: string) => ({
-          productId: updated.id,
-          sizeId: BigInt(sizeId),
-        })),
-      });
-    }
+  // Replace attribute values only when the form sent them
+  if (attributeValues) {
+    await prisma.$transaction((tx) => replaceProductAttributes(tx, updated.id, attributeValues));
   }
 
   // Update images ONLY if explicitly provided in the request

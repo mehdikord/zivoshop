@@ -41,30 +41,36 @@ export type Review = {
   verifiedPurchase: boolean;
 };
 
-export type ProductColor = {
-  /** Persian display name, e.g. «مشکی» */
-  name: string;
-  /** Hex value used for the color swatch */
-  hex: string;
-  /** Optional variant image for this color */
-  image?: string;
-};
-
-export type ProductSize = {
+/** One item of a product attribute, e.g. «مشکی» or «XL». */
+export type ProductAttributeValue = {
   id: string;
   name: string;
-  stock: number;
-  isActive: boolean;
+  /** Swatch color — only set on values of the color attribute. */
+  hex?: string | null;
+  /** False when the value is sold out for this product (shown struck-out). */
+  available: boolean;
 };
 
-export type ProductColorWithImage = ProductColor & {
+/** A dynamic attribute (رنگ، سایز، جنس، ...) with the values linked to a product. */
+export type ProductAttribute = {
   id: string;
-  image?: string | null;
+  name: string;
+  /** "color" for the built-in color attribute, null for custom attributes. */
+  code: string | null;
+  /** The customer picks one value before adding the product to the cart. */
+  selectable: boolean;
+  values: ProductAttributeValue[];
 };
 
-export type ProductSizeWithStock = ProductSize & {
-  stock: number;
-  isAvailable: boolean;
+/** An attribute value chosen by the customer (cart line / order line). */
+export type SelectedOption = {
+  attributeId?: string;
+  valueId?: string;
+  /** Attribute name, e.g. «سایز». */
+  name: string;
+  /** Chosen value, e.g. «M». */
+  value: string;
+  hex?: string | null;
 };
 
 export type Product = {
@@ -85,10 +91,8 @@ export type Product = {
   details?: RichBlock[];
   images: string[];
   videos?: string[];
-  sizes: string[];
-  colors: ProductColor[];
-  productColors?: ProductColorWithImage[];
-  productSizes?: ProductSizeWithStock[];
+  /** Dynamic attributes linked to the product, in display order. */
+  attributes: ProductAttribute[];
   price: number;
   discountPrice?: number | null;
   discountPercent?: number | null;
@@ -137,8 +141,8 @@ export type OrderItem = {
   productId: string;
   name: string;
   image: string;
-  size: string;
-  color: string;
+  /** Chosen attribute values (size, color, ...). */
+  options: SelectedOption[];
   quantity: number;
   unitPrice: number;
   /** Discount applied on the unit price (in the same currency unit). */
@@ -182,8 +186,8 @@ export type CartItem = {
   image: string;
   price: number;
   discountPrice?: number | null;
-  size: string;
-  color: string;
+  /** Chosen attribute values — one per selectable attribute. */
+  options: SelectedOption[];
   quantity: number;
   stock: number;
 };

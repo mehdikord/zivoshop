@@ -24,8 +24,7 @@ import {
 import { Breadcrumb } from "@/components/navigation/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { ProductGallery } from "@/components/product/product-gallery";
-import { SizeSelector } from "@/components/product/size-selector";
-import { ColorSelector } from "@/components/product/color-selector";
+import { AttributeSelector } from "@/components/product/attribute-selector";
 import { QuantitySelector } from "@/components/product/quantity-selector";
 import { Price } from "@/components/product/price";
 import { DiscountBadge } from "@/components/product/discount-badge";
@@ -34,6 +33,7 @@ import { ProductReviews, Stars } from "@/components/product/reviews";
 import { RelatedProducts } from "@/components/product/related-products";
 import { StickyCartBar } from "@/components/product/sticky-cart-bar";
 import { mediaItems } from "@/lib/product-detail";
+import { isColorAttribute, selectableAttributes, toSelectedOption } from "@/lib/attributes";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { useCartStore } from "@/stores/cart-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
@@ -68,25 +68,27 @@ export function ProductDetailPage({ product }: { product: Product }) {
   const isOutOfStock = product.stock <= 0;
   const isLowStock = product.stock > 0 && product.stock <= 5;
 
-  const [selectedSize, setSelectedSize] = useState<string | null>(
-    product.sizes.length === 1 ? (product.sizes[0] ?? null) : null,
-  );
-  const [selectedColor, setSelectedColor] = useState<string | null>(
-    product.colors.length === 1 ? (product.colors[0]?.name ?? null) : null,
-  );
+  // Attributes the customer picks one value of (رنگ، سایز، ...), in admin order.
+  const choosable = useMemo(() => selectableAttributes(product), [product]);
+  // attribute id → chosen value id. An attribute with a single available
+  // value is pre-selected so the customer never has to click it.
+  const [selected, setSelected] = useState<Record<string, string>>(() => {
+    const initial: Record<string, string> = {};
+    for (const attribute of selectableAttributes(product)) {
+      const available = attribute.values.filter((v) => v.available);
+      if (available.length === 1 && available[0]) initial[attribute.id] = available[0].id;
+    }
+    return initial;
+  });
+  const [missing, setMissing] = useState<string[]>([]);
   const [quantity, setQuantity] = useState(1);
-  const [sizeError, setSizeError] = useState(false);
-  const [colorError, setColorError] = useState(false);
   const [successAdded, setSuccessAdded] = useState(false);
   const selectorsRef = useRef<HTMLDivElement>(null);
 
-  // Per-size stock is optional: only treat sizes as sold out when the
-  // store actually tracks stock per size.
-  const productSizes = product.productSizes ?? [];
-  const sizeStockTracked = productSizes.some((s) => s.stock > 0);
-  const unavailableSizes = productSizes
-    .filter((s) => !s.isActive || (sizeStockTracked && s.stock <= 0))
-    .map((s) => s.name);
+  const choose = (attributeId: string, valueId: string) => {
+    setSelected((prev) => ({ ...prev, [attributeId]: valueId }));
+    setMissing((prev) => prev.filter((id) => id !== attributeId));
+  };
 
   const media = mediaItems(product);
   const discount =
@@ -99,22 +101,22 @@ export function ProductDetailPage({ product }: { product: Product }) {
       ? product.price - product.discountPrice
       : 0;
 
-  const canAdd =
-    !isOutOfStock &&
-    (product.sizes.length === 0 || selectedSize !== null) &&
-    (product.colors.length === 0 || selectedColor !== null);
+  const canAdd = !isOutOfStock && choosable.every((a) => selected[a.id]);
 
   const handleAdd = () => {
-    const missingSize = product.sizes.length > 0 && !selectedSize;
-    const missingColor = product.colors.length > 0 && !selectedColor;
-    if (missingSize || missingColor) {
-      setSizeError(missingSize);
-      setColorError(missingColor);
+    const missingAttrs = choosable.filter((a) => !selected[a.id]);
+    if (missingAttrs.length > 0) {
+      setMissing(missingAttrs.map((a) => a.id));
       selectorsRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      toast.error(missingSize ? "لطفاً سایز را انتخاب کنید" : "لطفاً رنگ را انتخاب کنید");
+      toast.error(`لطفاً ${missingAttrs.map((a) => a.name).join(" و ")} را انتخاب کنید`);
       return;
     }
     if (isOutOfStock) return;
+
+    const options = choosable.flatMap((attribute) => {
+      const value = attribute.values.find((v) => v.id === selected[attribute.id]);
+      return value ? [toSelectedOption(attribute, value)] : [];
+    });
 
     addItem({
       productId: product.id,
@@ -123,8 +125,7 @@ export function ProductDetailPage({ product }: { product: Product }) {
       image: product.images[0] ?? "",
       price: product.price,
       discountPrice: product.discountPrice,
-      size: selectedSize ?? "-Free",
-      color: selectedColor ?? "—",
+      options,
       quantity,
       stock: product.stock,
     });
@@ -266,46 +267,26 @@ export function ProductDetailPage({ product }: { product: Product }) {
                 ) : null}
               </div>
 
-              {/* Selectors */}
-              <div ref={selectorsRef} className="space-y-5">
-                {product.sizes.length > 0 ? (
-                  <div>
-                    <SizeSelector
-                      sizes={product.sizes}
-                      unavailable={unavailableSizes}
-                      value={selectedSize}
-                      onChange={(s) => {
-                        setSelectedSize(s);
-                        setSizeError(false);
-                      }}
-                    />
-                    {sizeError ? (
-                      <p role="alert" className="mt-2 text-xs font-medium text-destructive">
-                        لطفاً سایز را انتخاب کنید
-                      </p>
-                    ) : null}
-                  </div>
-                ) : null}
-
-                {product.colors.length > 0 ? (
-                  <div>
-                    <ColorSelector
-                      colors={product.colors}
-                      unavailable={[]}
-                      value={selectedColor}
-                      onChange={(c) => {
-                        setSelectedColor(c);
-                        setColorError(false);
-                      }}
-                    />
-                    {colorError ? (
-                      <p role="alert" className="mt-2 text-xs font-medium text-destructive">
-                        لطفاً رنگ را انتخاب کنید
-                      </p>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div>
+              {/* Selectors — one per choosable attribute */}
+              {choosable.length > 0 ? (
+                <div ref={selectorsRef} className="space-y-5">
+                  {choosable.map((attribute) => (
+                    <div key={attribute.id}>
+                      <AttributeSelector
+                        attribute={attribute}
+                        value={selected[attribute.id] ?? null}
+                        invalid={missing.includes(attribute.id)}
+                        onChange={(valueId) => choose(attribute.id, valueId)}
+                      />
+                      {missing.includes(attribute.id) ? (
+                        <p role="alert" className="mt-2 text-xs font-medium text-destructive">
+                          لطفاً {attribute.name} را انتخاب کنید
+                        </p>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
 
               {/* Actions */}
               <div className="flex flex-wrap items-center gap-3">
@@ -405,11 +386,7 @@ export function ProductDetailPage({ product }: { product: Product }) {
               </DetailSection>
 
               <DetailSection id="pdp-specs" icon={ListChecks} title="مشخصات محصول">
-                <SpecsList
-                  product={product}
-                  unavailableSizes={unavailableSizes}
-                  tables={tableBlocks}
-                />
+                <SpecsList product={product} tables={tableBlocks} />
               </DetailSection>
 
               <DetailSection
@@ -449,24 +426,31 @@ export function ProductDetailPage({ product }: { product: Product }) {
                     <Price price={product.price} discountPrice={product.discountPrice} size="lg" />
                     {discount > 0 ? <DiscountBadge percent={discount} /> : null}
                   </div>
-                  {(product.sizes.length > 0 || product.colors.length > 0) ? (
+                  {choosable.length > 0 ? (
                     <dl className="space-y-1.5 rounded-xl bg-surface-secondary/50 px-3 py-2.5 text-xs">
-                      {product.sizes.length > 0 ? (
-                        <div className="flex justify-between gap-2">
-                          <dt className="text-text-muted">سایز</dt>
-                          <dd className={cn("font-semibold", selectedSize ? "text-text" : "text-warning")}>
-                            {selectedSize ?? "انتخاب نشده"}
-                          </dd>
-                        </div>
-                      ) : null}
-                      {product.colors.length > 0 ? (
-                        <div className="flex justify-between gap-2">
-                          <dt className="text-text-muted">رنگ</dt>
-                          <dd className={cn("font-semibold", selectedColor ? "text-text" : "text-warning")}>
-                            {selectedColor ?? "انتخاب نشده"}
-                          </dd>
-                        </div>
-                      ) : null}
+                      {choosable.map((attribute) => {
+                        const value = attribute.values.find((v) => v.id === selected[attribute.id]);
+                        return (
+                          <div key={attribute.id} className="flex items-center justify-between gap-2">
+                            <dt className="text-text-muted">{attribute.name}</dt>
+                            <dd
+                              className={cn(
+                                "inline-flex items-center gap-1.5 font-semibold",
+                                value ? "text-text" : "text-warning",
+                              )}
+                            >
+                              {value?.hex ? (
+                                <span
+                                  className="size-3 rounded-full ring-1 ring-black/15"
+                                  style={{ backgroundColor: value.hex }}
+                                  aria-hidden
+                                />
+                              ) : null}
+                              {value?.name ?? "انتخاب نشده"}
+                            </dd>
+                          </div>
+                        );
+                      })}
                     </dl>
                   ) : null}
                   <Button
@@ -692,11 +676,9 @@ function SpecRow({ label, children }: { label: string; children: React.ReactNode
  */
 function SpecsList({
   product,
-  unavailableSizes,
   tables,
 }: {
   product: Product;
-  unavailableSizes: string[];
   tables: TableBlock[];
 }) {
   const { pairRows, wideTables } = useMemo(() => {
@@ -709,10 +691,6 @@ function SpecsList({
     }
     return { pairRows: pairs, wideTables: wide };
   }, [tables]);
-
-  const colors = product.productColors?.length
-    ? product.productColors
-    : product.colors.map((c, i) => ({ ...c, id: String(i) }));
 
   return (
     <div className="space-y-8">
@@ -739,47 +717,51 @@ function SpecsList({
             )}
           </SpecRow>
         ) : null}
-        {colors.length > 0 ? (
-          <SpecRow label="رنگ‌بندی">
-            <ul className="flex flex-wrap gap-2">
-              {colors.map((c) => (
-                <li
-                  key={c.id}
-                  className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background py-1 ps-1 pe-3 text-xs"
-                >
-                  <span
-                    className="size-5 rounded-full border border-black/10 shadow-inner"
-                    style={{ backgroundColor: c.hex }}
-                    aria-hidden
-                  />
-                  {c.name}
-                </li>
-              ))}
-            </ul>
-          </SpecRow>
-        ) : null}
-        {product.sizes.length > 0 ? (
-          <SpecRow label="سایزبندی">
-            <ul className="flex flex-wrap gap-2">
-              {product.sizes.map((s) => {
-                const off = unavailableSizes.includes(s);
-                return (
+        {product.attributes.map((attribute) =>
+          isColorAttribute(attribute) ? (
+            <SpecRow key={attribute.id} label={attribute.name}>
+              <ul className="flex flex-wrap gap-2">
+                {attribute.values.map((c) => (
                   <li
-                    key={s}
+                    key={c.id}
                     className={cn(
-                      "flex h-8 min-w-10 items-center justify-center rounded-lg border px-2.5 text-xs font-semibold",
-                      off
-                        ? "border-border/50 bg-surface-secondary/50 text-text-muted line-through"
-                        : "border-border bg-background text-text",
+                      "inline-flex items-center gap-2 rounded-full border border-border/70 bg-background py-1 ps-1 pe-3 text-xs",
+                      !c.available && "text-text-muted line-through",
                     )}
                   >
-                    {s}
+                    <span
+                      className={cn(
+                        "size-5 rounded-full border border-black/10 shadow-inner",
+                        !c.available && "opacity-50",
+                      )}
+                      style={{ backgroundColor: c.hex ?? undefined }}
+                      aria-hidden
+                    />
+                    {c.name}
                   </li>
-                );
-              })}
-            </ul>
-          </SpecRow>
-        ) : null}
+                ))}
+              </ul>
+            </SpecRow>
+          ) : (
+            <SpecRow key={attribute.id} label={attribute.name}>
+              <ul className="flex flex-wrap gap-2">
+                {attribute.values.map((v) => (
+                  <li
+                    key={v.id}
+                    className={cn(
+                      "flex h-8 min-w-10 items-center justify-center rounded-lg border px-2.5 text-xs font-semibold",
+                      v.available
+                        ? "border-border bg-background text-text"
+                        : "border-border/50 bg-surface-secondary/50 text-text-muted line-through",
+                    )}
+                  >
+                    {v.name}
+                  </li>
+                ))}
+              </ul>
+            </SpecRow>
+          ),
+        )}
         {pairRows.map(([k, v], i) => (
           <SpecRow key={`${k}-${i}`} label={k}>
             {v}

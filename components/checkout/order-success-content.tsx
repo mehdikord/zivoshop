@@ -18,8 +18,7 @@ interface SuccessOrder {
   items: Array<{
     id: string;
     name: string;
-    size?: string;
-    color?: string;
+    options?: { name: string; value: string }[];
     quantity: number;
     unitPrice: number;
     unitDiscount: number;
@@ -148,7 +147,8 @@ export function OrderSuccessContent() {
           {order.items.map((item) => (
             <div key={item.id} className="flex justify-between text-sm">
               <span className="text-text-secondary">
-                {item.name} ({item.size}/{item.color}) × {item.quantity}
+                {item.name}
+                {item.options?.length ? ` (${item.options.map((o) => o.value).join("/")})` : ""} × {item.quantity}
               </span>
               <span className="tabular-nums text-text-muted">
                 {formatPrice((item.unitPrice - item.unitDiscount) * item.quantity)}

@@ -11,27 +11,32 @@ import {
   ImageIcon,
   Library,
   Loader2,
-  Palette,
-  Ruler,
   Save,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Star,
   Tag,
   Trash2,
-  Upload,
+  GripVertical,
+  ImagePlus,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { toEnglishDigits } from "@/lib/utils";
 import { MediaPickerDialog } from "@/components/admin/media/media-picker-dialog";
-import type { MediaItem } from "@/components/admin/media/media-helpers";
+import { isProcessing, type MediaItem } from "@/components/admin/media/media-helpers";
+import { useProcessingPoll } from "@/components/admin/media/use-processing-poll";
+import { ProductAttributesField } from "@/components/admin/product-form/product-attributes-field";
+import type { AdminAttribute } from "@/components/admin/attributes/attribute-api";
 
 interface Option { id: string; name: string; }
-interface Color extends Option { hex: string; }
 
 interface ProductImage { path: string; alt: string; }
+
+/** Picked from the library while still being optimized: path → media id. */
+type PendingImages = Record<string, string>;
 
 interface ProductFormProps {
   mode: "create" | "edit";
@@ -55,8 +60,10 @@ interface FormState {
   seoTitle: string;
   seoDescription: string;
   sortOrder: string;
-  colorIds: string[];
-  sizeIds: string[];
+  /** Linked attribute value ids (رنگ، سایز، ...). */
+  attributeValueIds: string[];
+  /** Subset of attributeValueIds marked as sold out for this product. */
+  unavailableValueIds: string[];
   images: ProductImage[];
 }
 
@@ -76,8 +83,8 @@ const EMPTY_FORM: FormState = {
   seoTitle: "",
   seoDescription: "",
   sortOrder: "0",
-  colorIds: [],
-  sizeIds: [],
+  attributeValueIds: [],
+  unavailableValueIds: [],
   images: [],
 };
 
@@ -122,13 +129,31 @@ function productToForm(p: Record<string, unknown>): FormState {
     seoTitle: str(p.seoTitle),
     seoDescription: str(p.seoDescription),
     sortOrder: str(p.sortOrder ?? 0),
-    colorIds: ((p.colors as { id: string }[] | undefined) ?? []).map((c) => c.id),
-    sizeIds: ((p.sizes as { id: string }[] | undefined) ?? []).map((s) => s.id),
+    ...attributeIdsFrom(p.attributes),
     images: ((p.images as { path: string; alt: string | null }[] | undefined) ?? []).map((img) => ({
       path: img.path,
       alt: img.alt ?? "",
     })),
   };
+}
+
+/** Flatten the product's grouped attributes into selected / sold-out value ids. */
+function attributeIdsFrom(raw: unknown): Pick<FormState, "attributeValueIds" | "unavailableValueIds"> {
+  const groups = (raw as { values: { id: string; available: boolean }[] }[] | undefined) ?? [];
+  const values = groups.flatMap((g) => g.values);
+  return {
+    attributeValueIds: values.map((v) => v.id),
+    unavailableValueIds: values.filter((v) => !v.available).map((v) => v.id),
+  };
+}
+
+/** Order-insensitive snapshot used for the unsaved-changes check. */
+function comparable(form: FormState): string {
+  return JSON.stringify({
+    ...form,
+    attributeValueIds: [...form.attributeValueIds].sort(),
+    unavailableValueIds: [...form.unavailableValueIds].sort(),
+  });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -234,15 +259,16 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
 
   const [categories, setCategories] = useState<Option[]>([]);
   const [brands, setBrands] = useState<Option[]>([]);
-  const [allColors, setAllColors] = useState<Color[]>([]);
-  const [allSizes, setAllSizes] = useState<Option[]>([]);
+  const [attributes, setAttributes] = useState<AdminAttribute[]>([]);
+  const [attributesLoading, setAttributesLoading] = useState(false);
 
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [colorQuery, setColorQuery] = useState("");
+  const [pendingImages, setPendingImages] = useState<PendingImages>({});
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [overIndex, setOverIndex] = useState<number | null>(null);
 
   /* ----------------------------- Data loading ----------------------------- */
   useEffect(() => {
@@ -250,8 +276,7 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
     const lookups = Promise.all([
       fetch("/api/admin/categories").then((r) => r.json()),
       fetch("/api/admin/brands").then((r) => r.json()),
-      fetch("/api/admin/colors?pageSize=500").then((r) => r.json()),
-      fetch("/api/admin/sizes?pageSize=500").then((r) => r.json()),
+      fetch("/api/admin/attributes").then((r) => r.json()),
     ]);
     const productReq =
       mode === "edit" && productId
@@ -259,12 +284,11 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
         : Promise.resolve(null);
 
     Promise.all([lookups, productReq])
-      .then(([[cat, brand, color, size], product]) => {
+      .then(([[cat, brand, attrs], product]) => {
         if (cancelled) return;
         if (cat.success) setCategories(cat.data);
         if (brand.success) setBrands(brand.data);
-        if (color.success) setAllColors(color.data);
-        if (size.success) setAllSizes(size.data);
+        if (attrs.success) setAttributes(attrs.data);
         if (mode === "edit") {
           if (product?.success) {
             const next = productToForm(product.data);
@@ -288,10 +312,20 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
   }, [mode, productId]);
 
   /* --------------------------- Dirty-state guard -------------------------- */
-  const isDirty = useMemo(
-    () => JSON.stringify(form) !== JSON.stringify(initial),
-    [form, initial],
-  );
+  const isDirty = useMemo(() => comparable(form) !== comparable(initial), [form, initial]);
+
+  /** Re-fetch attributes (e.g. after adding some in «ویژگی‌های محصول»). */
+  const reloadAttributes = async () => {
+    setAttributesLoading(true);
+    try {
+      const json = await fetch("/api/admin/attributes").then((r) => r.json());
+      if (json.success) setAttributes(json.data);
+    } catch {
+      toast.error("دریافت ویژگی‌ها ناموفق بود");
+    } finally {
+      setAttributesLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (!isDirty || saving) return;
@@ -318,12 +352,8 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
     if (autoSlug) set("slug", toSlug(value));
   };
 
-  const toggleId = (key: "colorIds" | "sizeIds", id: string) => {
-    set(
-      key,
-      form[key].includes(id) ? form[key].filter((x) => x !== id) : [...form[key], id],
-    );
-  };
+  const setAttributeValues = (ids: string[], unavailable: string[]) =>
+    setForm((prev) => ({ ...prev, attributeValueIds: ids, unavailableValueIds: unavailable }));
 
   const addImages = (items: ProductImage[]) => {
     setForm((prev) => {
@@ -348,27 +378,80 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
   const removeImage = (idx: number) =>
     setForm((prev) => ({ ...prev, images: prev.images.filter((_, i) => i !== idx) }));
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-    setUploading(true);
-    try {
-      const fd = new FormData();
-      Array.from(files).forEach((f) => fd.append("files", f));
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (data.success) {
-        addImages(data.data);
-        toast.success(`${(data.data.length as number).toLocaleString("fa-IR")} تصویر آپلود شد`);
-      } else {
-        toast.error(data.message || "خطا در آپلود");
-      }
-    } catch {
-      toast.error("خطا در آپلود تصاویر");
-    } finally {
-      setUploading(false);
-      e.target.value = "";
+  const setImageAlt = (idx: number, alt: string) =>
+    setForm((prev) => ({
+      ...prev,
+      images: prev.images.map((img, i) => (i === idx ? { ...img, alt } : img)),
+    }));
+
+  /** Images chosen (or just uploaded) in the media library. */
+  const handlePicked = (items: MediaItem[]) => {
+    if (items.length === 0) return;
+    const before = new Set(form.images.map((img) => img.path));
+    const fresh = items.filter((item) => !before.has(item.url));
+    addImages(items.map((item) => ({ path: item.url, alt: item.alt ?? item.originalName })));
+    const pending = items.filter(isProcessing);
+    if (pending.length > 0) {
+      setPendingImages((prev) => ({ ...prev, ...Object.fromEntries(pending.map((p) => [p.url, p.id])) }));
     }
+    if (fresh.length > 0) {
+      toast.success(`${fresh.length.toLocaleString("fa-IR")} تصویر اضافه شد`);
+    } else {
+      toast.info("تصاویر انتخاب‌شده از قبل در محصول وجود دارند");
+    }
+  };
+
+  // Swap raw-upload paths for the optimized WebP as soon as the server is done.
+  useProcessingPoll(Object.values(pendingImages), (fresh, missing) => {
+    const byId = new Map(fresh.map((m) => [m.id, m]));
+    const gone = new Set(missing);
+    const replacements = new Map<string, string>();
+    const stillPending: PendingImages = {};
+    for (const [path, id] of Object.entries(pendingImages)) {
+      const media = byId.get(id);
+      if (gone.has(id)) continue;
+      if (media && !isProcessing(media)) {
+        if (media.url !== path) replacements.set(path, media.url);
+      } else {
+        stillPending[path] = id;
+      }
+    }
+    setPendingImages(stillPending);
+    if (replacements.size > 0) {
+      const swap = (img: ProductImage) => {
+        const next = replacements.get(img.path);
+        return next ? { ...img, path: next } : img;
+      };
+      setForm((prev) => ({ ...prev, images: prev.images.map(swap) }));
+      // The optimized file replaces the raw one server-side too; keep "dirty" state honest.
+      setInitial((prev) => ({ ...prev, images: prev.images.map(swap) }));
+    }
+  });
+
+  /** Make sure we never persist a raw-upload URL that has been optimized meanwhile. */
+  const resolveImagePaths = async (images: ProductImage[]): Promise<ProductImage[]> => {
+    const raw = images.map((img) => img.path).filter((p) => p.startsWith("/uploads/media/") && p.includes("-raw."));
+    if (raw.length === 0) return images;
+    try {
+      const res = await fetch("/api/admin/media/resolve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ urls: raw }),
+      });
+      const json = await res.json();
+      if (!json.success) return images;
+      const map = json.data as Record<string, string>;
+      return images.map((img) => (map[img.path] ? { ...img, path: map[img.path]! } : img));
+    } catch {
+      // The server re-points references after processing anyway.
+      return images;
+    }
+  };
+
+  const handleDrop = (to: number) => {
+    if (dragIndex !== null && dragIndex !== to) moveImage(dragIndex, to);
+    setDragIndex(null);
+    setOverIndex(null);
   };
 
   /* ------------------------------ Derived data ---------------------------- */
@@ -379,9 +462,9 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
       ? Math.round((1 - discountNum / priceNum) * 100)
       : null;
 
-  const filteredColors = colorQuery.trim()
-    ? allColors.filter((c) => c.name.includes(colorQuery.trim()))
-    : allColors;
+  const linkedAttributes = attributes.filter((a) =>
+    a.values.some((v) => form.attributeValueIds.includes(v.id)),
+  ).length;
 
   const seoTitlePreview = form.seoTitle || form.name || "عنوان محصول";
   const seoDescPreview =
@@ -413,6 +496,7 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
 
     setSaving(true);
     try {
+      const images = await resolveImagePaths(form.images);
       const url = mode === "create" ? "/api/admin/products" : `/api/admin/products/${productId}`;
       const res = await fetch(url, {
         method: mode === "create" ? "POST" : "PATCH",
@@ -433,9 +517,11 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
           seoTitle: form.seoTitle || null,
           seoDescription: form.seoDescription || null,
           sortOrder: Number(form.sortOrder) || 0,
-          colorIds: form.colorIds,
-          sizeIds: form.sizeIds,
-          images: form.images,
+          attributeValues: form.attributeValueIds.map((id) => ({
+            id,
+            available: !form.unavailableValueIds.includes(id),
+          })),
+          images,
         }),
       });
       const data = await res.json();
@@ -578,23 +664,20 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
           <Card
             icon={ImageIcon}
             title="تصاویر محصول"
-            description="تصویر اول به‌عنوان تصویر اصلی نمایش داده می‌شود. ترتیب را با فلش‌ها تغییر دهید."
+            description={
+              form.images.length > 0
+                ? `${form.images.length.toLocaleString("fa-IR")} تصویر · تصویر اول، تصویر اصلی است. برای تغییر ترتیب، تصاویر را بکشید و رها کنید.`
+                : "از کتابخانه رسانه انتخاب کنید یا تصویر جدید آپلود کنید؛ تصاویر خودکار فشرده و WebP می‌شوند."
+            }
             action={
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPickerOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]"
-                >
-                  <Library className="size-4" aria-hidden />
-                  کتابخانه رسانه
-                </button>
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]">
-                  {uploading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Upload className="size-4" aria-hidden />}
-                  {uploading ? "در حال آپلود..." : "آپلود تصویر"}
-                  <input type="file" multiple accept="image/*" onChange={handleFileUpload} className="hidden" disabled={uploading} />
-                </label>
-              </div>
+              <button
+                type="button"
+                onClick={() => setPickerOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-xs font-medium text-[var(--primary-foreground)] shadow-[var(--shadow-soft)] hover:bg-[var(--primary-hover)]"
+              >
+                <ImagePlus className="size-4" aria-hidden />
+                افزودن تصویر
+              </button>
             }
           >
             {form.images.length > 0 ? (
@@ -602,15 +685,58 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
                 {form.images.map((img, idx) => (
                   <li
                     key={img.path}
-                    className={`group relative overflow-hidden rounded-xl border bg-[var(--background)] ${idx === 0 ? "border-[var(--primary)] ring-2 ring-[var(--primary)]/15 sm:col-span-2 sm:row-span-2" : "border-[var(--border)]"}`}
+                    draggable
+                    onDragStart={(e) => {
+                      setDragIndex(idx);
+                      e.dataTransfer.effectAllowed = "move";
+                    }}
+                    onDragOver={(e) => {
+                      if (dragIndex === null) return;
+                      e.preventDefault();
+                      if (overIndex !== idx) setOverIndex(idx);
+                    }}
+                    onDragLeave={() => setOverIndex((cur) => (cur === idx ? null : cur))}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      handleDrop(idx);
+                    }}
+                    onDragEnd={() => {
+                      setDragIndex(null);
+                      setOverIndex(null);
+                    }}
+                    className={`group relative cursor-grab overflow-hidden rounded-xl border bg-[var(--background)] transition-all active:cursor-grabbing ${idx === 0 ? "border-[var(--primary)] ring-2 ring-[var(--primary)]/15 sm:col-span-2 sm:row-span-2" : "border-[var(--border)]"} ${dragIndex === idx ? "opacity-40" : ""} ${overIndex === idx && dragIndex !== idx ? "scale-[0.97] ring-2 ring-[var(--gold-dark)]" : ""}`}
                   >
-                    <img src={img.path} alt={img.alt} className="aspect-square w-full object-cover" />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- admin preview of arbitrary uploads */}
+                    <img src={img.path} alt={img.alt} draggable={false} className="aspect-square w-full object-cover" />
                     {idx === 0 ? (
                       <span className="absolute top-2 right-2 rounded-full bg-[var(--primary)] px-2 py-0.5 text-[10px] font-semibold text-[var(--primary-foreground)]">
                         تصویر اصلی
                       </span>
+                    ) : (
+                      <span className="absolute top-2 right-2 flex size-5 items-center justify-center rounded-full bg-black/55 text-[10px] font-semibold text-white">
+                        {(idx + 1).toLocaleString("fa-IR")}
+                      </span>
+                    )}
+                    <span className="absolute top-2 left-2 rounded-md bg-black/45 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>
+                      <GripVertical className="size-3.5" />
+                    </span>
+                    {pendingImages[img.path] ? (
+                      <span className="absolute inset-x-2 top-9 mx-auto flex w-fit items-center gap-1 rounded-full bg-[var(--info)] px-2 py-0.5 text-[10px] font-medium text-white">
+                        <Loader2 className="size-3 animate-spin" aria-hidden />
+                        در حال بهینه‌سازی
+                      </span>
                     ) : null}
-                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-gradient-to-t from-black/70 to-transparent p-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+                    <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-2 pt-6 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+                      <input
+                        value={img.alt}
+                        onChange={(e) => setImageAlt(idx, e.target.value)}
+                        onMouseDown={(e) => e.stopPropagation()}
+                        draggable={false}
+                        placeholder="متن جایگزین (Alt)"
+                        aria-label={`متن جایگزین تصویر ${idx + 1}`}
+                        className="w-full rounded-md border border-white/25 bg-black/35 px-2 py-1 text-[11px] text-white placeholder:text-white/60 focus:border-white/70 focus:outline-none"
+                      />
+                      <div className="flex items-center justify-between gap-1">
                       <div className="flex gap-1">
                         <IconBtn label="جابجایی به راست" disabled={idx === 0} onClick={() => moveImage(idx, idx - 1)}>
                           <ArrowRight className="size-3.5" />
@@ -627,87 +753,58 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
                       <IconBtn label="حذف تصویر" danger onClick={() => removeImage(idx)}>
                         <Trash2 className="size-3.5" />
                       </IconBtn>
+                      </div>
                     </div>
                   </li>
                 ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setPickerOpen(true)}
+                    className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] text-[var(--text-muted)] transition-colors hover:border-[var(--primary)]/60 hover:text-[var(--primary)]"
+                  >
+                    <ImagePlus className="size-6" aria-hidden />
+                    <span className="text-xs font-medium">افزودن تصویر</span>
+                  </button>
+                </li>
               </ul>
             ) : (
-              <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] px-6 py-12 text-center transition-colors hover:border-[var(--primary)]/50">
+              <button
+                type="button"
+                onClick={() => setPickerOpen(true)}
+                className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] px-6 py-12 text-center transition-colors hover:border-[var(--primary)]/50"
+              >
                 <span className="flex size-12 items-center justify-center rounded-full bg-[var(--surface-secondary)] text-[var(--primary)]">
-                  <Upload className="size-5" aria-hidden />
+                  <Library className="size-5" aria-hidden />
                 </span>
-                <span className="text-sm font-medium text-[var(--text)]">برای آپلود تصویر کلیک کنید</span>
-                <span className="text-xs text-[var(--text-muted)]">JPG، PNG یا WebP — حداکثر ۵ مگابایت</span>
-                <input type="file" multiple accept="image/*" onChange={handleFileUpload} className="hidden" disabled={uploading} />
-              </label>
+                <span className="text-sm font-medium text-[var(--text)]">باز کردن کتابخانه رسانه</span>
+                <span className="text-xs text-[var(--text-muted)]">
+                  چند تصویر را یکجا انتخاب کنید یا تصویر جدید آپلود کنید — تا ۴۰ مگابایت، خودکار فشرده و WebP می‌شود
+                </span>
+              </button>
             )}
           </Card>
 
-          <div className="grid gap-6 xl:grid-cols-2">
-            <Card
-              icon={Palette}
-              title="رنگ‌ها"
-              description={`${form.colorIds.length.toLocaleString("fa-IR")} رنگ انتخاب شده`}
-            >
-              {allColors.length > 8 ? (
-                <div className="relative mb-3">
-                  <Search className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden />
-                  <input
-                    value={colorQuery}
-                    onChange={(e) => setColorQuery(e.target.value)}
-                    className={`${inputClass} pr-9 py-2`}
-                    placeholder="جستجوی رنگ..."
-                  />
-                </div>
-              ) : null}
-              <div className="flex max-h-56 flex-wrap gap-2 overflow-y-auto">
-                {filteredColors.map((c) => {
-                  const active = form.colorIds.includes(c.id);
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleId("colorIds", c.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${active ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--primary)]"}`}
-                    >
-                      <span className="size-3 rounded-full border border-black/10" style={{ backgroundColor: c.hex }} />
-                      {c.name}
-                    </button>
-                  );
-                })}
-                {filteredColors.length === 0 ? (
-                  <p className="text-xs text-[var(--text-muted)]">رنگی یافت نشد.</p>
-                ) : null}
-              </div>
-            </Card>
-
-            <Card
-              icon={Ruler}
-              title="سایزها"
-              description={`${form.sizeIds.length.toLocaleString("fa-IR")} سایز انتخاب شده`}
-            >
-              <div className="flex flex-wrap gap-2">
-                {allSizes.map((s) => {
-                  const active = form.sizeIds.includes(s.id);
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleId("sizeIds", s.id)}
-                      className={`min-w-11 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${active ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--primary)]"}`}
-                    >
-                      {s.name}
-                    </button>
-                  );
-                })}
-                {allSizes.length === 0 ? (
-                  <p className="text-xs text-[var(--text-muted)]">هنوز سایزی تعریف نشده است.</p>
-                ) : null}
-              </div>
-            </Card>
-          </div>
+          <Card
+            id="pf-attributes"
+            icon={SlidersHorizontal}
+            title="ویژگی‌های محصول"
+            description={
+              form.attributeValueIds.length > 0
+                ? `${form.attributeValueIds.length.toLocaleString("fa-IR")} مقدار از ${linkedAttributes.toLocaleString("fa-IR")} ویژگی انتخاب شده`
+                : "رنگ، سایز و سایر ویژگی‌های این محصول را انتخاب کنید"
+            }
+          >
+            <ProductAttributesField
+              attributes={attributes}
+              selected={form.attributeValueIds}
+              unavailable={form.unavailableValueIds}
+              loading={attributesLoading}
+              onChange={setAttributeValues}
+              onAttributesChange={setAttributes}
+              onReload={() => void reloadAttributes()}
+            />
+          </Card>
 
           <Card icon={Search} title="سئو (SEO)" description="نحوه نمایش محصول در نتایج موتورهای جستجو">
             <div className="space-y-4">
@@ -874,11 +971,8 @@ export function ProductForm({ mode, productId }: ProductFormProps) {
         onOpenChange={setPickerOpen}
         multiple
         accept="image"
-        title="انتخاب تصاویر محصول"
-        onSelect={(items: MediaItem[]) => {
-          if (items.length === 0) return;
-          addImages(items.map((item) => ({ path: item.url, alt: item.alt ?? item.originalName })));
-        }}
+        title="انتخاب یا آپلود تصاویر محصول"
+        onSelect={handlePicked}
       />
     </div>
   );

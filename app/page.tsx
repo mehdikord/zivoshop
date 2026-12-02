@@ -1,11 +1,15 @@
+import { Suspense } from "react";
 import type { Route } from "next";
 import {
   HeroSlider,
   Features,
   CategoryCards,
   ProductSection,
+  SaleSection,
+  SaleSectionSkeleton,
   CampaignBanner,
   Brands,
+  TestimonialsSection,
   SpecialOffer,
 } from "@/components/sections";
 
@@ -53,22 +57,21 @@ export default async function HomePage({
         id="bestseller"
       />
 
-      {/* 9. Discounted Products */}
-      <ProductSection
-        kind="discounted"
-        eyebrow="فروش ویژه"
-        title="محصولات تخفیف‌دار"
-        subtitle="فرصت خرید هوشمندانه از منتخب تخفیف‌های این فصل"
-        actionLabel="مشاهده همه تخفیف‌ها"
-        actionHref={"/products?sort=discount" as Route}
-        id="discounted"
-      />
+      {/* 9. Discounted Products — animated sale showcase */}
+      <Suspense fallback={<SaleSectionSkeleton />}>
+        <SaleSection />
+      </Suspense>
 
       {/* 10. Campaign / Collection Banner */}
       <CampaignBanner />
 
       {/* 11. Brands */}
       <Brands />
+
+      {/* 11b. Customer testimonials (managed in admin → نظرات مشتریان) */}
+      <Suspense fallback={null}>
+        <TestimonialsSection />
+      </Suspense>
 
       {/* 12. Special Offer */}
       <SpecialOffer />

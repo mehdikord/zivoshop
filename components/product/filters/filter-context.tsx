@@ -1,25 +1,17 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { CatalogOptions, CatalogQuery } from "@/lib/catalog";
+import { EMPTY_CATALOG_OPTIONS, type CatalogOptions, type CatalogQuery } from "@/lib/catalog";
 
 export type FilterHandlers = {
   onToggleCategory: (categoryId: string, slug: string) => void;
   onToggleBrand: (brandId: string) => void;
-  onToggleSize: (size: string) => void;
-  onToggleColor: (color: string) => void;
+  /** Toggle an attribute value id (any attribute: رنگ، سایز، ...). */
+  onToggleValue: (valueId: string) => void;
   onSetPriceRange: (min: number, max: number) => void;
   onSetOnSale: (on: boolean) => void;
   onSetMinRating: (rating: number | null) => void;
   onClearAll: () => void;
-};
-
-const emptyOptions: CatalogOptions = {
-  categories: [],
-  brands: [],
-  sizes: [],
-  colors: [],
-  priceRange: { min: 0, max: 0 },
 };
 
 type FilterContextValue = {
@@ -39,7 +31,7 @@ export function FilterProvider({
 }) {
   const safeValue = {
     ...value,
-    options: value.options ?? emptyOptions,
+    options: value.options ?? EMPTY_CATALOG_OPTIONS,
   };
   return <FilterContext.Provider value={safeValue}>{children}</FilterContext.Provider>;
 }

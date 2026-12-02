@@ -3,13 +3,36 @@ import { stat } from "fs/promises";
 import { createReadStream } from "fs";
 import { Readable } from "stream";
 import { mimeFromFilename, resolveStoragePath } from "@/lib/storage";
+import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type RouteContext = { params: Promise<{ path: string[] }> };
 
-export async function GET(_request: NextRequest, context: RouteContext) {
+/**
+ * Raw uploads are replaced by an optimized WebP in the background. Anything
+ * that still points at a raw URL is redirected to the current file.
+ */
+async function optimizedRedirect(segments: string[], request: NextRequest): Promise<NextResponse | null> {
+  const [category, filename] = segments;
+  if (segments.length !== 2 || category !== "media" || !filename) return null;
+  try {
+    const media = await prisma.media.findFirst({
+      where: { sourceFilename: filename },
+      select: { url: true },
+    });
+    if (!media || media.url === `/uploads/media/${filename}`) return null;
+    return NextResponse.redirect(new URL(media.url, request.url), {
+      status: 308,
+      headers: { "Cache-Control": "public, max-age=86400" },
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function GET(request: NextRequest, context: RouteContext) {
   const { path: segments } = await context.params;
   const filePath = resolveStoragePath(segments);
 
@@ -38,12 +61,12 @@ export async function GET(_request: NextRequest, context: RouteContext) {
       },
     });
   } catch {
-    return new NextResponse("Not Found", { status: 404 });
+    return (await optimizedRedirect(segments, request)) ?? new NextResponse("Not Found", { status: 404 });
   }
 }
 
 /** HEAD for probes / CDNs without downloading the body */
-export async function HEAD(_request: NextRequest, context: RouteContext) {
+export async function HEAD(request: NextRequest, context: RouteContext) {
   const { path: segments } = await context.params;
   const filePath = resolveStoragePath(segments);
 
@@ -68,6 +91,6 @@ export async function HEAD(_request: NextRequest, context: RouteContext) {
       },
     });
   } catch {
-    return new NextResponse(null, { status: 404 });
+    return (await optimizedRedirect(segments, request)) ?? new NextResponse(null, { status: 404 });
   }
 }

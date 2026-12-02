@@ -1,6 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/prisma/generated/prisma/client";
-import type { Brand, Category, Product, ProductColorWithImage, ProductSizeWithStock, Review, RichBlock } from "@/types";
+import type { Brand, Category, Product, ProductAttribute, Review, RichBlock } from "@/types";
+import {
+  normalizeSearchQuery,
+  type SearchSuggestionResponse,
+} from "@/lib/navigation-defs";
 
 const ID_ONLY_RE = /^\d+$/;
 
@@ -66,6 +70,60 @@ function parseTableBlock(content: string | null): Extract<RichBlock, { type: "ta
   return empty;
 }
 
+/** A product ↔ attribute value link as selected by `productInclude`. */
+type AttributeLink = {
+  isAvailable: boolean;
+  attributeValue: {
+    id: bigint;
+    name: string;
+    hex: string | null;
+    sortOrder: number;
+    attribute: { id: bigint; name: string; code: string | null; isSelectable: boolean; sortOrder: number };
+  };
+};
+
+/** Group a product's attribute value links into ordered attributes. */
+export function groupProductAttributes(links: AttributeLink[]): ProductAttribute[] {
+  type Entry = {
+    sort: number;
+    id: bigint;
+    attr: ProductAttribute;
+    values: { sort: number; id: bigint; value: ProductAttribute["values"][number] }[];
+  };
+  const byAttr = new Map<string, Entry>();
+  for (const link of links) {
+    const av = link.attributeValue;
+    const key = av.attribute.id.toString();
+    let entry = byAttr.get(key);
+    if (!entry) {
+      entry = {
+        sort: av.attribute.sortOrder,
+        id: av.attribute.id,
+        attr: {
+          id: key,
+          name: av.attribute.name,
+          code: av.attribute.code,
+          selectable: av.attribute.isSelectable,
+          values: [],
+        },
+        values: [],
+      };
+      byAttr.set(key, entry);
+    }
+    entry.values.push({
+      sort: av.sortOrder,
+      id: av.id,
+      value: { id: av.id.toString(), name: av.name, hex: av.hex, available: link.isAvailable },
+    });
+  }
+  const byOrder = (a: { sort: number; id: bigint }, b: { sort: number; id: bigint }) =>
+    a.sort - b.sort || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  return [...byAttr.values()].sort(byOrder).map((e) => ({
+    ...e.attr,
+    values: e.values.sort(byOrder).map((x) => x.value),
+  }));
+}
+
 export async function mapProduct(p: {
   id: bigint; name: string; slug: string; description: string; price: bigint;
   discountPrice: bigint | null; discountPercent: number | null; stock: number;
@@ -75,8 +133,7 @@ export async function mapProduct(p: {
   brand: { id: bigint; name: string; slug: string; logo: string | null };
   images: { path: string; sortOrder: number }[];
   videos: { url: string }[];
-  productColors: { color: { name: string; hex: string; id: bigint }; image: string | null }[];
-  productSizes: { size: { id: bigint; name: string }; stock: number; isActive: boolean }[];
+  attributeValues: AttributeLink[];
   reviews: { id: bigint; rating: number; title: string | null; content: string; verifiedPurchase: boolean; createdAt: Date | null; user: { name: string | null } | null; images: { path: string }[] }[];
   details: { type: string; content: string | null; src: string | null; alt: string | null; sortOrder: number }[];
 }): Promise<Product> {
@@ -84,26 +141,8 @@ export async function mapProduct(p: {
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((img) => img.path);
   const videoPaths = p.videos.map((v) => v.url);
-  const colors = p.productColors
-    .map((pc) => ({ name: pc.color.name, hex: pc.color.hex, image: pc.image ?? undefined }));
-  const sizes = p.productSizes.map((ps) => ps.size.name);
+  const attributes = groupProductAttributes(p.attributeValues);
   const reviews = p.reviews.map(mapReview);
-
-  // Detailed productColors and productSizes for specs tab
-  const productColors: ProductColorWithImage[] = p.productColors.map((pc) => ({
-    id: pc.color.id.toString(),
-    name: pc.color.name,
-    hex: pc.color.hex,
-    image: pc.image ?? undefined,
-  }));
-
-  const productSizes: ProductSizeWithStock[] = p.productSizes.map((ps) => ({
-    id: ps.size.id.toString(),
-    name: ps.size.name,
-    stock: ps.stock,
-    isActive: ps.isActive,
-    isAvailable: ps.isActive && ps.stock > 0,
-  }));
 
   const priceNum = Number(p.price);
   const discountPriceNum = p.discountPrice ? Number(p.discountPrice) : null;
@@ -145,10 +184,7 @@ export async function mapProduct(p: {
     details: details && details.length > 0 ? details : undefined,
     images: images.length > 0 ? images : ["/images/placeholder.jpg"],
     videos: videoPaths.length > 0 ? videoPaths : undefined,
-    sizes,
-    colors,
-    productColors,
-    productSizes,
+    attributes,
     price: priceNum,
     discountPrice: discountPriceNum,
     discountPercent: p.discountPercent,
@@ -163,13 +199,25 @@ export async function mapProduct(p: {
   };
 }
 
-const productInclude = {
+export const productInclude = {
   category: { select: { id: true, name: true, slug: true, image: true } },
   brand: { select: { id: true, name: true, slug: true, logo: true } },
   images: { select: { path: true, sortOrder: true }, orderBy: { sortOrder: "asc" as const } },
   videos: { select: { url: true } },
-  productColors: { select: { color: { select: { id: true, name: true, hex: true } }, image: true }, orderBy: { color: { name: "asc" as const } } },
-  productSizes: { select: { size: { select: { id: true, name: true } }, stock: true, isActive: true }, orderBy: { size: { sortOrder: "asc" as const } } },
+  attributeValues: {
+    select: {
+      isAvailable: true,
+      attributeValue: {
+        select: {
+          id: true,
+          name: true,
+          hex: true,
+          sortOrder: true,
+          attribute: { select: { id: true, name: true, code: true, isSelectable: true, sortOrder: true } },
+        },
+      },
+    },
+  },
   reviews: {
     where: { isApproved: true },
     include: {
@@ -225,6 +273,43 @@ export async function getDiscountedProducts(limit = 8): Promise<Product[]> {
   return Promise.all(items.map(mapProduct));
 }
 
+/**
+ * Real, store-wide numbers for the homepage sale showcase: how many
+ * in-stock products are discounted, and the biggest / average discount.
+ */
+export async function getSaleStats(): Promise<{
+  total: number;
+  maxPercent: number;
+  avgPercent: number;
+}> {
+  const rows = await prisma.product.findMany({
+    where: { status: "active", stock: { gt: 0 }, discountPrice: { not: null } },
+    select: { price: true, discountPrice: true, discountPercent: true },
+  });
+  const percents = rows
+    .filter((r) => r.discountPrice !== null && r.discountPrice < r.price)
+    .map((r) => r.discountPercent ?? (1 - Number(r.discountPrice) / Number(r.price)) * 100);
+  if (percents.length === 0) return { total: 0, maxPercent: 0, avgPercent: 0 };
+  return {
+    total: percents.length,
+    maxPercent: Math.round(Math.max(...percents)),
+    avgPercent: Math.round(percents.reduce((sum, p) => sum + p, 0) / percents.length),
+  };
+}
+
+/**
+ * Active, in-stock product count per category id. Mirrors the catalog
+ * filter, so a parent's total is its own count plus its direct children.
+ */
+export async function getCategoryProductCounts(): Promise<Record<string, number>> {
+  const rows = await prisma.product.groupBy({
+    by: ["categoryId"],
+    where: { status: "active", stock: { gt: 0 } },
+    _count: { _all: true },
+  });
+  return Object.fromEntries(rows.map((r) => [r.categoryId.toString(), r._count._all]));
+}
+
 export async function searchProducts(query: string, limit = 6): Promise<Product[]> {
   const q = query.trim();
   if (!q) return [];
@@ -243,6 +328,65 @@ export async function searchProducts(query: string, limit = 6): Promise<Product[
     include: productInclude,
   });
   return Promise.all(items.map(mapProduct));
+}
+
+/**
+ * Lightweight search for the header's live suggestions: only the fields a
+ * suggestion row renders, plus the total match count for "see all".
+ */
+export async function searchProductSuggestions(
+  query: string,
+  limit = 6
+): Promise<SearchSuggestionResponse> {
+  const q = normalizeSearchQuery(query);
+  if (!q) return { items: [], total: 0 };
+
+  const where: Prisma.ProductWhereInput = {
+    status: "active",
+    OR: [
+      { name: { contains: q } },
+      { description: { contains: q } },
+      { brand: { name: { contains: q } } },
+      { category: { name: { contains: q } } },
+    ],
+  };
+
+  const [rows, total] = await Promise.all([
+    prisma.product.findMany({
+      where,
+      orderBy: [{ reviewCount: "desc" }, { createdAt: "desc" }],
+      take: limit,
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        discountPrice: true,
+        images: {
+          select: { path: true },
+          orderBy: { sortOrder: "asc" },
+          take: 1,
+        },
+        brand: { select: { name: true } },
+        category: { select: { name: true } },
+      },
+    }),
+    prisma.product.count({ where }),
+  ]);
+
+  return {
+    total,
+    items: rows.map((p) => ({
+      id: p.id.toString(),
+      name: p.name,
+      slug: p.slug,
+      image: p.images[0]?.path ?? "/images/placeholder.jpg",
+      price: Number(p.price),
+      discountPrice: p.discountPrice ? Number(p.discountPrice) : null,
+      brandName: p.brand?.name ?? "",
+      categoryName: p.category?.name ?? "",
+    })),
+  };
 }
 
 export async function getAllCategories(): Promise<Category[]> {
@@ -332,11 +476,13 @@ export async function getRelatedProducts(product: Product, limit = 4): Promise<P
 }
 
 export async function getCatalogProducts(params: {
-  category?: string; brands?: string[]; sizes?: string[]; colors?: string[];
+  category?: string; brands?: string[];
+  /** Attribute value ids — OR within one attribute, AND across attributes. */
+  values?: string[];
   minPrice?: number; maxPrice?: number; onSale?: boolean; minRating?: number;
   keyword?: string; sort?: string; page?: number; pageSize?: number;
 }): Promise<{ items: Product[]; total: number; page: number; pageSize: number; totalPages: number }> {
-  const { category, brands, sizes, colors, minPrice, maxPrice, onSale, minRating, keyword, sort, page = 1, pageSize = 12 } = params;
+  const { category, brands, values, minPrice, maxPrice, onSale, minRating, keyword, sort, page = 1, pageSize = 12 } = params;
 
   const where: Prisma.ProductWhereInput = { status: "active", stock: { gt: 0 } };
 
@@ -358,12 +504,22 @@ export async function getCatalogProducts(params: {
     if (brandIds.length > 0) where.brandId = { in: brandIds };
   }
 
-  if (sizes && sizes.length > 0) {
-    where.productSizes = { some: { size: { name: { in: sizes } } } };
-  }
-
-  if (colors && colors.length > 0) {
-    where.productColors = { some: { color: { hex: { in: colors } } } };
+  const valueIds = (values ?? []).filter((v) => ID_ONLY_RE.test(v)).map((v) => BigInt(v));
+  if (valueIds.length > 0) {
+    const picked = await prisma.attributeValue.findMany({
+      where: { id: { in: valueIds } },
+      select: { id: true, attributeId: true },
+    });
+    const byAttribute = new Map<string, bigint[]>();
+    for (const v of picked) {
+      const key = v.attributeId.toString();
+      byAttribute.set(key, [...(byAttribute.get(key) ?? []), v.id]);
+    }
+    if (byAttribute.size > 0) {
+      where.AND = [...byAttribute.values()].map((ids) => ({
+        attributeValues: { some: { attributeValueId: { in: ids }, isAvailable: true } },
+      }));
+    }
   }
 
   if (minPrice || maxPrice) {
@@ -435,7 +591,7 @@ export async function getCatalogFacets(categoryId?: string) {
     }
   }
 
-  const [categories, brands, colors, sizes, priceAgg] = await Promise.all([
+  const [categories, brands, attributes, priceAgg] = await Promise.all([
     prisma.category.findMany({
       where: { isActive: true, products: { some: baseWhere } },
       select: { id: true, name: true, slug: true, description: true, _count: { select: { products: { where: baseWhere } } } },
@@ -446,15 +602,24 @@ export async function getCatalogFacets(categoryId?: string) {
       select: { id: true, name: true, slug: true, logo: true, _count: { select: { products: { where: baseWhere } } } },
       orderBy: { name: "asc" },
     }),
-    prisma.color.findMany({
-      where: { productColors: { some: { product: baseWhere } } },
-      select: { id: true, name: true, hex: true, _count: { select: { productColors: { where: { product: baseWhere } } } } },
-      orderBy: { name: "asc" },
-    }),
-    prisma.size.findMany({
-      where: { productSizes: { some: { product: baseWhere } } },
-      select: { id: true, name: true, _count: { select: { productSizes: { where: { product: baseWhere } } } } },
-      orderBy: { sortOrder: "asc" },
+    prisma.attribute.findMany({
+      where: { isFilterable: true },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+      select: {
+        id: true,
+        name: true,
+        code: true,
+        values: {
+          where: { products: { some: { isAvailable: true, product: baseWhere } } },
+          orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+          select: {
+            id: true,
+            name: true,
+            hex: true,
+            _count: { select: { products: { where: { isAvailable: true, product: baseWhere } } } },
+          },
+        },
+      },
     }),
     prisma.product.aggregate({ where: baseWhere, _min: { price: true }, _max: { price: true } }),
   ]);
@@ -462,8 +627,19 @@ export async function getCatalogFacets(categoryId?: string) {
   return {
     categories: categories.map((c) => ({ id: c.id.toString(), name: c.name, slug: c.slug, description: c.description ?? "", count: c._count.products })),
     brands: brands.map((b) => ({ id: b.id.toString(), name: b.name, slug: b.slug, logo: b.logo ?? "", count: b._count.products })),
-    colors: colors.map((c) => ({ id: c.id.toString(), name: c.name, hex: c.hex, count: c._count.productColors })),
-    sizes: sizes.map((s) => ({ id: s.id.toString(), label: s.name, count: s._count.productSizes })),
+    attributes: attributes
+      .filter((a) => a.values.length > 0)
+      .map((a) => ({
+        id: a.id.toString(),
+        name: a.name,
+        code: a.code,
+        values: a.values.map((v) => ({
+          id: v.id.toString(),
+          name: v.name,
+          hex: v.hex,
+          count: v._count.products,
+        })),
+      })),
     priceRange: { min: Number(priceAgg._min.price ?? 0), max: Number(priceAgg._max.price ?? 0) },
   };
 }

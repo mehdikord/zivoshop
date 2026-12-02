@@ -4,7 +4,8 @@ import Image from "next/image";
 import { Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatNumber, formatPrice } from "@/lib/format";
-import { useCartStore } from "@/stores/cart-store";
+import { cartItemKey, useCartStore } from "@/stores/cart-store";
+import { formatOptions } from "@/lib/attributes";
 import { useCheckoutStore } from "@/stores/checkout-store";
 import {
   freeShippingRemaining,
@@ -75,7 +76,7 @@ export function OrderSummaryStep({ onNext }: { onNext: () => void }) {
               const unit = item.discountPrice ?? item.price;
               const line = unit * item.quantity;
               return (
-                <tr key={`${item.productId}__${item.size}__${item.color}`}>
+                <tr key={cartItemKey(item)}>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <Image
@@ -87,9 +88,9 @@ export function OrderSummaryStep({ onNext }: { onNext: () => void }) {
                       />
                       <div className="min-w-0">
                         <p className="line-clamp-1 font-semibold text-text">{item.name}</p>
-                        <p className="text-xs text-text-muted">
-                          سایز: {item.size} — رنگ: {item.color}
-                        </p>
+                        {item.options?.length ? (
+                          <p className="text-xs text-text-muted">{formatOptions(item.options, " — ")}</p>
+                        ) : null}
                       </div>
                     </div>
                   </td>

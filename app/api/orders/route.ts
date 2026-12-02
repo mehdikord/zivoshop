@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyUserToken } from "@/lib/auth";
 import { logActivity, extractIp, extractUserAgent, ActivityActions } from "@/lib/activity-logger";
+import { orderLineOptions } from "@/lib/attributes";
+import { OrderOptionError, resolveOrderOptions } from "@/lib/order-options";
 
 export async function POST(request: NextRequest) {
   try {
@@ -19,8 +21,8 @@ export async function POST(request: NextRequest) {
       productId: string;
       name: string;
       image?: string;
-      size?: string;
-      color?: string;
+      /** Chosen attribute values: [{ valueId, name, value }]. */
+      options?: unknown;
       quantity: number;
       unitPrice: number;
       unitDiscount?: number;
@@ -62,6 +64,12 @@ export async function POST(request: NextRequest) {
     const userId = BigInt(payload.id);
 
     const order = await prisma.$transaction(async (tx) => {
+      // Validate every line's options against the product's attribute values.
+      const resolved = await resolveOrderOptions(
+        tx,
+        items.map((item) => ({ productId: String(item.productId), name: item.name, options: item.options })),
+      );
+
       const created = await tx.order.create({
         data: {
           userId,
@@ -85,13 +93,14 @@ export async function POST(request: NextRequest) {
       const orderId = created.id;
 
       await tx.orderItem.createMany({
-        data: items.map((item) => ({
+        data: items.map((item, index) => ({
           orderId,
           productId: BigInt(item.productId),
           productName: String(item.name || ""),
           productImage: item.image || null,
-          size: item.size || null,
-          color: item.color || null,
+          options: resolved[index]?.options ?? [],
+          size: resolved[index]?.size ?? null,
+          color: resolved[index]?.color ?? null,
           quantity: Math.max(1, Math.round(Number(item.quantity) || 1)),
           unitPrice: Math.max(0, Math.round(Number(item.unitPrice) || 0)),
           unitDiscount: Math.max(0, Math.round(Number(item.unitDiscount) || 0)),
@@ -142,6 +151,9 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
+    if (error instanceof OrderOptionError) {
+      return NextResponse.json({ success: false, message: error.message }, { status: 400 });
+    }
     console.error("POST /api/orders error:", error);
     return NextResponse.json(
       { success: false, message: "خطا در ثبت سفارش" },
@@ -202,8 +214,7 @@ export async function GET() {
           productId: item.productId.toString(),
           name: item.productName,
           image: item.productImage,
-          size: item.size ?? "",
-          color: item.color ?? "",
+          options: orderLineOptions(item),
           quantity: item.quantity,
           unitPrice: Number(item.unitPrice),
           unitDiscount: Number(item.unitDiscount),

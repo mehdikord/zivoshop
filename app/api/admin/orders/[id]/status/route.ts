@@ -2,15 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyAdminToken } from "@/lib/auth";
 import { logActivity, extractIp, extractUserAgent, ActivityActions } from "@/lib/activity-logger";
-
-const validTransitions: Record<string, string[]> = {
-  pending: ["processing", "cancelled"],
-  processing: ["shipped", "cancelled"],
-  shipped: ["delivered", "returned"],
-  delivered: ["returned"],
-  cancelled: [],
-  returned: [],
-};
+import {
+  ORDER_STATUS_LABELS,
+  canTransition,
+  isOrderStatus,
+  statusTimestampPatch,
+  type OrderStatusValue,
+} from "@/lib/order-status";
 
 export async function PATCH(
   request: NextRequest,
@@ -22,81 +20,72 @@ export async function PATCH(
   }
 
   const { id } = await params;
-  const body = await request.json();
-  const { status, note, trackNo } = body;
+  if (!/^\d+$/.test(id)) {
+    return NextResponse.json({ success: false, message: "شناسه سفارش نامعتبر است" }, { status: 400 });
+  }
 
-  const order = await prisma.order.findUnique({
-    where: { id: BigInt(id) },
-  });
+  const body = await request.json().catch(() => ({}));
+  const { status, note, trackNo } = body as { status?: unknown; note?: unknown; trackNo?: unknown };
 
+  const order = await prisma.order.findUnique({ where: { id: BigInt(id) } });
   if (!order) {
     return NextResponse.json({ success: false, message: "سفارش یافت نشد" }, { status: 404 });
   }
 
   const updateData: Record<string, unknown> = {};
-  const now = new Date();
-  const adminId = BigInt(admin.id);
+  let nextStatus: OrderStatusValue = order.status;
 
-  if (status !== undefined && status !== null) {
-    if (typeof status !== "string" || !status) {
+  if (status !== undefined && status !== null && status !== "") {
+    if (!isOrderStatus(status)) {
       return NextResponse.json({ success: false, message: "وضعیت معتبر نیست" }, { status: 400 });
     }
-    const allowed = validTransitions[order.status] ?? [];
-    if (!allowed.includes(status)) {
+    if (!canTransition(order.status, status)) {
       return NextResponse.json(
-        { success: false, message: `تغییر وضعیت از ${order.status} به ${status} مجاز نیست` },
+        {
+          success: false,
+          message: `تغییر وضعیت از «${ORDER_STATUS_LABELS[order.status]}» به «${ORDER_STATUS_LABELS[status]}» مجاز نیست`,
+        },
         { status: 400 }
       );
     }
-
+    nextStatus = status;
     updateData.status = status;
-
-    switch (status) {
-      case "processing":
-        updateData.paidAt = updateData.paidAt ?? now;
-        break;
-      case "shipped":
-        updateData.shippedAt = now;
-        break;
-      case "delivered":
-        updateData.deliveredAt = now;
-        break;
-      case "cancelled":
-        updateData.cancelledAt = now;
-        break;
-    }
+    Object.assign(updateData, statusTimestampPatch(status, order));
   }
 
-  if (trackNo !== undefined) {
+  let trackChanged = false;
+  if (trackNo !== undefined && trackNo !== null) {
     if (typeof trackNo !== "string") {
-      return NextResponse.json(
-        { success: false, message: "کد رهگیری معتبر نیست" },
-        { status: 400 }
-      );
+      return NextResponse.json({ success: false, message: "کد رهگیری معتبر نیست" }, { status: 400 });
     }
-    updateData.trackNo = trackNo.trim() || null;
+    const cleaned = trackNo.trim() || null;
+    if (cleaned !== order.trackNo) {
+      updateData.trackNo = cleaned;
+      trackChanged = true;
+    }
   }
 
   if (Object.keys(updateData).length === 0) {
-    return NextResponse.json(
-      { success: false, message: "هیچ تغییری اعمال نشد" },
-      { status: 400 }
-    );
+    return NextResponse.json({ success: false, message: "هیچ تغییری اعمال نشد" }, { status: 400 });
   }
 
+  const noteText = typeof note === "string" && note.trim() ? note.trim() : null;
+  const historyNote =
+    noteText ??
+    (trackChanged && updateData.trackNo
+      ? `کد رهگیری ثبت شد: ${updateData.trackNo as string}`
+      : trackChanged
+        ? "کد رهگیری حذف شد"
+        : null);
+
   const [updated] = await prisma.$transaction([
-    prisma.order.update({
-      where: { id: BigInt(id) },
-      data: updateData,
-    }),
+    prisma.order.update({ where: { id: order.id }, data: updateData }),
     prisma.orderStatusHistory.create({
       data: {
-        orderId: BigInt(id),
-        status: (typeof status === "string" ? status : order.status) as "processing" | "shipped" | "delivered" | "cancelled" | "returned" | "pending",
-        note: note || (trackNo !== undefined && trackNo
-          ? `کد رهگیری ثبت شد: ${trackNo}`
-          : null),
-        adminId,
+        orderId: order.id,
+        status: nextStatus,
+        note: historyNote,
+        adminId: BigInt(admin.id),
       },
     }),
   ]);

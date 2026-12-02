@@ -1,0 +1,2947 @@
+{
+ "createdAt": "2026-12-01T16:50:28.513Z",
+ "note": "Backup before migration 20261201121000_dynamic_product_attributes",
+ "colors": [
+  {
+   "id": 1,
+   "name": "مشکی",
+   "hex": "#000000",
+   "created_at": "2026-12-01T08:27:51.792Z",
+   "updated_at": "2026-12-01T08:45:40.190Z"
+  },
+  {
+   "id": 2,
+   "name": "سفید",
+   "hex": "#FFFFFF",
+   "created_at": "2026-12-01T08:27:51.806Z",
+   "updated_at": "2026-12-01T08:45:40.206Z"
+  },
+  {
+   "id": 3,
+   "name": "قرمز",
+   "hex": "#DC2626",
+   "created_at": "2026-12-01T08:27:51.821Z",
+   "updated_at": "2026-12-01T08:45:40.222Z"
+  },
+  {
+   "id": 4,
+   "name": "صورتی",
+   "hex": "#EC4899",
+   "created_at": "2026-12-01T08:27:51.840Z",
+   "updated_at": "2026-12-01T08:45:40.240Z"
+  },
+  {
+   "id": 5,
+   "name": "کرم",
+   "hex": "#FDE68A",
+   "created_at": "2026-12-01T08:27:51.856Z",
+   "updated_at": "2026-12-01T08:45:40.258Z"
+  },
+  {
+   "id": 6,
+   "name": "کرم‌پوستی",
+   "hex": "#D4A574",
+   "created_at": "2026-12-01T08:27:51.870Z",
+   "updated_at": "2026-12-01T08:45:40.277Z"
+  },
+  {
+   "id": 7,
+   "name": "بنفش",
+   "hex": "#9333EA",
+   "created_at": "2026-12-01T08:27:51.883Z",
+   "updated_at": "2026-12-01T08:45:40.306Z"
+  },
+  {
+   "id": 8,
+   "name": "آبی",
+   "hex": "#2563EB",
+   "created_at": "2026-12-01T08:27:51.899Z",
+   "updated_at": "2026-12-01T08:45:40.321Z"
+  },
+  {
+   "id": 9,
+   "name": "سبز",
+   "hex": "#16A34A",
+   "created_at": "2026-12-01T08:27:51.920Z",
+   "updated_at": "2026-12-01T08:45:40.338Z"
+  },
+  {
+   "id": 10,
+   "name": "قهوه‌ای",
+   "hex": "#92400E",
+   "created_at": "2026-12-01T08:27:51.937Z",
+   "updated_at": "2026-12-01T08:45:40.351Z"
+  }
+ ],
+ "sizes": [
+  {
+   "id": 1,
+   "name": "XS",
+   "sort_order": 1,
+   "created_at": "2026-12-01T08:27:51.961Z",
+   "updated_at": "2026-12-01T08:27:51.961Z"
+  },
+  {
+   "id": 2,
+   "name": "S",
+   "sort_order": 2,
+   "created_at": "2026-12-01T08:27:51.978Z",
+   "updated_at": "2026-12-01T08:27:51.978Z"
+  },
+  {
+   "id": 3,
+   "name": "M",
+   "sort_order": 3,
+   "created_at": "2026-12-01T08:27:51.996Z",
+   "updated_at": "2026-12-01T08:27:51.996Z"
+  },
+  {
+   "id": 4,
+   "name": "L",
+   "sort_order": 4,
+   "created_at": "2026-12-01T08:27:52.011Z",
+   "updated_at": "2026-12-01T08:27:52.011Z"
+  },
+  {
+   "id": 5,
+   "name": "XL",
+   "sort_order": 5,
+   "created_at": "2026-12-01T08:27:52.030Z",
+   "updated_at": "2026-12-01T08:27:52.030Z"
+  }
+ ],
+ "product_colors": [
+  {
+   "id": 247,
+   "product_id": 1,
+   "color_id": 5,
+   "image": "/images/editorial-b.jpg",
+   "created_at": "2026-12-01T08:49:43.456Z",
+   "updated_at": "2026-12-01T08:49:43.456Z"
+  },
+  {
+   "id": 248,
+   "product_id": 1,
+   "color_id": 9,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:43.456Z",
+   "updated_at": "2026-12-01T08:49:43.456Z"
+  },
+  {
+   "id": 249,
+   "product_id": 2,
+   "color_id": 6,
+   "image": "/images/editorial-a.jpg",
+   "created_at": "2026-12-01T08:49:43.529Z",
+   "updated_at": "2026-12-01T08:49:43.529Z"
+  },
+  {
+   "id": 250,
+   "product_id": 2,
+   "color_id": 4,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:43.529Z",
+   "updated_at": "2026-12-01T08:49:43.529Z"
+  },
+  {
+   "id": 251,
+   "product_id": 3,
+   "color_id": 8,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:43.649Z",
+   "updated_at": "2026-12-01T08:49:43.649Z"
+  },
+  {
+   "id": 252,
+   "product_id": 3,
+   "color_id": 7,
+   "image": "/images/editorial-b.jpg",
+   "created_at": "2026-12-01T08:49:43.649Z",
+   "updated_at": "2026-12-01T08:49:43.649Z"
+  },
+  {
+   "id": 253,
+   "product_id": 3,
+   "color_id": 9,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:43.649Z",
+   "updated_at": "2026-12-01T08:49:43.649Z"
+  },
+  {
+   "id": 254,
+   "product_id": 3,
+   "color_id": 2,
+   "image": "/images/editorial-b.jpg",
+   "created_at": "2026-12-01T08:49:43.649Z",
+   "updated_at": "2026-12-01T08:49:43.649Z"
+  },
+  {
+   "id": 255,
+   "product_id": 4,
+   "color_id": 7,
+   "image": "/images/editorial-i.jpg",
+   "created_at": "2026-12-01T08:49:43.741Z",
+   "updated_at": "2026-12-01T08:49:43.741Z"
+  },
+  {
+   "id": 256,
+   "product_id": 4,
+   "color_id": 2,
+   "image": "/images/editorial-f.jpg",
+   "created_at": "2026-12-01T08:49:43.741Z",
+   "updated_at": "2026-12-01T08:49:43.741Z"
+  },
+  {
+   "id": 257,
+   "product_id": 4,
+   "color_id": 8,
+   "image": "/images/editorial-h.jpg",
+   "created_at": "2026-12-01T08:49:43.741Z",
+   "updated_at": "2026-12-01T08:49:43.741Z"
+  },
+  {
+   "id": 258,
+   "product_id": 4,
+   "color_id": 4,
+   "image": "/images/editorial-i.jpg",
+   "created_at": "2026-12-01T08:49:43.741Z",
+   "updated_at": "2026-12-01T08:49:43.741Z"
+  },
+  {
+   "id": 259,
+   "product_id": 5,
+   "color_id": 10,
+   "image": "/images/editorial-f.jpg",
+   "created_at": "2026-12-01T08:49:43.835Z",
+   "updated_at": "2026-12-01T08:49:43.835Z"
+  },
+  {
+   "id": 260,
+   "product_id": 5,
+   "color_id": 1,
+   "image": "/images/editorial-i.jpg",
+   "created_at": "2026-12-01T08:49:43.835Z",
+   "updated_at": "2026-12-01T08:49:43.835Z"
+  },
+  {
+   "id": 261,
+   "product_id": 6,
+   "color_id": 4,
+   "image": "/images/editorial-h.jpg",
+   "created_at": "2026-12-01T08:49:43.970Z",
+   "updated_at": "2026-12-01T08:49:43.970Z"
+  },
+  {
+   "id": 262,
+   "product_id": 6,
+   "color_id": 7,
+   "image": "/images/editorial-i.jpg",
+   "created_at": "2026-12-01T08:49:43.970Z",
+   "updated_at": "2026-12-01T08:49:43.970Z"
+  },
+  {
+   "id": 263,
+   "product_id": 7,
+   "color_id": 7,
+   "image": "/images/editorial-a.jpg",
+   "created_at": "2026-12-01T08:49:44.113Z",
+   "updated_at": "2026-12-01T08:49:44.113Z"
+  },
+  {
+   "id": 264,
+   "product_id": 7,
+   "color_id": 1,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:44.113Z",
+   "updated_at": "2026-12-01T08:49:44.113Z"
+  },
+  {
+   "id": 265,
+   "product_id": 7,
+   "color_id": 6,
+   "image": "/images/editorial-c.jpg",
+   "created_at": "2026-12-01T08:49:44.113Z",
+   "updated_at": "2026-12-01T08:49:44.113Z"
+  },
+  {
+   "id": 266,
+   "product_id": 8,
+   "color_id": 4,
+   "image": "/images/editorial-c.jpg",
+   "created_at": "2026-12-01T08:49:44.238Z",
+   "updated_at": "2026-12-01T08:49:44.238Z"
+  },
+  {
+   "id": 267,
+   "product_id": 8,
+   "color_id": 9,
+   "image": "/images/editorial-a.jpg",
+   "created_at": "2026-12-01T08:49:44.238Z",
+   "updated_at": "2026-12-01T08:49:44.238Z"
+  },
+  {
+   "id": 268,
+   "product_id": 9,
+   "color_id": 6,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:44.344Z",
+   "updated_at": "2026-12-01T08:49:44.344Z"
+  },
+  {
+   "id": 269,
+   "product_id": 9,
+   "color_id": 4,
+   "image": "/images/editorial-c.jpg",
+   "created_at": "2026-12-01T08:49:44.344Z",
+   "updated_at": "2026-12-01T08:49:44.344Z"
+  },
+  {
+   "id": 270,
+   "product_id": 9,
+   "color_id": 3,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:44.344Z",
+   "updated_at": "2026-12-01T08:49:44.344Z"
+  },
+  {
+   "id": 271,
+   "product_id": 10,
+   "color_id": 1,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:44.411Z",
+   "updated_at": "2026-12-01T08:49:44.411Z"
+  },
+  {
+   "id": 272,
+   "product_id": 10,
+   "color_id": 2,
+   "image": "/images/editorial-b.jpg",
+   "created_at": "2026-12-01T08:49:44.411Z",
+   "updated_at": "2026-12-01T08:49:44.411Z"
+  },
+  {
+   "id": 273,
+   "product_id": 10,
+   "color_id": 10,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:44.411Z",
+   "updated_at": "2026-12-01T08:49:44.411Z"
+  },
+  {
+   "id": 274,
+   "product_id": 11,
+   "color_id": 8,
+   "image": "/images/editorial-c.jpg",
+   "created_at": "2026-12-01T08:49:44.524Z",
+   "updated_at": "2026-12-01T08:49:44.524Z"
+  },
+  {
+   "id": 275,
+   "product_id": 11,
+   "color_id": 5,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:44.524Z",
+   "updated_at": "2026-12-01T08:49:44.524Z"
+  },
+  {
+   "id": 276,
+   "product_id": 12,
+   "color_id": 4,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:44.658Z",
+   "updated_at": "2026-12-01T08:49:44.658Z"
+  },
+  {
+   "id": 277,
+   "product_id": 12,
+   "color_id": 10,
+   "image": "/images/editorial-a.jpg",
+   "created_at": "2026-12-01T08:49:44.658Z",
+   "updated_at": "2026-12-01T08:49:44.658Z"
+  },
+  {
+   "id": 278,
+   "product_id": 12,
+   "color_id": 6,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:44.658Z",
+   "updated_at": "2026-12-01T08:49:44.658Z"
+  },
+  {
+   "id": 279,
+   "product_id": 13,
+   "color_id": 10,
+   "image": "/images/editorial-a.jpg",
+   "created_at": "2026-12-01T08:49:44.830Z",
+   "updated_at": "2026-12-01T08:49:44.830Z"
+  },
+  {
+   "id": 280,
+   "product_id": 13,
+   "color_id": 9,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:44.830Z",
+   "updated_at": "2026-12-01T08:49:44.830Z"
+  },
+  {
+   "id": 281,
+   "product_id": 13,
+   "color_id": 1,
+   "image": "/images/editorial-a.jpg",
+   "created_at": "2026-12-01T08:49:44.830Z",
+   "updated_at": "2026-12-01T08:49:44.830Z"
+  },
+  {
+   "id": 282,
+   "product_id": 14,
+   "color_id": 4,
+   "image": "/images/editorial-d.jpg",
+   "created_at": "2026-12-01T08:49:44.998Z",
+   "updated_at": "2026-12-01T08:49:44.998Z"
+  },
+  {
+   "id": 283,
+   "product_id": 14,
+   "color_id": 2,
+   "image": "/images/editorial-c.jpg",
+   "created_at": "2026-12-01T08:49:44.998Z",
+   "updated_at": "2026-12-01T08:49:44.998Z"
+  },
+  {
+   "id": 284,
+   "product_id": 14,
+   "color_id": 3,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:44.998Z",
+   "updated_at": "2026-12-01T08:49:44.998Z"
+  },
+  {
+   "id": 285,
+   "product_id": 14,
+   "color_id": 6,
+   "image": "/images/editorial-d.jpg",
+   "created_at": "2026-12-01T08:49:44.998Z",
+   "updated_at": "2026-12-01T08:49:44.998Z"
+  },
+  {
+   "id": 286,
+   "product_id": 15,
+   "color_id": 8,
+   "image": "/images/editorial-c.jpg",
+   "created_at": "2026-12-01T08:49:45.084Z",
+   "updated_at": "2026-12-01T08:49:45.084Z"
+  },
+  {
+   "id": 287,
+   "product_id": 15,
+   "color_id": 9,
+   "image": "/images/editorial-d.jpg",
+   "created_at": "2026-12-01T08:49:45.084Z",
+   "updated_at": "2026-12-01T08:49:45.084Z"
+  },
+  {
+   "id": 288,
+   "product_id": 16,
+   "color_id": 10,
+   "image": "/images/editorial-d.jpg",
+   "created_at": "2026-12-01T08:49:45.184Z",
+   "updated_at": "2026-12-01T08:49:45.184Z"
+  },
+  {
+   "id": 289,
+   "product_id": 16,
+   "color_id": 7,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:45.184Z",
+   "updated_at": "2026-12-01T08:49:45.184Z"
+  },
+  {
+   "id": 290,
+   "product_id": 16,
+   "color_id": 4,
+   "image": "/images/editorial-d.jpg",
+   "created_at": "2026-12-01T08:49:45.184Z",
+   "updated_at": "2026-12-01T08:49:45.184Z"
+  },
+  {
+   "id": 291,
+   "product_id": 16,
+   "color_id": 5,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:45.184Z",
+   "updated_at": "2026-12-01T08:49:45.184Z"
+  },
+  {
+   "id": 292,
+   "product_id": 17,
+   "color_id": 5,
+   "image": "/images/editorial-b.jpg",
+   "created_at": "2026-12-01T08:49:45.291Z",
+   "updated_at": "2026-12-01T08:49:45.291Z"
+  },
+  {
+   "id": 293,
+   "product_id": 17,
+   "color_id": 3,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:45.291Z",
+   "updated_at": "2026-12-01T08:49:45.291Z"
+  },
+  {
+   "id": 294,
+   "product_id": 17,
+   "color_id": 6,
+   "image": "/images/editorial-b.jpg",
+   "created_at": "2026-12-01T08:49:45.291Z",
+   "updated_at": "2026-12-01T08:49:45.291Z"
+  },
+  {
+   "id": 295,
+   "product_id": 17,
+   "color_id": 10,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:45.291Z",
+   "updated_at": "2026-12-01T08:49:45.291Z"
+  },
+  {
+   "id": 296,
+   "product_id": 18,
+   "color_id": 10,
+   "image": "/images/editorial-a.jpg",
+   "created_at": "2026-12-01T08:49:45.435Z",
+   "updated_at": "2026-12-01T08:49:45.435Z"
+  },
+  {
+   "id": 297,
+   "product_id": 18,
+   "color_id": 3,
+   "image": "/images/editorial-d.jpg",
+   "created_at": "2026-12-01T08:49:45.435Z",
+   "updated_at": "2026-12-01T08:49:45.435Z"
+  },
+  {
+   "id": 298,
+   "product_id": 19,
+   "color_id": 4,
+   "image": "/images/editorial-b.jpg",
+   "created_at": "2026-12-01T08:49:45.543Z",
+   "updated_at": "2026-12-01T08:49:45.543Z"
+  },
+  {
+   "id": 299,
+   "product_id": 19,
+   "color_id": 1,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:45.543Z",
+   "updated_at": "2026-12-01T08:49:45.543Z"
+  },
+  {
+   "id": 300,
+   "product_id": 20,
+   "color_id": 10,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:45.677Z",
+   "updated_at": "2026-12-01T08:49:45.677Z"
+  },
+  {
+   "id": 301,
+   "product_id": 20,
+   "color_id": 2,
+   "image": "/images/editorial-f.jpg",
+   "created_at": "2026-12-01T08:49:45.677Z",
+   "updated_at": "2026-12-01T08:49:45.677Z"
+  },
+  {
+   "id": 302,
+   "product_id": 21,
+   "color_id": 7,
+   "image": "/images/editorial-f.jpg",
+   "created_at": "2026-12-01T08:49:45.797Z",
+   "updated_at": "2026-12-01T08:49:45.797Z"
+  },
+  {
+   "id": 303,
+   "product_id": 21,
+   "color_id": 6,
+   "image": "/images/editorial-h.jpg",
+   "created_at": "2026-12-01T08:49:45.797Z",
+   "updated_at": "2026-12-01T08:49:45.797Z"
+  },
+  {
+   "id": 304,
+   "product_id": 21,
+   "color_id": 10,
+   "image": "/images/editorial-f.jpg",
+   "created_at": "2026-12-01T08:49:45.797Z",
+   "updated_at": "2026-12-01T08:49:45.797Z"
+  },
+  {
+   "id": 305,
+   "product_id": 21,
+   "color_id": 5,
+   "image": "/images/editorial-h.jpg",
+   "created_at": "2026-12-01T08:49:45.797Z",
+   "updated_at": "2026-12-01T08:49:45.797Z"
+  },
+  {
+   "id": 306,
+   "product_id": 22,
+   "color_id": 2,
+   "image": "/images/editorial-h.jpg",
+   "created_at": "2026-12-01T08:49:45.882Z",
+   "updated_at": "2026-12-01T08:49:45.882Z"
+  },
+  {
+   "id": 307,
+   "product_id": 22,
+   "color_id": 10,
+   "image": "/images/editorial-c.jpg",
+   "created_at": "2026-12-01T08:49:45.882Z",
+   "updated_at": "2026-12-01T08:49:45.882Z"
+  },
+  {
+   "id": 308,
+   "product_id": 22,
+   "color_id": 1,
+   "image": "/images/editorial-h.jpg",
+   "created_at": "2026-12-01T08:49:45.882Z",
+   "updated_at": "2026-12-01T08:49:45.882Z"
+  },
+  {
+   "id": 309,
+   "product_id": 22,
+   "color_id": 8,
+   "image": "/images/editorial-c.jpg",
+   "created_at": "2026-12-01T08:49:45.882Z",
+   "updated_at": "2026-12-01T08:49:45.882Z"
+  },
+  {
+   "id": 310,
+   "product_id": 23,
+   "color_id": 7,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:45.963Z",
+   "updated_at": "2026-12-01T08:49:45.963Z"
+  },
+  {
+   "id": 311,
+   "product_id": 23,
+   "color_id": 3,
+   "image": "/images/editorial-coat2.jpg",
+   "created_at": "2026-12-01T08:49:45.963Z",
+   "updated_at": "2026-12-01T08:49:45.963Z"
+  },
+  {
+   "id": 312,
+   "product_id": 24,
+   "color_id": 6,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:46.058Z",
+   "updated_at": "2026-12-01T08:49:46.058Z"
+  },
+  {
+   "id": 313,
+   "product_id": 24,
+   "color_id": 8,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:46.058Z",
+   "updated_at": "2026-12-01T08:49:46.058Z"
+  },
+  {
+   "id": 314,
+   "product_id": 25,
+   "color_id": 4,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:46.151Z",
+   "updated_at": "2026-12-01T08:49:46.151Z"
+  },
+  {
+   "id": 315,
+   "product_id": 25,
+   "color_id": 9,
+   "image": "/images/editorial-coat2.jpg",
+   "created_at": "2026-12-01T08:49:46.151Z",
+   "updated_at": "2026-12-01T08:49:46.151Z"
+  },
+  {
+   "id": 316,
+   "product_id": 25,
+   "color_id": 1,
+   "image": "/images/editorial-hat.jpg",
+   "created_at": "2026-12-01T08:49:46.151Z",
+   "updated_at": "2026-12-01T08:49:46.151Z"
+  },
+  {
+   "id": 317,
+   "product_id": 25,
+   "color_id": 2,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:46.151Z",
+   "updated_at": "2026-12-01T08:49:46.151Z"
+  },
+  {
+   "id": 318,
+   "product_id": 26,
+   "color_id": 6,
+   "image": "/images/editorial-coat2.jpg",
+   "created_at": "2026-12-01T08:49:46.270Z",
+   "updated_at": "2026-12-01T08:49:46.270Z"
+  },
+  {
+   "id": 319,
+   "product_id": 26,
+   "color_id": 8,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:46.270Z",
+   "updated_at": "2026-12-01T08:49:46.270Z"
+  },
+  {
+   "id": 320,
+   "product_id": 26,
+   "color_id": 4,
+   "image": "/images/editorial-coat2.jpg",
+   "created_at": "2026-12-01T08:49:46.270Z",
+   "updated_at": "2026-12-01T08:49:46.270Z"
+  },
+  {
+   "id": 321,
+   "product_id": 26,
+   "color_id": 7,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:46.270Z",
+   "updated_at": "2026-12-01T08:49:46.270Z"
+  },
+  {
+   "id": 322,
+   "product_id": 27,
+   "color_id": 2,
+   "image": "/images/editorial-coat.jpg",
+   "created_at": "2026-12-01T08:49:46.348Z",
+   "updated_at": "2026-12-01T08:49:46.348Z"
+  },
+  {
+   "id": 323,
+   "product_id": 27,
+   "color_id": 1,
+   "image": "/images/editorial-hat.jpg",
+   "created_at": "2026-12-01T08:49:46.348Z",
+   "updated_at": "2026-12-01T08:49:46.348Z"
+  },
+  {
+   "id": 324,
+   "product_id": 27,
+   "color_id": 4,
+   "image": "/images/editorial-coat.jpg",
+   "created_at": "2026-12-01T08:49:46.348Z",
+   "updated_at": "2026-12-01T08:49:46.348Z"
+  },
+  {
+   "id": 325,
+   "product_id": 27,
+   "color_id": 9,
+   "image": "/images/editorial-hat.jpg",
+   "created_at": "2026-12-01T08:49:46.348Z",
+   "updated_at": "2026-12-01T08:49:46.348Z"
+  },
+  {
+   "id": 326,
+   "product_id": 28,
+   "color_id": 5,
+   "image": "/images/editorial-hat.jpg",
+   "created_at": "2026-12-01T08:49:46.423Z",
+   "updated_at": "2026-12-01T08:49:46.423Z"
+  },
+  {
+   "id": 327,
+   "product_id": 28,
+   "color_id": 9,
+   "image": "/images/editorial-coat.jpg",
+   "created_at": "2026-12-01T08:49:46.423Z",
+   "updated_at": "2026-12-01T08:49:46.423Z"
+  },
+  {
+   "id": 328,
+   "product_id": 28,
+   "color_id": 1,
+   "image": "/images/editorial-hat.jpg",
+   "created_at": "2026-12-01T08:49:46.423Z",
+   "updated_at": "2026-12-01T08:49:46.423Z"
+  },
+  {
+   "id": 329,
+   "product_id": 28,
+   "color_id": 8,
+   "image": "/images/editorial-coat.jpg",
+   "created_at": "2026-12-01T08:49:46.423Z",
+   "updated_at": "2026-12-01T08:49:46.423Z"
+  },
+  {
+   "id": 330,
+   "product_id": 29,
+   "color_id": 10,
+   "image": "/images/editorial-coat.jpg",
+   "created_at": "2026-12-01T08:49:46.500Z",
+   "updated_at": "2026-12-01T08:49:46.500Z"
+  },
+  {
+   "id": 331,
+   "product_id": 29,
+   "color_id": 8,
+   "image": "/images/editorial-coat2.jpg",
+   "created_at": "2026-12-01T08:49:46.500Z",
+   "updated_at": "2026-12-01T08:49:46.500Z"
+  },
+  {
+   "id": 332,
+   "product_id": 30,
+   "color_id": 1,
+   "image": "/images/editorial-black.jpg",
+   "created_at": "2026-12-01T08:49:46.596Z",
+   "updated_at": "2026-12-01T08:49:46.596Z"
+  },
+  {
+   "id": 333,
+   "product_id": 30,
+   "color_id": 2,
+   "image": "/images/editorial-j.jpg",
+   "created_at": "2026-12-01T08:49:46.596Z",
+   "updated_at": "2026-12-01T08:49:46.596Z"
+  },
+  {
+   "id": 334,
+   "product_id": 30,
+   "color_id": 5,
+   "image": "/images/editorial-black.jpg",
+   "created_at": "2026-12-01T08:49:46.596Z",
+   "updated_at": "2026-12-01T08:49:46.596Z"
+  },
+  {
+   "id": 335,
+   "product_id": 30,
+   "color_id": 4,
+   "image": "/images/editorial-j.jpg",
+   "created_at": "2026-12-01T08:49:46.596Z",
+   "updated_at": "2026-12-01T08:49:46.596Z"
+  },
+  {
+   "id": 336,
+   "product_id": 31,
+   "color_id": 5,
+   "image": "/images/editorial-j.jpg",
+   "created_at": "2026-12-01T08:49:46.726Z",
+   "updated_at": "2026-12-01T08:49:46.726Z"
+  },
+  {
+   "id": 337,
+   "product_id": 31,
+   "color_id": 2,
+   "image": "/images/editorial-black.jpg",
+   "created_at": "2026-12-01T08:49:46.726Z",
+   "updated_at": "2026-12-01T08:49:46.726Z"
+  },
+  {
+   "id": 338,
+   "product_id": 32,
+   "color_id": 5,
+   "image": "/images/editorial-j.jpg",
+   "created_at": "2026-12-01T08:49:46.871Z",
+   "updated_at": "2026-12-01T08:49:46.871Z"
+  },
+  {
+   "id": 339,
+   "product_id": 32,
+   "color_id": 8,
+   "image": "/images/editorial-black.jpg",
+   "created_at": "2026-12-01T08:49:46.871Z",
+   "updated_at": "2026-12-01T08:49:46.871Z"
+  },
+  {
+   "id": 340,
+   "product_id": 32,
+   "color_id": 3,
+   "image": "/images/editorial-j.jpg",
+   "created_at": "2026-12-01T08:49:46.871Z",
+   "updated_at": "2026-12-01T08:49:46.871Z"
+  },
+  {
+   "id": 341,
+   "product_id": 33,
+   "color_id": 3,
+   "image": "/images/editorial-black.jpg",
+   "created_at": "2026-12-01T08:49:46.990Z",
+   "updated_at": "2026-12-01T08:49:46.990Z"
+  },
+  {
+   "id": 342,
+   "product_id": 33,
+   "color_id": 10,
+   "image": "/images/editorial-j.jpg",
+   "created_at": "2026-12-01T08:49:46.990Z",
+   "updated_at": "2026-12-01T08:49:46.990Z"
+  },
+  {
+   "id": 343,
+   "product_id": 33,
+   "color_id": 6,
+   "image": "/images/editorial-black.jpg",
+   "created_at": "2026-12-01T08:49:46.990Z",
+   "updated_at": "2026-12-01T08:49:46.990Z"
+  },
+  {
+   "id": 344,
+   "product_id": 33,
+   "color_id": 7,
+   "image": "/images/editorial-j.jpg",
+   "created_at": "2026-12-01T08:49:46.990Z",
+   "updated_at": "2026-12-01T08:49:46.990Z"
+  },
+  {
+   "id": 345,
+   "product_id": 34,
+   "color_id": 8,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:47.085Z",
+   "updated_at": "2026-12-01T08:49:47.085Z"
+  },
+  {
+   "id": 346,
+   "product_id": 34,
+   "color_id": 4,
+   "image": "/images/editorial-f.jpg",
+   "created_at": "2026-12-01T08:49:47.085Z",
+   "updated_at": "2026-12-01T08:49:47.085Z"
+  },
+  {
+   "id": 347,
+   "product_id": 34,
+   "color_id": 6,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:47.085Z",
+   "updated_at": "2026-12-01T08:49:47.085Z"
+  },
+  {
+   "id": 348,
+   "product_id": 35,
+   "color_id": 2,
+   "image": "/images/editorial-f.jpg",
+   "created_at": "2026-12-01T08:49:47.176Z",
+   "updated_at": "2026-12-01T08:49:47.176Z"
+  },
+  {
+   "id": 349,
+   "product_id": 35,
+   "color_id": 8,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:47.176Z",
+   "updated_at": "2026-12-01T08:49:47.176Z"
+  },
+  {
+   "id": 350,
+   "product_id": 36,
+   "color_id": 7,
+   "image": "/images/editorial-pink.jpg",
+   "created_at": "2026-12-01T08:49:47.277Z",
+   "updated_at": "2026-12-01T08:49:47.277Z"
+  },
+  {
+   "id": 351,
+   "product_id": 36,
+   "color_id": 10,
+   "image": "/images/editorial-red.jpg",
+   "created_at": "2026-12-01T08:49:47.277Z",
+   "updated_at": "2026-12-01T08:49:47.277Z"
+  },
+  {
+   "id": 352,
+   "product_id": 37,
+   "color_id": 4,
+   "image": "/images/beauty-2.jpg",
+   "created_at": "2026-12-01T08:49:47.341Z",
+   "updated_at": "2026-12-01T08:49:47.341Z"
+  },
+  {
+   "id": 353,
+   "product_id": 37,
+   "color_id": 8,
+   "image": "/images/beauty-1.jpg",
+   "created_at": "2026-12-01T08:49:47.341Z",
+   "updated_at": "2026-12-01T08:49:47.341Z"
+  },
+  {
+   "id": 354,
+   "product_id": 37,
+   "color_id": 6,
+   "image": "/images/beauty-2.jpg",
+   "created_at": "2026-12-01T08:49:47.341Z",
+   "updated_at": "2026-12-01T08:49:47.341Z"
+  },
+  {
+   "id": 355,
+   "product_id": 38,
+   "color_id": 9,
+   "image": "/images/beauty-3.jpg",
+   "created_at": "2026-12-01T08:49:47.439Z",
+   "updated_at": "2026-12-01T08:49:47.439Z"
+  },
+  {
+   "id": 356,
+   "product_id": 38,
+   "color_id": 3,
+   "image": "/images/beauty-1.jpg",
+   "created_at": "2026-12-01T08:49:47.439Z",
+   "updated_at": "2026-12-01T08:49:47.439Z"
+  },
+  {
+   "id": 357,
+   "product_id": 39,
+   "color_id": 10,
+   "image": "/images/beauty-1.jpg",
+   "created_at": "2026-12-01T08:49:47.529Z",
+   "updated_at": "2026-12-01T08:49:47.529Z"
+  },
+  {
+   "id": 358,
+   "product_id": 39,
+   "color_id": 1,
+   "image": "/images/beauty-3.jpg",
+   "created_at": "2026-12-01T08:49:47.529Z",
+   "updated_at": "2026-12-01T08:49:47.529Z"
+  },
+  {
+   "id": 359,
+   "product_id": 40,
+   "color_id": 2,
+   "image": "/images/beauty-2.jpg",
+   "created_at": "2026-12-01T08:49:47.641Z",
+   "updated_at": "2026-12-01T08:49:47.641Z"
+  },
+  {
+   "id": 360,
+   "product_id": 40,
+   "color_id": 3,
+   "image": "/images/beauty-3.jpg",
+   "created_at": "2026-12-01T08:49:47.641Z",
+   "updated_at": "2026-12-01T08:49:47.641Z"
+  },
+  {
+   "id": 361,
+   "product_id": 41,
+   "color_id": 2,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:47.766Z",
+   "updated_at": "2026-12-01T08:49:47.766Z"
+  },
+  {
+   "id": 362,
+   "product_id": 41,
+   "color_id": 10,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:47.766Z",
+   "updated_at": "2026-12-01T08:49:47.766Z"
+  },
+  {
+   "id": 363,
+   "product_id": 41,
+   "color_id": 3,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:47.766Z",
+   "updated_at": "2026-12-01T08:49:47.766Z"
+  },
+  {
+   "id": 364,
+   "product_id": 41,
+   "color_id": 4,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:47.766Z",
+   "updated_at": "2026-12-01T08:49:47.766Z"
+  },
+  {
+   "id": 365,
+   "product_id": 42,
+   "color_id": 4,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:47.892Z",
+   "updated_at": "2026-12-01T08:49:47.892Z"
+  },
+  {
+   "id": 366,
+   "product_id": 42,
+   "color_id": 9,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:47.892Z",
+   "updated_at": "2026-12-01T08:49:47.892Z"
+  },
+  {
+   "id": 367,
+   "product_id": 42,
+   "color_id": 1,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:47.892Z",
+   "updated_at": "2026-12-01T08:49:47.892Z"
+  },
+  {
+   "id": 368,
+   "product_id": 43,
+   "color_id": 3,
+   "image": "/images/editorial-white.jpg",
+   "created_at": "2026-12-01T08:49:47.970Z",
+   "updated_at": "2026-12-01T08:49:47.970Z"
+  },
+  {
+   "id": 369,
+   "product_id": 43,
+   "color_id": 4,
+   "image": "/images/editorial-e.jpg",
+   "created_at": "2026-12-01T08:49:47.970Z",
+   "updated_at": "2026-12-01T08:49:47.970Z"
+  }
+ ],
+ "product_sizes": [
+  {
+   "id": 411,
+   "product_id": 1,
+   "size_id": 1,
+   "stock": 3,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.468Z",
+   "updated_at": "2026-12-01T08:49:43.468Z"
+  },
+  {
+   "id": 412,
+   "product_id": 1,
+   "size_id": 2,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.468Z",
+   "updated_at": "2026-12-01T08:49:43.468Z"
+  },
+  {
+   "id": 413,
+   "product_id": 1,
+   "size_id": 3,
+   "stock": 20,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.468Z",
+   "updated_at": "2026-12-01T08:49:43.468Z"
+  },
+  {
+   "id": 414,
+   "product_id": 1,
+   "size_id": 4,
+   "stock": 3,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.468Z",
+   "updated_at": "2026-12-01T08:49:43.468Z"
+  },
+  {
+   "id": 415,
+   "product_id": 1,
+   "size_id": 5,
+   "stock": 14,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.468Z",
+   "updated_at": "2026-12-01T08:49:43.468Z"
+  },
+  {
+   "id": 416,
+   "product_id": 2,
+   "size_id": 1,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.539Z",
+   "updated_at": "2026-12-01T08:49:43.539Z"
+  },
+  {
+   "id": 417,
+   "product_id": 2,
+   "size_id": 2,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.539Z",
+   "updated_at": "2026-12-01T08:49:43.539Z"
+  },
+  {
+   "id": 418,
+   "product_id": 2,
+   "size_id": 3,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.539Z",
+   "updated_at": "2026-12-01T08:49:43.539Z"
+  },
+  {
+   "id": 419,
+   "product_id": 2,
+   "size_id": 4,
+   "stock": 19,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.539Z",
+   "updated_at": "2026-12-01T08:49:43.539Z"
+  },
+  {
+   "id": 420,
+   "product_id": 2,
+   "size_id": 5,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.539Z",
+   "updated_at": "2026-12-01T08:49:43.539Z"
+  },
+  {
+   "id": 421,
+   "product_id": 3,
+   "size_id": 1,
+   "stock": 21,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.658Z",
+   "updated_at": "2026-12-01T08:49:43.658Z"
+  },
+  {
+   "id": 422,
+   "product_id": 3,
+   "size_id": 2,
+   "stock": 24,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.658Z",
+   "updated_at": "2026-12-01T08:49:43.658Z"
+  },
+  {
+   "id": 423,
+   "product_id": 3,
+   "size_id": 3,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.658Z",
+   "updated_at": "2026-12-01T08:49:43.658Z"
+  },
+  {
+   "id": 424,
+   "product_id": 3,
+   "size_id": 4,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.658Z",
+   "updated_at": "2026-12-01T08:49:43.658Z"
+  },
+  {
+   "id": 425,
+   "product_id": 3,
+   "size_id": 5,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.658Z",
+   "updated_at": "2026-12-01T08:49:43.658Z"
+  },
+  {
+   "id": 426,
+   "product_id": 4,
+   "size_id": 1,
+   "stock": 11,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.755Z",
+   "updated_at": "2026-12-01T08:49:43.755Z"
+  },
+  {
+   "id": 427,
+   "product_id": 4,
+   "size_id": 2,
+   "stock": 3,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.755Z",
+   "updated_at": "2026-12-01T08:49:43.755Z"
+  },
+  {
+   "id": 428,
+   "product_id": 4,
+   "size_id": 3,
+   "stock": 20,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.755Z",
+   "updated_at": "2026-12-01T08:49:43.755Z"
+  },
+  {
+   "id": 429,
+   "product_id": 4,
+   "size_id": 4,
+   "stock": 16,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.755Z",
+   "updated_at": "2026-12-01T08:49:43.755Z"
+  },
+  {
+   "id": 430,
+   "product_id": 4,
+   "size_id": 5,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.755Z",
+   "updated_at": "2026-12-01T08:49:43.755Z"
+  },
+  {
+   "id": 431,
+   "product_id": 5,
+   "size_id": 1,
+   "stock": 5,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.844Z",
+   "updated_at": "2026-12-01T08:49:43.844Z"
+  },
+  {
+   "id": 432,
+   "product_id": 5,
+   "size_id": 2,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.844Z",
+   "updated_at": "2026-12-01T08:49:43.844Z"
+  },
+  {
+   "id": 433,
+   "product_id": 5,
+   "size_id": 3,
+   "stock": 7,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.844Z",
+   "updated_at": "2026-12-01T08:49:43.844Z"
+  },
+  {
+   "id": 434,
+   "product_id": 5,
+   "size_id": 4,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.844Z",
+   "updated_at": "2026-12-01T08:49:43.844Z"
+  },
+  {
+   "id": 435,
+   "product_id": 5,
+   "size_id": 5,
+   "stock": 13,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.844Z",
+   "updated_at": "2026-12-01T08:49:43.844Z"
+  },
+  {
+   "id": 436,
+   "product_id": 6,
+   "size_id": 1,
+   "stock": 5,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.982Z",
+   "updated_at": "2026-12-01T08:49:43.982Z"
+  },
+  {
+   "id": 437,
+   "product_id": 6,
+   "size_id": 2,
+   "stock": 23,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.982Z",
+   "updated_at": "2026-12-01T08:49:43.982Z"
+  },
+  {
+   "id": 438,
+   "product_id": 6,
+   "size_id": 3,
+   "stock": 24,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.982Z",
+   "updated_at": "2026-12-01T08:49:43.982Z"
+  },
+  {
+   "id": 439,
+   "product_id": 6,
+   "size_id": 4,
+   "stock": 17,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.982Z",
+   "updated_at": "2026-12-01T08:49:43.982Z"
+  },
+  {
+   "id": 440,
+   "product_id": 6,
+   "size_id": 5,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:43.982Z",
+   "updated_at": "2026-12-01T08:49:43.982Z"
+  },
+  {
+   "id": 441,
+   "product_id": 7,
+   "size_id": 1,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.126Z",
+   "updated_at": "2026-12-01T08:49:44.126Z"
+  },
+  {
+   "id": 442,
+   "product_id": 7,
+   "size_id": 2,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.126Z",
+   "updated_at": "2026-12-01T08:49:44.126Z"
+  },
+  {
+   "id": 443,
+   "product_id": 7,
+   "size_id": 3,
+   "stock": 16,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.126Z",
+   "updated_at": "2026-12-01T08:49:44.126Z"
+  },
+  {
+   "id": 444,
+   "product_id": 7,
+   "size_id": 4,
+   "stock": 10,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.126Z",
+   "updated_at": "2026-12-01T08:49:44.126Z"
+  },
+  {
+   "id": 445,
+   "product_id": 7,
+   "size_id": 5,
+   "stock": 16,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.126Z",
+   "updated_at": "2026-12-01T08:49:44.126Z"
+  },
+  {
+   "id": 446,
+   "product_id": 8,
+   "size_id": 1,
+   "stock": 21,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.251Z",
+   "updated_at": "2026-12-01T08:49:44.251Z"
+  },
+  {
+   "id": 447,
+   "product_id": 8,
+   "size_id": 2,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.251Z",
+   "updated_at": "2026-12-01T08:49:44.251Z"
+  },
+  {
+   "id": 448,
+   "product_id": 8,
+   "size_id": 3,
+   "stock": 14,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.251Z",
+   "updated_at": "2026-12-01T08:49:44.251Z"
+  },
+  {
+   "id": 449,
+   "product_id": 8,
+   "size_id": 4,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.251Z",
+   "updated_at": "2026-12-01T08:49:44.251Z"
+  },
+  {
+   "id": 450,
+   "product_id": 8,
+   "size_id": 5,
+   "stock": 23,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.251Z",
+   "updated_at": "2026-12-01T08:49:44.251Z"
+  },
+  {
+   "id": 451,
+   "product_id": 9,
+   "size_id": 1,
+   "stock": 10,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.351Z",
+   "updated_at": "2026-12-01T08:49:44.351Z"
+  },
+  {
+   "id": 452,
+   "product_id": 9,
+   "size_id": 2,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.351Z",
+   "updated_at": "2026-12-01T08:49:44.351Z"
+  },
+  {
+   "id": 453,
+   "product_id": 9,
+   "size_id": 3,
+   "stock": 17,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.351Z",
+   "updated_at": "2026-12-01T08:49:44.351Z"
+  },
+  {
+   "id": 454,
+   "product_id": 9,
+   "size_id": 4,
+   "stock": 8,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.351Z",
+   "updated_at": "2026-12-01T08:49:44.351Z"
+  },
+  {
+   "id": 455,
+   "product_id": 9,
+   "size_id": 5,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.351Z",
+   "updated_at": "2026-12-01T08:49:44.351Z"
+  },
+  {
+   "id": 456,
+   "product_id": 10,
+   "size_id": 1,
+   "stock": 11,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.420Z",
+   "updated_at": "2026-12-01T08:49:44.420Z"
+  },
+  {
+   "id": 457,
+   "product_id": 10,
+   "size_id": 2,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.420Z",
+   "updated_at": "2026-12-01T08:49:44.420Z"
+  },
+  {
+   "id": 458,
+   "product_id": 10,
+   "size_id": 3,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.420Z",
+   "updated_at": "2026-12-01T08:49:44.420Z"
+  },
+  {
+   "id": 459,
+   "product_id": 10,
+   "size_id": 4,
+   "stock": 10,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.420Z",
+   "updated_at": "2026-12-01T08:49:44.420Z"
+  },
+  {
+   "id": 460,
+   "product_id": 10,
+   "size_id": 5,
+   "stock": 8,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.420Z",
+   "updated_at": "2026-12-01T08:49:44.420Z"
+  },
+  {
+   "id": 461,
+   "product_id": 11,
+   "size_id": 1,
+   "stock": 5,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.538Z",
+   "updated_at": "2026-12-01T08:49:44.538Z"
+  },
+  {
+   "id": 462,
+   "product_id": 11,
+   "size_id": 2,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.538Z",
+   "updated_at": "2026-12-01T08:49:44.538Z"
+  },
+  {
+   "id": 463,
+   "product_id": 11,
+   "size_id": 3,
+   "stock": 22,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.538Z",
+   "updated_at": "2026-12-01T08:49:44.538Z"
+  },
+  {
+   "id": 464,
+   "product_id": 11,
+   "size_id": 4,
+   "stock": 11,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.538Z",
+   "updated_at": "2026-12-01T08:49:44.538Z"
+  },
+  {
+   "id": 465,
+   "product_id": 11,
+   "size_id": 5,
+   "stock": 22,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.538Z",
+   "updated_at": "2026-12-01T08:49:44.538Z"
+  },
+  {
+   "id": 466,
+   "product_id": 12,
+   "size_id": 1,
+   "stock": 11,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.670Z",
+   "updated_at": "2026-12-01T08:49:44.670Z"
+  },
+  {
+   "id": 467,
+   "product_id": 12,
+   "size_id": 2,
+   "stock": 15,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.670Z",
+   "updated_at": "2026-12-01T08:49:44.670Z"
+  },
+  {
+   "id": 468,
+   "product_id": 12,
+   "size_id": 3,
+   "stock": 5,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.670Z",
+   "updated_at": "2026-12-01T08:49:44.670Z"
+  },
+  {
+   "id": 469,
+   "product_id": 12,
+   "size_id": 4,
+   "stock": 8,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.670Z",
+   "updated_at": "2026-12-01T08:49:44.670Z"
+  },
+  {
+   "id": 470,
+   "product_id": 12,
+   "size_id": 5,
+   "stock": 24,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.670Z",
+   "updated_at": "2026-12-01T08:49:44.670Z"
+  },
+  {
+   "id": 471,
+   "product_id": 13,
+   "size_id": 1,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.840Z",
+   "updated_at": "2026-12-01T08:49:44.840Z"
+  },
+  {
+   "id": 472,
+   "product_id": 13,
+   "size_id": 2,
+   "stock": 12,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.840Z",
+   "updated_at": "2026-12-01T08:49:44.840Z"
+  },
+  {
+   "id": 473,
+   "product_id": 13,
+   "size_id": 3,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.840Z",
+   "updated_at": "2026-12-01T08:49:44.840Z"
+  },
+  {
+   "id": 474,
+   "product_id": 13,
+   "size_id": 4,
+   "stock": 13,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.840Z",
+   "updated_at": "2026-12-01T08:49:44.840Z"
+  },
+  {
+   "id": 475,
+   "product_id": 13,
+   "size_id": 5,
+   "stock": 8,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:44.840Z",
+   "updated_at": "2026-12-01T08:49:44.840Z"
+  },
+  {
+   "id": 476,
+   "product_id": 14,
+   "size_id": 1,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.013Z",
+   "updated_at": "2026-12-01T08:49:45.013Z"
+  },
+  {
+   "id": 477,
+   "product_id": 14,
+   "size_id": 2,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.013Z",
+   "updated_at": "2026-12-01T08:49:45.013Z"
+  },
+  {
+   "id": 478,
+   "product_id": 14,
+   "size_id": 3,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.013Z",
+   "updated_at": "2026-12-01T08:49:45.013Z"
+  },
+  {
+   "id": 479,
+   "product_id": 14,
+   "size_id": 4,
+   "stock": 7,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.013Z",
+   "updated_at": "2026-12-01T08:49:45.013Z"
+  },
+  {
+   "id": 480,
+   "product_id": 14,
+   "size_id": 5,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.013Z",
+   "updated_at": "2026-12-01T08:49:45.013Z"
+  },
+  {
+   "id": 481,
+   "product_id": 15,
+   "size_id": 1,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.099Z",
+   "updated_at": "2026-12-01T08:49:45.099Z"
+  },
+  {
+   "id": 482,
+   "product_id": 15,
+   "size_id": 2,
+   "stock": 22,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.099Z",
+   "updated_at": "2026-12-01T08:49:45.099Z"
+  },
+  {
+   "id": 483,
+   "product_id": 15,
+   "size_id": 3,
+   "stock": 15,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.099Z",
+   "updated_at": "2026-12-01T08:49:45.099Z"
+  },
+  {
+   "id": 484,
+   "product_id": 15,
+   "size_id": 4,
+   "stock": 7,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.099Z",
+   "updated_at": "2026-12-01T08:49:45.099Z"
+  },
+  {
+   "id": 485,
+   "product_id": 15,
+   "size_id": 5,
+   "stock": 8,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.099Z",
+   "updated_at": "2026-12-01T08:49:45.099Z"
+  },
+  {
+   "id": 486,
+   "product_id": 16,
+   "size_id": 1,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.193Z",
+   "updated_at": "2026-12-01T08:49:45.193Z"
+  },
+  {
+   "id": 487,
+   "product_id": 16,
+   "size_id": 2,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.193Z",
+   "updated_at": "2026-12-01T08:49:45.193Z"
+  },
+  {
+   "id": 488,
+   "product_id": 16,
+   "size_id": 3,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.193Z",
+   "updated_at": "2026-12-01T08:49:45.193Z"
+  },
+  {
+   "id": 489,
+   "product_id": 16,
+   "size_id": 4,
+   "stock": 24,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.193Z",
+   "updated_at": "2026-12-01T08:49:45.193Z"
+  },
+  {
+   "id": 490,
+   "product_id": 16,
+   "size_id": 5,
+   "stock": 17,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.193Z",
+   "updated_at": "2026-12-01T08:49:45.193Z"
+  },
+  {
+   "id": 491,
+   "product_id": 17,
+   "size_id": 1,
+   "stock": 16,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.308Z",
+   "updated_at": "2026-12-01T08:49:45.308Z"
+  },
+  {
+   "id": 492,
+   "product_id": 17,
+   "size_id": 2,
+   "stock": 24,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.308Z",
+   "updated_at": "2026-12-01T08:49:45.308Z"
+  },
+  {
+   "id": 493,
+   "product_id": 17,
+   "size_id": 3,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.308Z",
+   "updated_at": "2026-12-01T08:49:45.308Z"
+  },
+  {
+   "id": 494,
+   "product_id": 17,
+   "size_id": 4,
+   "stock": 20,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.308Z",
+   "updated_at": "2026-12-01T08:49:45.308Z"
+  },
+  {
+   "id": 495,
+   "product_id": 17,
+   "size_id": 5,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.308Z",
+   "updated_at": "2026-12-01T08:49:45.308Z"
+  },
+  {
+   "id": 496,
+   "product_id": 18,
+   "size_id": 1,
+   "stock": 15,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.448Z",
+   "updated_at": "2026-12-01T08:49:45.448Z"
+  },
+  {
+   "id": 497,
+   "product_id": 18,
+   "size_id": 2,
+   "stock": 15,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.448Z",
+   "updated_at": "2026-12-01T08:49:45.448Z"
+  },
+  {
+   "id": 498,
+   "product_id": 18,
+   "size_id": 3,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.448Z",
+   "updated_at": "2026-12-01T08:49:45.448Z"
+  },
+  {
+   "id": 499,
+   "product_id": 18,
+   "size_id": 4,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.448Z",
+   "updated_at": "2026-12-01T08:49:45.448Z"
+  },
+  {
+   "id": 500,
+   "product_id": 18,
+   "size_id": 5,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.448Z",
+   "updated_at": "2026-12-01T08:49:45.448Z"
+  },
+  {
+   "id": 501,
+   "product_id": 19,
+   "size_id": 1,
+   "stock": 17,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.555Z",
+   "updated_at": "2026-12-01T08:49:45.555Z"
+  },
+  {
+   "id": 502,
+   "product_id": 19,
+   "size_id": 2,
+   "stock": 7,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.555Z",
+   "updated_at": "2026-12-01T08:49:45.555Z"
+  },
+  {
+   "id": 503,
+   "product_id": 19,
+   "size_id": 3,
+   "stock": 4,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.555Z",
+   "updated_at": "2026-12-01T08:49:45.555Z"
+  },
+  {
+   "id": 504,
+   "product_id": 19,
+   "size_id": 4,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.555Z",
+   "updated_at": "2026-12-01T08:49:45.555Z"
+  },
+  {
+   "id": 505,
+   "product_id": 19,
+   "size_id": 5,
+   "stock": 15,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.555Z",
+   "updated_at": "2026-12-01T08:49:45.555Z"
+  },
+  {
+   "id": 506,
+   "product_id": 20,
+   "size_id": 1,
+   "stock": 14,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.684Z",
+   "updated_at": "2026-12-01T08:49:45.684Z"
+  },
+  {
+   "id": 507,
+   "product_id": 20,
+   "size_id": 2,
+   "stock": 20,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.684Z",
+   "updated_at": "2026-12-01T08:49:45.684Z"
+  },
+  {
+   "id": 508,
+   "product_id": 20,
+   "size_id": 3,
+   "stock": 20,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.684Z",
+   "updated_at": "2026-12-01T08:49:45.684Z"
+  },
+  {
+   "id": 509,
+   "product_id": 20,
+   "size_id": 4,
+   "stock": 12,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.684Z",
+   "updated_at": "2026-12-01T08:49:45.684Z"
+  },
+  {
+   "id": 510,
+   "product_id": 20,
+   "size_id": 5,
+   "stock": 22,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.684Z",
+   "updated_at": "2026-12-01T08:49:45.684Z"
+  },
+  {
+   "id": 511,
+   "product_id": 21,
+   "size_id": 1,
+   "stock": 20,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.803Z",
+   "updated_at": "2026-12-01T08:49:45.803Z"
+  },
+  {
+   "id": 512,
+   "product_id": 21,
+   "size_id": 2,
+   "stock": 3,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.803Z",
+   "updated_at": "2026-12-01T08:49:45.803Z"
+  },
+  {
+   "id": 513,
+   "product_id": 21,
+   "size_id": 3,
+   "stock": 19,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.803Z",
+   "updated_at": "2026-12-01T08:49:45.803Z"
+  },
+  {
+   "id": 514,
+   "product_id": 21,
+   "size_id": 4,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.803Z",
+   "updated_at": "2026-12-01T08:49:45.803Z"
+  },
+  {
+   "id": 515,
+   "product_id": 21,
+   "size_id": 5,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.803Z",
+   "updated_at": "2026-12-01T08:49:45.803Z"
+  },
+  {
+   "id": 516,
+   "product_id": 22,
+   "size_id": 1,
+   "stock": 22,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.895Z",
+   "updated_at": "2026-12-01T08:49:45.895Z"
+  },
+  {
+   "id": 517,
+   "product_id": 22,
+   "size_id": 2,
+   "stock": 4,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.895Z",
+   "updated_at": "2026-12-01T08:49:45.895Z"
+  },
+  {
+   "id": 518,
+   "product_id": 22,
+   "size_id": 3,
+   "stock": 12,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.895Z",
+   "updated_at": "2026-12-01T08:49:45.895Z"
+  },
+  {
+   "id": 519,
+   "product_id": 22,
+   "size_id": 4,
+   "stock": 23,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.895Z",
+   "updated_at": "2026-12-01T08:49:45.895Z"
+  },
+  {
+   "id": 520,
+   "product_id": 22,
+   "size_id": 5,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.895Z",
+   "updated_at": "2026-12-01T08:49:45.895Z"
+  },
+  {
+   "id": 521,
+   "product_id": 23,
+   "size_id": 1,
+   "stock": 14,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.976Z",
+   "updated_at": "2026-12-01T08:49:45.976Z"
+  },
+  {
+   "id": 522,
+   "product_id": 23,
+   "size_id": 2,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.976Z",
+   "updated_at": "2026-12-01T08:49:45.976Z"
+  },
+  {
+   "id": 523,
+   "product_id": 23,
+   "size_id": 3,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.976Z",
+   "updated_at": "2026-12-01T08:49:45.976Z"
+  },
+  {
+   "id": 524,
+   "product_id": 23,
+   "size_id": 4,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.976Z",
+   "updated_at": "2026-12-01T08:49:45.976Z"
+  },
+  {
+   "id": 525,
+   "product_id": 23,
+   "size_id": 5,
+   "stock": 13,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:45.976Z",
+   "updated_at": "2026-12-01T08:49:45.976Z"
+  },
+  {
+   "id": 526,
+   "product_id": 24,
+   "size_id": 1,
+   "stock": 8,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.064Z",
+   "updated_at": "2026-12-01T08:49:46.064Z"
+  },
+  {
+   "id": 527,
+   "product_id": 24,
+   "size_id": 2,
+   "stock": 14,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.064Z",
+   "updated_at": "2026-12-01T08:49:46.064Z"
+  },
+  {
+   "id": 528,
+   "product_id": 24,
+   "size_id": 3,
+   "stock": 23,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.064Z",
+   "updated_at": "2026-12-01T08:49:46.064Z"
+  },
+  {
+   "id": 529,
+   "product_id": 24,
+   "size_id": 4,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.064Z",
+   "updated_at": "2026-12-01T08:49:46.064Z"
+  },
+  {
+   "id": 530,
+   "product_id": 24,
+   "size_id": 5,
+   "stock": 5,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.064Z",
+   "updated_at": "2026-12-01T08:49:46.064Z"
+  },
+  {
+   "id": 531,
+   "product_id": 25,
+   "size_id": 1,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.159Z",
+   "updated_at": "2026-12-01T08:49:46.159Z"
+  },
+  {
+   "id": 532,
+   "product_id": 25,
+   "size_id": 2,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.159Z",
+   "updated_at": "2026-12-01T08:49:46.159Z"
+  },
+  {
+   "id": 533,
+   "product_id": 25,
+   "size_id": 3,
+   "stock": 22,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.159Z",
+   "updated_at": "2026-12-01T08:49:46.159Z"
+  },
+  {
+   "id": 534,
+   "product_id": 25,
+   "size_id": 4,
+   "stock": 19,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.159Z",
+   "updated_at": "2026-12-01T08:49:46.159Z"
+  },
+  {
+   "id": 535,
+   "product_id": 25,
+   "size_id": 5,
+   "stock": 24,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.159Z",
+   "updated_at": "2026-12-01T08:49:46.159Z"
+  },
+  {
+   "id": 536,
+   "product_id": 26,
+   "size_id": 1,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.281Z",
+   "updated_at": "2026-12-01T08:49:46.281Z"
+  },
+  {
+   "id": 537,
+   "product_id": 26,
+   "size_id": 2,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.281Z",
+   "updated_at": "2026-12-01T08:49:46.281Z"
+  },
+  {
+   "id": 538,
+   "product_id": 26,
+   "size_id": 3,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.281Z",
+   "updated_at": "2026-12-01T08:49:46.281Z"
+  },
+  {
+   "id": 539,
+   "product_id": 26,
+   "size_id": 4,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.281Z",
+   "updated_at": "2026-12-01T08:49:46.281Z"
+  },
+  {
+   "id": 540,
+   "product_id": 26,
+   "size_id": 5,
+   "stock": 5,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.281Z",
+   "updated_at": "2026-12-01T08:49:46.281Z"
+  },
+  {
+   "id": 541,
+   "product_id": 27,
+   "size_id": 1,
+   "stock": 16,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.355Z",
+   "updated_at": "2026-12-01T08:49:46.355Z"
+  },
+  {
+   "id": 542,
+   "product_id": 27,
+   "size_id": 2,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.355Z",
+   "updated_at": "2026-12-01T08:49:46.355Z"
+  },
+  {
+   "id": 543,
+   "product_id": 27,
+   "size_id": 3,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.355Z",
+   "updated_at": "2026-12-01T08:49:46.355Z"
+  },
+  {
+   "id": 544,
+   "product_id": 27,
+   "size_id": 4,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.355Z",
+   "updated_at": "2026-12-01T08:49:46.355Z"
+  },
+  {
+   "id": 545,
+   "product_id": 27,
+   "size_id": 5,
+   "stock": 13,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.355Z",
+   "updated_at": "2026-12-01T08:49:46.355Z"
+  },
+  {
+   "id": 546,
+   "product_id": 28,
+   "size_id": 1,
+   "stock": 17,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.432Z",
+   "updated_at": "2026-12-01T08:49:46.432Z"
+  },
+  {
+   "id": 547,
+   "product_id": 28,
+   "size_id": 2,
+   "stock": 22,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.432Z",
+   "updated_at": "2026-12-01T08:49:46.432Z"
+  },
+  {
+   "id": 548,
+   "product_id": 28,
+   "size_id": 3,
+   "stock": 5,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.432Z",
+   "updated_at": "2026-12-01T08:49:46.432Z"
+  },
+  {
+   "id": 549,
+   "product_id": 28,
+   "size_id": 4,
+   "stock": 16,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.432Z",
+   "updated_at": "2026-12-01T08:49:46.432Z"
+  },
+  {
+   "id": 550,
+   "product_id": 28,
+   "size_id": 5,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.432Z",
+   "updated_at": "2026-12-01T08:49:46.432Z"
+  },
+  {
+   "id": 551,
+   "product_id": 29,
+   "size_id": 1,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.510Z",
+   "updated_at": "2026-12-01T08:49:46.510Z"
+  },
+  {
+   "id": 552,
+   "product_id": 29,
+   "size_id": 2,
+   "stock": 4,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.510Z",
+   "updated_at": "2026-12-01T08:49:46.510Z"
+  },
+  {
+   "id": 553,
+   "product_id": 29,
+   "size_id": 3,
+   "stock": 23,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.510Z",
+   "updated_at": "2026-12-01T08:49:46.510Z"
+  },
+  {
+   "id": 554,
+   "product_id": 29,
+   "size_id": 4,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.510Z",
+   "updated_at": "2026-12-01T08:49:46.510Z"
+  },
+  {
+   "id": 555,
+   "product_id": 29,
+   "size_id": 5,
+   "stock": 21,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.510Z",
+   "updated_at": "2026-12-01T08:49:46.510Z"
+  },
+  {
+   "id": 556,
+   "product_id": 30,
+   "size_id": 1,
+   "stock": 19,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.608Z",
+   "updated_at": "2026-12-01T08:49:46.608Z"
+  },
+  {
+   "id": 557,
+   "product_id": 30,
+   "size_id": 2,
+   "stock": 13,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.608Z",
+   "updated_at": "2026-12-01T08:49:46.608Z"
+  },
+  {
+   "id": 558,
+   "product_id": 30,
+   "size_id": 3,
+   "stock": 3,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.608Z",
+   "updated_at": "2026-12-01T08:49:46.608Z"
+  },
+  {
+   "id": 559,
+   "product_id": 30,
+   "size_id": 4,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.608Z",
+   "updated_at": "2026-12-01T08:49:46.608Z"
+  },
+  {
+   "id": 560,
+   "product_id": 30,
+   "size_id": 5,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.608Z",
+   "updated_at": "2026-12-01T08:49:46.608Z"
+  },
+  {
+   "id": 561,
+   "product_id": 31,
+   "size_id": 1,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.736Z",
+   "updated_at": "2026-12-01T08:49:46.736Z"
+  },
+  {
+   "id": 562,
+   "product_id": 31,
+   "size_id": 2,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.736Z",
+   "updated_at": "2026-12-01T08:49:46.736Z"
+  },
+  {
+   "id": 563,
+   "product_id": 31,
+   "size_id": 3,
+   "stock": 24,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.736Z",
+   "updated_at": "2026-12-01T08:49:46.736Z"
+  },
+  {
+   "id": 564,
+   "product_id": 31,
+   "size_id": 4,
+   "stock": 21,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.736Z",
+   "updated_at": "2026-12-01T08:49:46.736Z"
+  },
+  {
+   "id": 565,
+   "product_id": 31,
+   "size_id": 5,
+   "stock": 19,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.736Z",
+   "updated_at": "2026-12-01T08:49:46.736Z"
+  },
+  {
+   "id": 566,
+   "product_id": 32,
+   "size_id": 1,
+   "stock": 12,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.881Z",
+   "updated_at": "2026-12-01T08:49:46.881Z"
+  },
+  {
+   "id": 567,
+   "product_id": 32,
+   "size_id": 2,
+   "stock": 23,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.881Z",
+   "updated_at": "2026-12-01T08:49:46.881Z"
+  },
+  {
+   "id": 568,
+   "product_id": 32,
+   "size_id": 3,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.881Z",
+   "updated_at": "2026-12-01T08:49:46.881Z"
+  },
+  {
+   "id": 569,
+   "product_id": 32,
+   "size_id": 4,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.881Z",
+   "updated_at": "2026-12-01T08:49:46.881Z"
+  },
+  {
+   "id": 570,
+   "product_id": 32,
+   "size_id": 5,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:46.881Z",
+   "updated_at": "2026-12-01T08:49:46.881Z"
+  },
+  {
+   "id": 571,
+   "product_id": 33,
+   "size_id": 1,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.000Z",
+   "updated_at": "2026-12-01T08:49:47.000Z"
+  },
+  {
+   "id": 572,
+   "product_id": 33,
+   "size_id": 2,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.000Z",
+   "updated_at": "2026-12-01T08:49:47.000Z"
+  },
+  {
+   "id": 573,
+   "product_id": 33,
+   "size_id": 3,
+   "stock": 23,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.000Z",
+   "updated_at": "2026-12-01T08:49:47.000Z"
+  },
+  {
+   "id": 574,
+   "product_id": 33,
+   "size_id": 4,
+   "stock": 21,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.000Z",
+   "updated_at": "2026-12-01T08:49:47.000Z"
+  },
+  {
+   "id": 575,
+   "product_id": 33,
+   "size_id": 5,
+   "stock": 8,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.000Z",
+   "updated_at": "2026-12-01T08:49:47.000Z"
+  },
+  {
+   "id": 576,
+   "product_id": 34,
+   "size_id": 1,
+   "stock": 12,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.102Z",
+   "updated_at": "2026-12-01T08:49:47.102Z"
+  },
+  {
+   "id": 577,
+   "product_id": 34,
+   "size_id": 2,
+   "stock": 15,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.102Z",
+   "updated_at": "2026-12-01T08:49:47.102Z"
+  },
+  {
+   "id": 578,
+   "product_id": 34,
+   "size_id": 3,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.102Z",
+   "updated_at": "2026-12-01T08:49:47.102Z"
+  },
+  {
+   "id": 579,
+   "product_id": 34,
+   "size_id": 4,
+   "stock": 6,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.102Z",
+   "updated_at": "2026-12-01T08:49:47.102Z"
+  },
+  {
+   "id": 580,
+   "product_id": 34,
+   "size_id": 5,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.102Z",
+   "updated_at": "2026-12-01T08:49:47.102Z"
+  },
+  {
+   "id": 581,
+   "product_id": 35,
+   "size_id": 1,
+   "stock": 21,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.185Z",
+   "updated_at": "2026-12-01T08:49:47.185Z"
+  },
+  {
+   "id": 582,
+   "product_id": 35,
+   "size_id": 2,
+   "stock": 3,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.185Z",
+   "updated_at": "2026-12-01T08:49:47.185Z"
+  },
+  {
+   "id": 583,
+   "product_id": 35,
+   "size_id": 3,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.185Z",
+   "updated_at": "2026-12-01T08:49:47.185Z"
+  },
+  {
+   "id": 584,
+   "product_id": 35,
+   "size_id": 4,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.185Z",
+   "updated_at": "2026-12-01T08:49:47.185Z"
+  },
+  {
+   "id": 585,
+   "product_id": 35,
+   "size_id": 5,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.185Z",
+   "updated_at": "2026-12-01T08:49:47.185Z"
+  },
+  {
+   "id": 586,
+   "product_id": 36,
+   "size_id": 1,
+   "stock": 21,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.285Z",
+   "updated_at": "2026-12-01T08:49:47.285Z"
+  },
+  {
+   "id": 587,
+   "product_id": 36,
+   "size_id": 2,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.285Z",
+   "updated_at": "2026-12-01T08:49:47.285Z"
+  },
+  {
+   "id": 588,
+   "product_id": 36,
+   "size_id": 3,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.285Z",
+   "updated_at": "2026-12-01T08:49:47.285Z"
+  },
+  {
+   "id": 589,
+   "product_id": 36,
+   "size_id": 4,
+   "stock": 4,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.285Z",
+   "updated_at": "2026-12-01T08:49:47.285Z"
+  },
+  {
+   "id": 590,
+   "product_id": 36,
+   "size_id": 5,
+   "stock": 7,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.285Z",
+   "updated_at": "2026-12-01T08:49:47.285Z"
+  },
+  {
+   "id": 591,
+   "product_id": 37,
+   "size_id": 1,
+   "stock": 2,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.348Z",
+   "updated_at": "2026-12-01T08:49:47.348Z"
+  },
+  {
+   "id": 592,
+   "product_id": 37,
+   "size_id": 2,
+   "stock": 21,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.348Z",
+   "updated_at": "2026-12-01T08:49:47.348Z"
+  },
+  {
+   "id": 593,
+   "product_id": 37,
+   "size_id": 3,
+   "stock": 20,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.348Z",
+   "updated_at": "2026-12-01T08:49:47.348Z"
+  },
+  {
+   "id": 594,
+   "product_id": 37,
+   "size_id": 4,
+   "stock": 13,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.348Z",
+   "updated_at": "2026-12-01T08:49:47.348Z"
+  },
+  {
+   "id": 595,
+   "product_id": 37,
+   "size_id": 5,
+   "stock": 9,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.348Z",
+   "updated_at": "2026-12-01T08:49:47.348Z"
+  },
+  {
+   "id": 596,
+   "product_id": 38,
+   "size_id": 1,
+   "stock": 14,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.449Z",
+   "updated_at": "2026-12-01T08:49:47.449Z"
+  },
+  {
+   "id": 597,
+   "product_id": 38,
+   "size_id": 2,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.449Z",
+   "updated_at": "2026-12-01T08:49:47.449Z"
+  },
+  {
+   "id": 598,
+   "product_id": 38,
+   "size_id": 3,
+   "stock": 14,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.449Z",
+   "updated_at": "2026-12-01T08:49:47.449Z"
+  },
+  {
+   "id": 599,
+   "product_id": 38,
+   "size_id": 4,
+   "stock": 13,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.449Z",
+   "updated_at": "2026-12-01T08:49:47.449Z"
+  },
+  {
+   "id": 600,
+   "product_id": 38,
+   "size_id": 5,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.449Z",
+   "updated_at": "2026-12-01T08:49:47.449Z"
+  },
+  {
+   "id": 601,
+   "product_id": 39,
+   "size_id": 1,
+   "stock": 22,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.537Z",
+   "updated_at": "2026-12-01T08:49:47.537Z"
+  },
+  {
+   "id": 602,
+   "product_id": 39,
+   "size_id": 2,
+   "stock": 10,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.537Z",
+   "updated_at": "2026-12-01T08:49:47.537Z"
+  },
+  {
+   "id": 603,
+   "product_id": 39,
+   "size_id": 3,
+   "stock": 8,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.537Z",
+   "updated_at": "2026-12-01T08:49:47.537Z"
+  },
+  {
+   "id": 604,
+   "product_id": 39,
+   "size_id": 4,
+   "stock": 4,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.537Z",
+   "updated_at": "2026-12-01T08:49:47.537Z"
+  },
+  {
+   "id": 605,
+   "product_id": 39,
+   "size_id": 5,
+   "stock": 14,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.537Z",
+   "updated_at": "2026-12-01T08:49:47.537Z"
+  },
+  {
+   "id": 606,
+   "product_id": 40,
+   "size_id": 3,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.649Z",
+   "updated_at": "2026-12-01T08:49:47.649Z"
+  },
+  {
+   "id": 607,
+   "product_id": 41,
+   "size_id": 3,
+   "stock": 7,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.778Z",
+   "updated_at": "2026-12-01T08:49:47.778Z"
+  },
+  {
+   "id": 608,
+   "product_id": 41,
+   "size_id": 4,
+   "stock": 18,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.778Z",
+   "updated_at": "2026-12-01T08:49:47.778Z"
+  },
+  {
+   "id": 609,
+   "product_id": 41,
+   "size_id": 5,
+   "stock": 7,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.778Z",
+   "updated_at": "2026-12-01T08:49:47.778Z"
+  },
+  {
+   "id": 610,
+   "product_id": 42,
+   "size_id": 3,
+   "stock": 17,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.901Z",
+   "updated_at": "2026-12-01T08:49:47.901Z"
+  },
+  {
+   "id": 611,
+   "product_id": 42,
+   "size_id": 4,
+   "stock": 3,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.901Z",
+   "updated_at": "2026-12-01T08:49:47.901Z"
+  },
+  {
+   "id": 612,
+   "product_id": 42,
+   "size_id": 5,
+   "stock": 0,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.901Z",
+   "updated_at": "2026-12-01T08:49:47.901Z"
+  },
+  {
+   "id": 613,
+   "product_id": 43,
+   "size_id": 3,
+   "stock": 25,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.976Z",
+   "updated_at": "2026-12-01T08:49:47.976Z"
+  },
+  {
+   "id": 614,
+   "product_id": 43,
+   "size_id": 4,
+   "stock": 15,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.976Z",
+   "updated_at": "2026-12-01T08:49:47.976Z"
+  },
+  {
+   "id": 615,
+   "product_id": 43,
+   "size_id": 5,
+   "stock": 20,
+   "is_active": 1,
+   "created_at": "2026-12-01T08:49:47.976Z",
+   "updated_at": "2026-12-01T08:49:47.976Z"
+  }
+ ],
+ "product_variants": []
+}

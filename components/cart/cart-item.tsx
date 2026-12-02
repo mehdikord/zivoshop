@@ -6,6 +6,7 @@ import type { Route } from "next";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { cartItemKey } from "@/stores/cart-store";
 import type { CartItem as CartItemType } from "@/types";
 
 /**
@@ -24,7 +25,7 @@ export function CartItem({
   onQuantityChange: (key: string, quantity: number) => void;
 }) {
   const isDrawer = variant === "drawer";
-  const key = `${item.productId}__${item.size}__${item.color}`;
+  const key = cartItemKey(item);
   const effectivePrice = item.discountPrice ?? item.price;
   const hasDiscount = !!item.discountPrice && item.discountPrice < item.price;
   const lineTotal = effectivePrice * item.quantity;
@@ -69,16 +70,21 @@ export function CartItem({
             {item.name}
           </Link>
           <div className="mt-1 flex flex-wrap gap-1.5">
-            {item.size ? (
-              <span className="inline-flex items-center rounded-md bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
-                سایز: {item.size}
+            {(item.options ?? []).map((option) => (
+              <span
+                key={option.name}
+                className="inline-flex items-center gap-1 rounded-md bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary"
+              >
+                {option.hex ? (
+                  <span
+                    className="size-2.5 rounded-full ring-1 ring-black/15"
+                    style={{ backgroundColor: option.hex }}
+                    aria-hidden
+                  />
+                ) : null}
+                {option.name}: {option.value}
               </span>
-            ) : null}
-            {item.color ? (
-              <span className="inline-flex items-center rounded-md bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
-                رنگ: {item.color}
-              </span>
-            ) : null}
+            ))}
           </div>
         </div>
 
